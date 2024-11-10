@@ -1,7 +1,7 @@
 #include <iostream>
-#include "PieceConcrete.hpp"
-#include "OperateurDeplacement.hpp"
-#include "Coordonnee.hpp"
+#include "mod/PieceConcrete.hpp"
+#include "mod/OperateurDeplacement.hpp"
+#include "mod/Coordonnee.hpp"
 
 using namespace std ; 
 
