@@ -11,9 +11,9 @@ int main(int argc, char const *argv[])
 
   //test pour visualiser , peut etre supprimé 
   PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-  Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],EST};
-  Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],SUD);
-  Piece *p2 = new OperateurRotation(*tetris_L,tetris_L->coordinates[3],ANTIHORAIRE);
+  Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],0,EST};
+  Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],2,SUD);
+  Piece *p2 = new OperateurRotation(*tetris_L,tetris_L->coordinates[3],3,ANTIHORAIRE);
   cout << &tetris_L->getCoordinates()[0] << " " << &((PieceOperateur*)p)->getPosition() << " " << &((PieceOperateur*)p1)->position<<endl ; 
   cout << "p.trigger({-1,0})"<<endl;
   p->trigger({-1,0});

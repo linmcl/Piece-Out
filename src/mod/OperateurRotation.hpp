@@ -12,7 +12,7 @@ private:
 	OrientationRotation sens;
 
 public:
-	OperateurRotation(PieceConcrete & source, Coordonnee & position, OrientationRotation sens);
+	OperateurRotation(PieceConcrete & source, Coordonnee & position,int idxpos, OrientationRotation sens);
 	virtual void accept(const PieceOperateur &v) ;
 	virtual void visit(OperateurDeplacement &x) const ;
 	virtual void visit(OperateurRotation &x) const;

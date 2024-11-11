@@ -13,9 +13,9 @@ using namespace std;
 int testtriggerDeplacement1(){
     //With
     PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-    Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],EST};
-    Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],SUD);
-    Piece *p2 = new OperateurRotation(*tetris_L,tetris_L->coordinates[3],ANTIHORAIRE);
+    Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],0,EST};
+    Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],2,SUD);
+    Piece *p2 = new OperateurRotation(*tetris_L,tetris_L->coordinates[3],3,ANTIHORAIRE);
     p1->trigger({-1,0});
 
     //When
@@ -34,9 +34,9 @@ int testtriggerDeplacement1(){
 int testtriggerDeplacement2(){
     //With
     PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-    Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],EST};
-    Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],SUD);
-    Piece *p2 = new OperateurRotation(*tetris_L,tetris_L->coordinates[3],HORAIRE);
+    Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],0,EST};
+    Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],2,SUD);
+    Piece *p2 = new OperateurRotation(*tetris_L,tetris_L->coordinates[3],3,HORAIRE);
     p1->trigger({0,2});
 
     //When

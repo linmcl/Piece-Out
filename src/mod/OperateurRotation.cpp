@@ -1,7 +1,7 @@
 #include "OperateurRotation.hpp"
 #include "Piece.hpp"
 #include <iostream>
-OperateurRotation::OperateurRotation(PieceConcrete & source, Coordonnee & position, OrientationRotation sens) : PieceOperateur(source,position) , sens{sens} {};
+OperateurRotation::OperateurRotation(PieceConcrete & source, Coordonnee & position,int idxpos, OrientationRotation sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
 void OperateurRotation::accept(const PieceOperateur &v) {
 	//std::cout << "OperateurRotation::accept" << std::endl ; 
 	v.visit(*this); 

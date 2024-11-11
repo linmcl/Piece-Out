@@ -14,8 +14,11 @@ class PieceOperateur : public Piece {
 	public:
 	PieceConcrete& source;
 	Coordonnee& position;
+	int idxposition;
 
-	PieceOperateur( PieceConcrete & source,Coordonnee & position);
+	PieceOperateur( PieceConcrete & source,Coordonnee & position,int idxpos);
+	~PieceOperateur();
+
 
 	const std::vector<Coordonnee>& getCoordinates() const ;
 	const Coordonnee& getPosition() const;
