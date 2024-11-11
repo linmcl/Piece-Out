@@ -2,7 +2,9 @@
 #include "PieceConcrete.hpp"
 #include <iostream>
 
-PieceOperateur::PieceOperateur(Piece& source,Coordonnee& position): source{source},position{position} {}
+PieceOperateur::PieceOperateur(PieceConcrete& source,Coordonnee& position): source{source},position{position} {
+	source.addOperators(this);
+}
 
 const std::vector<Coordonnee>& PieceOperateur::getCoordinates() const {return source.getCoordinates();}
 

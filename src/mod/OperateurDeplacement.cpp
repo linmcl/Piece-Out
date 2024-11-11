@@ -1,7 +1,7 @@
 #include "OperateurDeplacement.hpp"
 #include "Piece.hpp"
 #include <iostream>
-OperateurDeplacement::OperateurDeplacement(Piece & source, Coordonnee & position, OrientationDeplacement sens) : PieceOperateur(source,position) , sens{sens} {};
+OperateurDeplacement::OperateurDeplacement(PieceConcrete & source, Coordonnee & position, OrientationDeplacement sens) : PieceOperateur(source,position) , sens{sens} {};
 void OperateurDeplacement::accept(const PieceOperateur &v) {
 	//std::cout << "OperateurDeplacment::accept" << std::endl ; 
 	v.visit(*this); 

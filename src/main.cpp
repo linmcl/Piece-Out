@@ -43,7 +43,7 @@ int main(int argc, char const *argv[])
   cout << "p1 : "<< dynamic_cast<PieceOperateur*>(p1)->getPosition() << std::endl<< std::endl; 
   cout << "p2 : " <<((PieceOperateur*)p2)->position << std::endl; 
 
-
+  delete tetris_L;
 /*
 
   Coordonnee a{0, 0};

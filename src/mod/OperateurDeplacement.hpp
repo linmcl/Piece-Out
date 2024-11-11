@@ -13,7 +13,7 @@ class OperateurDeplacement : public PieceOperateur
 	OrientationDeplacement sens;
 
 	public:
-	OperateurDeplacement(Piece & source, Coordonnee & position, OrientationDeplacement sens);
+	OperateurDeplacement(PieceConcrete & source, Coordonnee & position, OrientationDeplacement sens);
 	virtual void accept(const PieceOperateur &v) ;
 	virtual void visit(OperateurDeplacement &x) const ;
 	virtual void visit(OperateurRotation &x) const;

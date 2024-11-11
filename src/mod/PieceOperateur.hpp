@@ -3,6 +3,7 @@
 
 
 #include "Piece.hpp"
+#include "PieceConcrete.hpp"
 #include <iostream>
 
 class OperateurDeplacement;
@@ -11,10 +12,10 @@ class OperateurSymetrie;
 class PieceConcrete;
 class PieceOperateur : public Piece {
 	public:
-	Piece& source;
+	PieceConcrete& source;
 	Coordonnee& position;
 
-	PieceOperateur( Piece & source,Coordonnee & position);
+	PieceOperateur( PieceConcrete & source,Coordonnee & position);
 
 	const std::vector<Coordonnee>& getCoordinates() const ;
 	const Coordonnee& getPosition() const;
