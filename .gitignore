@@ -3,3 +3,5 @@
 main
 /out
 testFiles
+.DS_Store   
+.vscode/
