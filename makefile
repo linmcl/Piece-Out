@@ -35,8 +35,8 @@ coordonnee.o : $(SRC_MOD)/Coordonnee.hpp $(SRC_MOD)/Coordonnee.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/Coordonnee.cpp -o $(OUT_DIR)/Coordonnee.o
 
 clean : 
-	rm out -rd
-	rm main
+	rm -rd out
+	rm main testFiles
 
 #Pour nouveau test on ajoute le nom de regle apres la dernier puis on ajoute le chemin relatif du .o en question
 testAll : testMain.o 
