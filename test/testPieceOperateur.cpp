@@ -16,8 +16,7 @@ int testConstructorPieceOperateur(){
     Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],SUD);
     bool b =  &tetris_L->getCoordinates()[0] == &((PieceOperateur*)p)->getPosition() && &tetris_L->getCoordinates()[2] == &((PieceOperateur*)p1)->getPosition();
 
-    delete p;
-    delete p1;
+
     delete tetris_L; 
     return b  ;
 }

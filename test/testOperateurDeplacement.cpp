@@ -20,14 +20,11 @@ int testtriggerDeplacement1(){
 
     //When
     vector<Coordonnee> positions = tetris_L->getCoordinates(); 
-    bool a =  positions[0]== Coordonnee{0,0} ; 
+    bool a =  positions[0]== Coordonnee{0,0} &&positions[0] == ((PieceOperateur*)p)->getPosition();; 
     bool b =  positions[1]== Coordonnee{0,1} ;
-    bool c =  positions[2]== Coordonnee{0,2} ;
-    bool d = positions[3]== Coordonnee{1,2} ;   
+    bool c =  positions[2]== Coordonnee{0,2} && positions[2] == ((PieceOperateur*)p1)->getPosition();;
+    bool d = positions[3]== Coordonnee{1,2} && positions[3] == ((PieceOperateur*)p2)->getPosition();;   
 
-    delete p;
-    delete p1;
-    delete p2;
     delete tetris_L; 
 
     return a && b && c && d ;
@@ -44,14 +41,12 @@ int testtriggerDeplacement2(){
 
     //When
     vector<Coordonnee> positions = tetris_L->getCoordinates(); 
-    bool a =  positions[0]== Coordonnee{0,1} ; 
+    bool a =  positions[0]== Coordonnee{0,1} && positions[0]== ((PieceOperateur*)p)->getPosition() ; 
     bool b =  positions[1]== Coordonnee{0,2} ;
-    bool c =  positions[2]== Coordonnee{0,3} ;
-    bool d = positions[3]== Coordonnee{1,3} ;   
+    bool c =  positions[2]== Coordonnee{0,3} && positions[2] == ((PieceOperateur*)p1)->getPosition();
+    bool d = positions[3]== Coordonnee{1,3}  && positions[3] == ((PieceOperateur*)p2)->getPosition(); 
 
-    delete p;
-    delete p1;
-    delete p2;
+  
     delete tetris_L; 
 
     return a && b && c && d ;
