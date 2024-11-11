@@ -11,14 +11,17 @@ class OperateurSymetrie;
 class PieceConcrete;
 class PieceOperateur : public Piece {
 	public:
-	Piece & source;
-	std::pair<int, int> position;
+	Piece& source;
+	Coordonnee& position;
 
-	PieceOperateur(Piece & source, const std::pair<int,int> & position);
+	PieceOperateur( Piece & source,Coordonnee & position);
 
-	const std::vector<std::pair<int, int>>& getCoordinates() const ;
-	void trigger(const std::pair<int,int> & relativePos, Piece &origin);
-	virtual void mapPosition(std::pair<int, int> &) const =0; 
+	const std::vector<Coordonnee>& getCoordinates() const ;
+	const Coordonnee& getPosition() const;
+
+	void trigger(const Coordonnee & relativePos, Piece &origin);
+	virtual void mapPosition(Coordonnee &) const =0; 
+	
 	virtual void visit(PieceConcrete &p) const;
 	
 	virtual void visit(OperateurDeplacement &) const =0;

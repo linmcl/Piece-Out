@@ -33,6 +33,7 @@ public:
   //Differentes fonction de manipulation de coordonnee
   void plus(int, int);
   void moins(int, int);
+
   
 };
 
