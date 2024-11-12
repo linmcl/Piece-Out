@@ -5,14 +5,18 @@
 #include "Piece.hpp"
 
 class PieceConcrete : public Piece {
-	public :
-	std::vector<std::pair<int, int>> coordinates;
+public:
+	std::vector<Coordonnee> coordinates;
+	std::vector<PieceOperateur*> operators;
+public:
 
-	PieceConcrete(const std::vector<std::pair<int, int>>& coords);
-	const std::vector<std::pair<int, int>>& getCoordinates() const;
-	void trigger(const std::pair<int,int> & coord, Piece &origin);
+	PieceConcrete(std::initializer_list<Coordonnee> liste);
+	~PieceConcrete();
+
+	const std::vector<Coordonnee>& getCoordinates() const;
+	void trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
-    
+	void addOperators(PieceOperateur* ops);
 };
 
 #endif

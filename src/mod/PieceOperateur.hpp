@@ -3,6 +3,7 @@
 
 
 #include "Piece.hpp"
+#include "PieceConcrete.hpp"
 #include <iostream>
 
 class OperateurDeplacement;
@@ -11,14 +12,20 @@ class OperateurSymetrie;
 class PieceConcrete;
 class PieceOperateur : public Piece {
 	public:
-	Piece & source;
-	std::pair<int, int> position;
+	PieceConcrete& source;
+	Coordonnee& position;
+	int idxposition;
 
-	PieceOperateur(Piece & source, const std::pair<int,int> & position);
+	PieceOperateur( PieceConcrete & source,Coordonnee & position,int idxpos);
+	~PieceOperateur();
 
-	const std::vector<std::pair<int, int>>& getCoordinates() const ;
-	void trigger(const std::pair<int,int> & relativePos, Piece &origin);
-	virtual void mapPosition(std::pair<int, int> &) const =0; 
+
+	const std::vector<Coordonnee>& getCoordinates() const ;
+	const Coordonnee& getPosition() const;
+
+	void trigger(const Coordonnee & relativePos, Piece &origin);
+	virtual void mapPosition(Coordonnee &) const =0; 
+	
 	virtual void visit(PieceConcrete &p) const;
 	
 	virtual void visit(OperateurDeplacement &) const =0;
