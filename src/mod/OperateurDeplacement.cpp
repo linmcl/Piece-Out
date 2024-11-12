@@ -1,21 +1,22 @@
 #include "OperateurDeplacement.hpp"
 #include "Piece.hpp"
+#include "OperateurRotation.hpp"
 #include <iostream>
-OperateurDeplacement::OperateurDeplacement(PieceConcrete & source, Coordonnee & position,int idxpos, OrientationDeplacement sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+
+
+/* fonctions Initialisation Destructeur */
+
+OperateurDeplacement::OperateurDeplacement(Piece& source, Coordonnee position,int idxpos, OrientationDeplacement sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+
+/* fonctions */
+
 void OperateurDeplacement::accept(const PieceOperateur &v) {
-	//std::cout << "OperateurDeplacment::accept" << std::endl ; 
+	std::cout << "OperateurDeplacment::accept(PieceOperateur)" << std::endl ; 
 	v.visit(*this); 
 }
 
-void OperateurDeplacement::visit(OperateurDeplacement &x) const {
-    //std::cout << "OperateurDeplacement::visite " << std::endl;
-	x.source.accept(*this); 
-}
-void OperateurDeplacement::visit(OperateurRotation &x) const {}; //TODO?
-void OperateurDeplacement::visit(OperateurSymetrie &x) const {}; //TODO?
-
 void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
-	//std::cout<< "OperateurDeplacement::mapPosition" << std::endl ; 
+	std::cout<< "OperateurDeplacement::mapPosition" << std::endl ; 
 	switch (sens) {
 		case NORD : pos.plus(0,-1); break;
 		case SUD : pos.plus(0,1); break;
@@ -23,3 +24,20 @@ void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
 		case OUEST : pos.plus(-1,0); break;
 	}
 }
+
+/* fonction visit*/
+
+void OperateurDeplacement::visit(OperateurDeplacement &x) const {
+    std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
+	mapPosition(x.position);
+	x.source.accept(*this); 
+}
+void OperateurDeplacement::visit(OperateurRotation &x) const {
+	std::cout << "OperateurDeplacement::visite(OperateurRotation) " << std::endl;
+	mapPosition(x.position);
+	x.source.accept(*this); 
+};
+void OperateurDeplacement::visit(OperateurSymetrie &x) const {
+	//TODO
+};
+

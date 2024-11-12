@@ -1,22 +1,32 @@
 #include "OperateurRotation.hpp"
+#include "OperateurDeplacement.hpp"
 #include "Piece.hpp"
 #include <iostream>
-OperateurRotation::OperateurRotation(PieceConcrete & source, Coordonnee & position,int idxpos, OrientationRotation sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+
+/* fonctions d'initialisation , destructeur */
+
+OperateurRotation::OperateurRotation(Piece & source, Coordonnee  position,int idxpos, OrientationRotation sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+
+/* fonctions */
+
 void OperateurRotation::accept(const PieceOperateur &v) {
-	//std::cout << "OperateurRotation::accept" << std::endl ; 
+	std::cout << "OperateurRotation::accept(PieceOperateur)" << std::endl ; 
 	v.visit(*this); 
 }
-
-void OperateurRotation::visit(OperateurDeplacement &x) const {}; //TODO?
-
+void OperateurRotation::visit(OperateurDeplacement &x) const {
+    std::cout << "OperateurRotation::visite(OperateurDeplacement) " << std::endl;
+    mapPosition(x.position);
+	x.source.accept(*this); 
+}; 
 void OperateurRotation::visit(OperateurRotation &x) const {
-    //std::cout << "OperateurRotation::visite " << std::endl;
+    std::cout << "OperateurRotation::visite(OperateurRotation) " << std::endl;
+    mapPosition(x.position);
 	x.source.accept(*this); 
 }; 
 void OperateurRotation::visit(OperateurSymetrie &x) const {}; //TODO?
 
 void OperateurRotation::mapPosition(Coordonnee & pos) const {
-	//std::cout<< "OperateurRotation::mapPosition" << std::endl ; 
+	std::cout<< "OperateurRotation::mapPosition" << std::endl ; 
     Coordonnee centre{position}; 
     Coordonnee tmppos(pos);
 	switch (sens) {

@@ -9,17 +9,25 @@ enum OrientationDeplacement {NORD, SUD, EST, OUEST};
 
 class OperateurDeplacement : public PieceOperateur
 {
-	private : 
+private : 
 	OrientationDeplacement sens;
 
-	public:
-	OperateurDeplacement(PieceConcrete & source, Coordonnee & position,int idxpos, OrientationDeplacement sens);
-	virtual void accept(const PieceOperateur &v) ;
+public:
+	/* fonctions Initialisation Destructeur */
+	OperateurDeplacement(Piece& source, Coordonnee position,int idxpos, OrientationDeplacement sens);
+	~OperateurDeplacement() =default;
+	/* fonctions*/
+
 	virtual void visit(OperateurDeplacement &x) const ;
 	virtual void visit(OperateurRotation &x) const;
 	virtual void visit(OperateurSymetrie &x) const;
-	
+	virtual void accept(const PieceOperateur &v) ;
 	virtual void mapPosition( Coordonnee & pos) const;
+
+	/* friends */
+
+	friend class OperateurRotation; //a changer
+	friend class OperateurSymetrie;
 };
 
 #endif

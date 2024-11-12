@@ -5,15 +5,21 @@
 #include <vector>
 #include "Coordonnee.hpp"
 
+
 class PieceOperateur;
+
 class Piece {
-	public :
+public :
+	/* fonctions Initialisation Destructeur */
+
+	Piece() = default ; 
 	virtual ~Piece();
 
+	/* fonctions */
 
+	virtual const std::vector<Coordonnee>& getCoordinates() const =0 ;
 	virtual void trigger(const Coordonnee& coord , Piece &origin)=0;
 	void trigger(const Coordonnee & coord );
-	virtual const std::vector<Coordonnee>& getCoordinates() const =0 ;
 	virtual void accept(const PieceOperateur &v)=0;
 };
 

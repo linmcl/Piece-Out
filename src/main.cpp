@@ -11,24 +11,24 @@ int main(int argc, char const *argv[])
 
   //test pour visualiser , peut etre supprimé 
   PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-  Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],0,EST};
-  Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],2,SUD);
-  Piece *p2 = new OperateurRotation(*tetris_L,tetris_L->coordinates[3],3,ANTIHORAIRE);
-  cout << &tetris_L->getCoordinates()[0] << " " << &((PieceOperateur*)p)->getPosition() << " " << &((PieceOperateur*)p1)->position<<endl ; 
+  Piece *p = new OperateurDeplacement{*tetris_L,{tetris_L->getCoordinates()[0]},0,EST};
+  Piece *p1 = new OperateurDeplacement(*p,{tetris_L->getCoordinates()[2]},2,SUD);
+  Piece *p2 = new OperateurRotation(*p1,{tetris_L->getCoordinates()[3]},3,ANTIHORAIRE);
+  cout << &tetris_L->getCoordinates()[0] << " " << &((PieceOperateur*)p)->getPosition() << " " << &((PieceOperateur*)p1)->getPosition()<<endl ; 
   cout << "p.trigger({-1,0})"<<endl;
-  p->trigger({-1,0});
+  p2->trigger({-1,0});
   std::cout << std::endl; 
 
   cout << "p.trigger({0,0})" << endl;
-  p->trigger({0,0});
+  p2->trigger({0,0});
   cout << p->getCoordinates()[0] << std::endl; 
-  cout << "p : " <<((PieceOperateur*)p)->position << std::endl; 
+  cout << "p : " <<((PieceOperateur*)p)->getPosition() << std::endl; 
   cout << "p1 : "<< dynamic_cast<PieceOperateur*>(p1)->getPosition() << std::endl<< std::endl; 
-
+/*
   cout << "p1.trigger({1,2})" << endl ; 
   p1->trigger({1,2});
   cout << p->getCoordinates()[0] << std::endl; 
-    cout << "p : " <<((PieceOperateur*)p)->position << std::endl; 
+  cout << "p : " <<((PieceOperateur*)p)->position << std::endl; 
   cout << p->getCoordinates()[1] << std::endl; 
   cout << "p1 : "<< dynamic_cast<PieceOperateur*>(p1)->getPosition() << std::endl<< std::endl; 
   cout << "p2 : " <<((PieceOperateur*)p2)->position << std::endl<<std::endl; 
@@ -42,8 +42,8 @@ int main(int argc, char const *argv[])
 
   cout << "p1 : "<< dynamic_cast<PieceOperateur*>(p1)->getPosition() << std::endl<< std::endl; 
   cout << "p2 : " <<((PieceOperateur*)p2)->position << std::endl; 
-
-  delete tetris_L;
+*/
+  delete p2;
 /*
 
   Coordonnee a{0, 0};

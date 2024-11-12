@@ -12,13 +12,20 @@ private:
 	OrientationRotation sens;
 
 public:
-	OperateurRotation(PieceConcrete & source, Coordonnee & position,int idxpos, OrientationRotation sens);
+	/* fonctions Initialisation Destructeur */
+	OperateurRotation(Piece & source, Coordonnee position,int idxpos, OrientationRotation sens);
+
+	/* fonctions */
 	virtual void accept(const PieceOperateur &v) ;
 	virtual void visit(OperateurDeplacement &x) const ;
 	virtual void visit(OperateurRotation &x) const;
 	virtual void visit(OperateurSymetrie &x) const;
 	
-	virtual void mapPosition( Coordonnee & pos) const;
+	virtual void mapPosition( Coordonnee & pos) const; 
+
+	/* friends */
+	friend class OperateurDeplacement; // a changer 
+	friend class OperateurSymetrie;
 };
 
 #endif

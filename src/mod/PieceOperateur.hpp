@@ -11,28 +11,31 @@ class OperateurRotation;
 class OperateurSymetrie;
 class PieceConcrete;
 class PieceOperateur : public Piece {
-	public:
-	PieceConcrete& source;
-	Coordonnee& position;
-	int idxposition;
+protected:
+	Piece& source;
+	Coordonnee position;
+	const int idxposition ; // a voir si on garde l'indice dans le tableau ou si 
 
-	PieceOperateur( PieceConcrete & source,Coordonnee & position,int idxpos);
-	~PieceOperateur();
+public : 
+	/* Constructor Destructor Copy */
+	PieceOperateur( Piece & source,Coordonnee position,int idxpos);
+	~PieceOperateur();	
 
-
-	const std::vector<Coordonnee>& getCoordinates() const ;
+	/* Getter Setter */
 	const Coordonnee& getPosition() const;
 
+	/* fonctions*/
+
+	virtual const std::vector<Coordonnee>& getCoordinates() const ;
 	void trigger(const Coordonnee & relativePos, Piece &origin);
 	virtual void mapPosition(Coordonnee &) const =0; 
 	
 	virtual void visit(PieceConcrete &p) const;
-	
 	virtual void visit(OperateurDeplacement &) const =0;
 	virtual void visit(OperateurRotation &) const =0;
 	virtual void visit(OperateurSymetrie &) const =0;
-
 	virtual void accept(const PieceOperateur &v)=0;
+
 };
 
 #endif

@@ -2,24 +2,33 @@
 #include "PieceConcrete.hpp"
 #include <iostream>
 
-PieceOperateur::PieceOperateur(PieceConcrete& source,Coordonnee& position,int idxpos): source{source},position{position},idxposition{idxpos} {
-	source.addOperators(this);
-}
-PieceOperateur::~PieceOperateur() {};
+/* fonctions Initialisation Destructeur*/
 
-const std::vector<Coordonnee>& PieceOperateur::getCoordinates() const {return source.getCoordinates();}
+PieceOperateur::PieceOperateur(Piece& source,Coordonnee position,int idxpos): source{source},position{position},idxposition{idxpos} {
+}
+PieceOperateur::~PieceOperateur() {
+	delete &source ; 
+	std::cout << "Destructeur Operateur" << std::endl;
+};
 
-void PieceOperateur::trigger(const Coordonnee & relativePos, Piece &origin) {
-    //std::cout << "PieceOperateur::trigger" << std::endl ; 
-	if (relativePos==position) origin.accept(*this);
-	//else source.trigger(relativePos, origin);
-}
-	
-void PieceOperateur::visit(PieceConcrete &p) const { 
-    //std::cout << "PieceOperateur::visit" << std::endl; 
-	for(Coordonnee& x : p.coordinates) mapPosition(x);
-}
-	
+/* fonctions Setter Getter*/
+
 const Coordonnee& PieceOperateur::getPosition() const {
 	return this->position ;
 }
+
+ /* fonctions */
+
+const std::vector<Coordonnee>& PieceOperateur::getCoordinates() const {return source.getCoordinates();}
+void PieceOperateur::trigger(const Coordonnee & relativePos, Piece &origin) {
+    std::cout << "PieceOperateur::trigger" << std::endl ; 
+	if (relativePos==position) origin.accept(*this);
+	else source.trigger(relativePos, origin);
+}
+
+void PieceOperateur::visit(PieceConcrete &p) const { 
+    std::cout << "PieceOperateur::visit" << std::endl; 
+	for(Coordonnee& x : p.coordinates) mapPosition(x);
+}
+	
+
