@@ -20,12 +20,12 @@ public:
 
 	/* fonctions*/
 
-	virtual void visit(OperateurDeplacement &x) const ;
+	virtual void visit(OperateurDeplacement &x) const;
 	virtual void visit(OperateurRotation &x) const;
 	virtual void visit(OperateurSymetrie &x) const;
-	virtual void accept(const PieceOperateur &v) ;
+	virtual void accept(const PieceOperateur &v);
 	virtual void mapPosition( Coordonnee & pos) const;
-	Piece* clone()const;
+	virtual Piece* clone()const;
 	/* friends */
 
 	friend class OperateurRotation; //a changer

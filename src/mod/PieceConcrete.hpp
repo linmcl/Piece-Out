@@ -20,10 +20,7 @@ public:
 	const std::vector<Coordonnee>& getCoordinates() const;
 	void trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
-	Piece* clone() const ; 
-
-	static void pp_coordinates(const std::vector<Coordonnee>&); 
-
+	virtual Piece* clone() const;
 
 	/* friends */
 	friend class PieceOperateur; 

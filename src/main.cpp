@@ -28,9 +28,9 @@ int main(int argc, char const *argv[])
   Piece* p2_clone = p2->clone(); 
   p2_clone->trigger({1,0});
   std::cout << "p2 :" << std::endl ;
-  PieceConcrete::pp_coordinates(p2->getCoordinates());
+  Coordonnee::pp_coordinates(p2->getCoordinates());
   std::cout << "p2_clone :" << std::endl ;
-  PieceConcrete::pp_coordinates(p2_clone->getCoordinates());
+  Coordonnee::pp_coordinates(p2_clone->getCoordinates());
 
 
 /*

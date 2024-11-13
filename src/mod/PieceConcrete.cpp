@@ -24,11 +24,6 @@ void PieceConcrete::accept(const PieceOperateur & v) {
     v.visit(*this);
 }  
 
-void PieceConcrete::pp_coordinates(const std::vector<Coordonnee>& coordinates){
-    for(const Coordonnee& c : coordinates){
-        std::cout << c << std::endl; 
-    }
-}
 
 Piece* PieceConcrete::clone() const{
     return new PieceConcrete(*this);
