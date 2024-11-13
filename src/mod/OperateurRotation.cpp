@@ -5,8 +5,8 @@
 
 /* fonctions d'initialisation , destructeur */
 
-OperateurRotation::OperateurRotation(Piece & source, Coordonnee  position,int idxpos, OrientationRotation sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
-
+OperateurRotation::OperateurRotation(Piece * source, Coordonnee  position,int idxpos, OrientationRotation sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+OperateurRotation::OperateurRotation(const OperateurRotation& x):PieceOperateur{x},sens{x.sens} {};
 /* fonctions */
 
 void OperateurRotation::accept(const PieceOperateur &v) {
@@ -16,12 +16,12 @@ void OperateurRotation::accept(const PieceOperateur &v) {
 void OperateurRotation::visit(OperateurDeplacement &x) const {
     std::cout << "OperateurRotation::visite(OperateurDeplacement) " << std::endl;
     mapPosition(x.position);
-	x.source.accept(*this); 
+	x.source->accept(*this); 
 }; 
 void OperateurRotation::visit(OperateurRotation &x) const {
     std::cout << "OperateurRotation::visite(OperateurRotation) " << std::endl;
     mapPosition(x.position);
-	x.source.accept(*this); 
+	x.source->accept(*this); 
 }; 
 void OperateurRotation::visit(OperateurSymetrie &x) const {}; //TODO?
 
@@ -39,4 +39,7 @@ void OperateurRotation::mapPosition(Coordonnee & pos) const {
             pos.setY(tmppos.getX()-centre.getX()+centre.getY());
             break ; 
 	}
+}
+Piece* OperateurRotation::clone()const{
+    return new OperateurRotation(*this);
 }

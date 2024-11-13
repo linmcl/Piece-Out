@@ -6,7 +6,8 @@
 
 /* fonctions Initialisation Destructeur */
 
-OperateurDeplacement::OperateurDeplacement(Piece& source, Coordonnee position,int idxpos, OrientationDeplacement sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+OperateurDeplacement::OperateurDeplacement(Piece* source, Coordonnee position,int idxpos, OrientationDeplacement sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+OperateurDeplacement::OperateurDeplacement(const OperateurDeplacement& x):PieceOperateur{x},sens{x.sens} {};
 
 /* fonctions */
 
@@ -30,14 +31,17 @@ void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
 void OperateurDeplacement::visit(OperateurDeplacement &x) const {
     std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
 	mapPosition(x.position);
-	x.source.accept(*this); 
+	x.source->accept(*this); 
 }
 void OperateurDeplacement::visit(OperateurRotation &x) const {
 	std::cout << "OperateurDeplacement::visite(OperateurRotation) " << std::endl;
 	mapPosition(x.position);
-	x.source.accept(*this); 
+	x.source->accept(*this); 
 };
 void OperateurDeplacement::visit(OperateurSymetrie &x) const {
 	//TODO
 };
+Piece* OperateurDeplacement::clone()const{
+	return new OperateurDeplacement(*this);
+}
 

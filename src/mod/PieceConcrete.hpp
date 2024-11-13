@@ -13,12 +13,16 @@ public:
 
 	PieceConcrete(std::initializer_list<Coordonnee> liste);
 	~PieceConcrete();
+	PieceConcrete(const PieceConcrete&);
 
 	/* fonctions */
 
 	const std::vector<Coordonnee>& getCoordinates() const;
 	void trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
+	Piece* clone() const ; 
+
+	static void pp_coordinates(const std::vector<Coordonnee>&); 
 
 
 	/* friends */

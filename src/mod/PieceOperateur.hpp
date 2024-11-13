@@ -12,17 +12,19 @@ class OperateurSymetrie;
 class PieceConcrete;
 class PieceOperateur : public Piece {
 protected:
-	Piece& source;
+	Piece* source;
 	Coordonnee position;
 	const int idxposition ; // a voir si on garde l'indice dans le tableau ou si 
 
 public : 
 	/* Constructor Destructor Copy */
-	PieceOperateur( Piece & source,Coordonnee position,int idxpos);
+	PieceOperateur( Piece * source,Coordonnee position,int idxpos);
 	~PieceOperateur();	
+	PieceOperateur(const PieceOperateur&);
 
 	/* Getter Setter */
 	const Coordonnee& getPosition() const;
+	const int getidxPosition() const ;
 
 	/* fonctions*/
 

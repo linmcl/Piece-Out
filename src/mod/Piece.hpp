@@ -21,6 +21,7 @@ public :
 	virtual void trigger(const Coordonnee& coord , Piece &origin)=0;
 	void trigger(const Coordonnee & coord );
 	virtual void accept(const PieceOperateur &v)=0;
+	virtual Piece* clone() const =0; 
 };
 
 #endif 
