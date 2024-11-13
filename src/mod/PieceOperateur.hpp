@@ -3,6 +3,7 @@
 
 
 #include "Piece.hpp"
+#include "PieceConcrete.hpp"
 #include <iostream>
 
 class OperateurDeplacement;
@@ -10,22 +11,33 @@ class OperateurRotation;
 class OperateurSymetrie;
 class PieceConcrete;
 class PieceOperateur : public Piece {
-	public:
-	Piece & source;
-	std::pair<int, int> position;
+protected:
+	Piece* source;
+	Coordonnee position;
+	const int idxposition ; // a voir si on garde l'indice dans le tableau ou si 
 
-	PieceOperateur(Piece & source, const std::pair<int,int> & position);
+public : 
+	/* Constructor Destructor Copy */
+	PieceOperateur( Piece * source,Coordonnee position,int idxpos);
+	~PieceOperateur();	
+	PieceOperateur(const PieceOperateur&);
 
-	const std::vector<std::pair<int, int>>& getCoordinates() const ;
-	void trigger(const std::pair<int,int> & relativePos, Piece &origin);
-	virtual void mapPosition(std::pair<int, int> &) const =0; 
-	virtual void visit(PieceConcrete &p) const;
+	/* Getter Setter */
+	const Coordonnee& getPosition() const;
+	const int getidxPosition() const ;
+
+	/* fonctions*/
+
+	virtual const std::vector<Coordonnee>& getCoordinates() const ;
+	void trigger(const Coordonnee & relativePos, Piece &origin);
+	virtual void mapPosition(Coordonnee &) const =0; 
 	
+	virtual void visit(PieceConcrete &p) const;
 	virtual void visit(OperateurDeplacement &) const =0;
 	virtual void visit(OperateurRotation &) const =0;
 	virtual void visit(OperateurSymetrie &) const =0;
-
 	virtual void accept(const PieceOperateur &v)=0;
+
 };
 
 #endif

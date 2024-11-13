@@ -3,14 +3,25 @@
 
 #include <utility>
 #include <vector>
+#include "Coordonnee.hpp"
+
 
 class PieceOperateur;
+
 class Piece {
-	public :
-	virtual void trigger(const std::pair<int,int> & coord , Piece &origin)=0;
-	void trigger(const std::pair<int,int> & coord );
-	virtual const std::vector<std::pair<int, int>>& getCoordinates() const =0 ;
+public :
+	/* fonctions Initialisation Destructeur */
+
+	Piece() = default ; 
+	virtual ~Piece();
+
+	/* fonctions */
+
+	virtual const std::vector<Coordonnee>& getCoordinates() const =0 ;
+	virtual void trigger(const Coordonnee& coord , Piece &origin)=0;
+	void trigger(const Coordonnee & coord );
 	virtual void accept(const PieceOperateur &v)=0;
+	virtual Piece* clone() const =0; 
 };
 
 #endif 

@@ -5,14 +5,25 @@
 #include "Piece.hpp"
 
 class PieceConcrete : public Piece {
-	public :
-	std::vector<std::pair<int, int>> coordinates;
+private:
+	std::vector<Coordonnee> coordinates;
+public:
 
-	PieceConcrete(const std::vector<std::pair<int, int>>& coords);
-	const std::vector<std::pair<int, int>>& getCoordinates() const;
-	void trigger(const std::pair<int,int> & coord, Piece &origin);
+	/* fonctions Initialisation Destructeur */
+
+	PieceConcrete(std::initializer_list<Coordonnee> liste);
+	~PieceConcrete();
+	PieceConcrete(const PieceConcrete&);
+
+	/* fonctions */
+
+	const std::vector<Coordonnee>& getCoordinates() const;
+	void trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
-    
+	virtual Piece* clone() const;
+
+	/* friends */
+	friend class PieceOperateur; 
 };
 
 #endif

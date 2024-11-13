@@ -1,7 +1,13 @@
 #include "Piece.hpp"
 #include "iostream"
 
-void Piece::trigger(const std::pair<int,int> & coord ) { 
+/* fonctions Initialisation Destructeur */
+Piece::~Piece() {         
+}
+
+/* fonctions */
+
+void Piece::trigger(const Coordonnee & coord ) { 
     std::cout <<"Piece::trigger" << std::endl; 
     trigger(coord, *this);
 }

@@ -1,0 +1,45 @@
+#include "OperateurRotation.hpp"
+#include "OperateurDeplacement.hpp"
+#include "Piece.hpp"
+#include <iostream>
+
+/* fonctions d'initialisation , destructeur */
+
+OperateurRotation::OperateurRotation(Piece * source, Coordonnee  position,int idxpos, OrientationRotation sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+OperateurRotation::OperateurRotation(const OperateurRotation& x):PieceOperateur{x},sens{x.sens} {};
+/* fonctions */
+
+void OperateurRotation::accept(const PieceOperateur &v) {
+	std::cout << "OperateurRotation::accept(PieceOperateur)" << std::endl ; 
+	v.visit(*this); 
+}
+void OperateurRotation::visit(OperateurDeplacement &x) const {
+    std::cout << "OperateurRotation::visite(OperateurDeplacement) " << std::endl;
+    mapPosition(x.position);
+	x.source->accept(*this); 
+}; 
+void OperateurRotation::visit(OperateurRotation &x) const {
+    std::cout << "OperateurRotation::visite(OperateurRotation) " << std::endl;
+    mapPosition(x.position);
+	x.source->accept(*this); 
+}; 
+void OperateurRotation::visit(OperateurSymetrie &x) const {}; //TODO?
+
+void OperateurRotation::mapPosition(Coordonnee & pos) const {
+	std::cout<< "OperateurRotation::mapPosition" << std::endl ; 
+    Coordonnee centre{position}; 
+    Coordonnee tmppos(pos);
+	switch (sens) {
+		case ANTIHORAIRE :  
+            pos.setX((tmppos.getY()-centre.getY())+centre.getX());
+            pos.setY(-(tmppos.getX()-centre.getX())+centre.getY());
+            break ; 
+        case HORAIRE : 
+            pos.setX(-(tmppos.getY()-centre.getY())+centre.getX());
+            pos.setY(tmppos.getX()-centre.getX()+centre.getY());
+            break ; 
+	}
+}
+Piece* OperateurRotation::clone()const{
+    return new OperateurRotation(*this);
+}
