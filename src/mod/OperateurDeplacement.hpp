@@ -3,8 +3,7 @@
 
 #include <iostream>
 #include "PieceOperateur.hpp"
-
-enum OrientationDeplacement {NORD, SUD, EST, OUEST};
+#include "OrientationDeplacement.hpp"
 
 
 class OperateurDeplacement : public PieceOperateur
@@ -25,6 +24,11 @@ public:
 	virtual void visit(OperateurSymetrie &x) const;
 	virtual void accept(const PieceOperateur &v);
 	virtual void mapPosition( Coordonnee & pos) const;
+
+	virtual bool isRotation(OrientationRotation)const ;
+	virtual bool isDeplacement(OrientationDeplacement)const; 
+
+
 	virtual Piece* clone()const;
 	/* friends */
 

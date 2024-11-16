@@ -10,23 +10,23 @@ OperateurRotation::OperateurRotation(const OperateurRotation& x):PieceOperateur{
 /* fonctions */
 
 void OperateurRotation::accept(const PieceOperateur &v) {
-	std::cout << "OperateurRotation::accept(PieceOperateur)" << std::endl ; 
+	//std::cout << "OperateurRotation::accept(PieceOperateur)" << std::endl ; 
 	v.visit(*this); 
 }
 void OperateurRotation::visit(OperateurDeplacement &x) const {
-    std::cout << "OperateurRotation::visite(OperateurDeplacement) " << std::endl;
+    //std::cout << "OperateurRotation::visite(OperateurDeplacement) " << std::endl;
     mapPosition(x.position);
 	x.source->accept(*this); 
 }; 
 void OperateurRotation::visit(OperateurRotation &x) const {
-    std::cout << "OperateurRotation::visite(OperateurRotation) " << std::endl;
+    //std::cout << "OperateurRotation::visite(OperateurRotation) " << std::endl;
     mapPosition(x.position);
 	x.source->accept(*this); 
 }; 
 void OperateurRotation::visit(OperateurSymetrie &x) const {}; //TODO?
 
 void OperateurRotation::mapPosition(Coordonnee & pos) const {
-	std::cout<< "OperateurRotation::mapPosition" << std::endl ; 
+	//std::cout<< "OperateurRotation::mapPosition" << std::endl ; 
     Coordonnee centre{position}; 
     Coordonnee tmppos(pos);
 	switch (sens) {
@@ -40,6 +40,14 @@ void OperateurRotation::mapPosition(Coordonnee & pos) const {
             break ; 
 	}
 }
+
+bool OperateurRotation::isRotation(OrientationRotation o)const {
+    return sens==o;
+}
+bool OperateurRotation::isDeplacement(OrientationDeplacement o)const{
+    return false; 
+}
+
 Piece* OperateurRotation::clone()const{
     return new OperateurRotation(*this);
 }
