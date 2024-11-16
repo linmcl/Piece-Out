@@ -64,6 +64,9 @@ void Coordonnee::moins(int x, int y){
   setY(getY()-y);
 }
 
+std::string Coordonnee::to_string()const{
+  return "("+std::to_string(coord.first)+","+std::to_string(coord.second)+ ")";
+}
 
 void Coordonnee::pp_coordinates(const std::vector<Coordonnee>& coordinates){
     for(const Coordonnee& c : coordinates){

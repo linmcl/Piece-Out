@@ -16,7 +16,7 @@ int testtriggerRotation1(){
     Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
     Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
     Piece *p2 = new OperateurRotation(p1,tetris_L->getCoordinates()[3],3,ANTIHORAIRE);
-    p2->trigger({-1,0});
+    p2->trigger({-1,0},ANTIHORAIRE);
 
     //When
     vector<Coordonnee> positions = tetris_L->getCoordinates(); 
@@ -37,7 +37,7 @@ int testtriggerRotation2(){
     Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
     Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
     Piece *p2 = new OperateurRotation(p1,tetris_L->getCoordinates()[3],3,HORAIRE);
-    p2->trigger({1,2});
+    p2->trigger({1,2},HORAIRE);
 
     //When
     vector<Coordonnee> positions = tetris_L->getCoordinates(); 

@@ -34,7 +34,10 @@ public:
   void plus(int, int);
   void moins(int, int);
 
+  std::string to_string()const;
+
   static void pp_coordinates(const std::vector<Coordonnee>&); 
+
 
 
   

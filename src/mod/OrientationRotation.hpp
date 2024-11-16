@@ -1,0 +1,6 @@
+#ifndef _ORIENTATIONROTATION
+#define _ORIENTATIONROTATION
+
+enum OrientationRotation {HORAIRE,ANTIHORAIRE};
+
+#endif
