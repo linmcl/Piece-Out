@@ -18,7 +18,7 @@ int testtriggerSymetrieNonAction(){
   Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
   Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
   Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,HORIZONTALE);
-  p2->trigger({-1,0});
+  p2->trigger({-1,0},VERTICALE);
 
 
   
@@ -29,7 +29,7 @@ int testtriggerSymetrieNonAction(){
   bool c =  positions[2]== Coordonnee{0,2} && positions[2] == ((PieceOperateur*)p1)->getPosition();
   bool d = positions[3]== Coordonnee{1,2}  && positions[3] == ((PieceOperateur*)p2)->getPosition();
 
-  delete tetris_L; 
+  delete p2; 
 
   return a && b && c && d ;
 
@@ -41,7 +41,7 @@ int testtriggerSymetrieHorizontalAction(){
   Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
   Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
   Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,HORIZONTALE);
-  p2->trigger({1,2});
+  p2->trigger({1,2},HORIZONTALE);
 
 
   
@@ -52,7 +52,7 @@ int testtriggerSymetrieHorizontalAction(){
   bool c =  positions[2]== Coordonnee{0,2} && positions[2] == ((PieceOperateur*)p1)->getPosition();
   bool d = positions[3]== Coordonnee{1,2}  && positions[3] == ((PieceOperateur*)p2)->getPosition();
 
-  delete tetris_L; 
+  delete p2; 
 
   return a && b && c && d ;
 
@@ -66,7 +66,7 @@ int testtriggerSymetrieVerticalAction(){
   Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
   Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
   Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,VERTICALE);
-  p2->trigger({1,2});
+  p2->trigger({1,2},VERTICALE);
   cout << '\n';
 
   for (int i = 0; i<4; i+=1) {
@@ -83,7 +83,7 @@ int testtriggerSymetrieVerticalAction(){
   bool d = positions[3]== Coordonnee{1,2} && positions[3] == ((PieceOperateur*)p2)->getPosition();;   
 
 
-  delete tetris_L; 
+  delete p2; 
 
   return a && b && c && d ;
 

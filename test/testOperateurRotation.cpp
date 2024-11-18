@@ -25,7 +25,7 @@ int testtriggerRotation1(){
     bool c =  positions[2]== Coordonnee{0,2} && positions[2] == ((PieceOperateur*)p1)->getPosition();
     bool d = positions[3]== Coordonnee{1,2}  && positions[3] == ((PieceOperateur*)p2)->getPosition();   
 
-    delete tetris_L; 
+    delete p2; 
 
     return a && b && c && d ;
 

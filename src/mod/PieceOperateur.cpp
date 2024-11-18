@@ -38,6 +38,12 @@ void PieceOperateur::visit(PieceConcrete &p) const {
 	for(Coordonnee& x : p.coordinates) mapPosition(x);
 }
 
+void PieceOperateur::visit(PieceOperateur &x) const {
+	//std::cout << "OperateurDeplacement::visite(OperateurRotation) " << std::endl;
+	mapPosition(x.position);
+	x.source->accept(*this); 
+};
+
 void PieceOperateur::trigger(const Coordonnee& relativePos,OrientationDeplacement o, Piece& origin){
  	//std::cout << "PieceOperateur::trigger" << std::endl ; 
 	if (relativePos==position && isDeplacement(o)) origin.accept(*this);

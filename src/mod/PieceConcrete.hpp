@@ -19,6 +19,7 @@ public:
 	/* fonctions */
 
 	const std::vector<Coordonnee>& getCoordinates() const;
+	/*obsolete*/
 	void trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
 
@@ -27,7 +28,6 @@ public:
 	virtual void trigger(const Coordonnee& coord, OrientationSymetrie, Piece& origin);
 
 	std::string to_string()const; 
-
 
 	virtual Piece* clone() const;
 

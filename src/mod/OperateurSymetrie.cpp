@@ -22,21 +22,7 @@ void OperateurSymetrie::accept(const PieceOperateur &v) {
 	//std::cout << "OperateurSymetrie::accept(PieceOperateur)" << std::endl ; 
 	v.visit(*this); 
 }
-void OperateurSymetrie::visit(OperateurDeplacement &x) const {
-    //std::cout << "OperateurSymetrie::visite(OperateurDeplacement) " << std::endl;
-    mapPosition(x.position);
-	x.source->accept(*this); 
-}; 
-void OperateurSymetrie::visit(OperateurRotation &x) const {
-    //std::cout << "OperateurRotation::visite(OperateurRotation) " << std::endl;
-    mapPosition(x.position);
-	x.source->accept(*this); 
-};
-void OperateurSymetrie::visit(OperateurSymetrie &x) const {
-    //std::cout << "OperateurSymetrie::visite(OperateurSymetrie) " << std::endl;
-    mapPosition(x.position);
-	x.source->accept(*this);     
-};
+
 
 void OperateurSymetrie::mapPosition(Coordonnee & pos) const {
 	//std::cout<< "OperateurRotation::mapPosition" << std::endl ; 
