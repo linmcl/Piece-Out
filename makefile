@@ -6,8 +6,8 @@ SRC_CONT = $(SRC)/cont
 SRC_GUI = $(SRC)/gui
 TEST_DIR = test
 
-main :$(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o piececoncrete.o pieceoperateur.o coordonnee.o 
-	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o  $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/Coordonnee.o
+main :$(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o 
+	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o  $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o
 
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
@@ -25,6 +25,9 @@ operateurdeplacement.o : $(SRC_MOD)/OperateurDeplacement.hpp $(SRC_MOD)/Operateu
 operateurrotation.o : $(SRC_MOD)/OperateurRotation.hpp  $(SRC_MOD)/OperateurRotation.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/OperateurRotation.cpp -o $(OUT_DIR)/OperateurRotation.o
 
+operateursymetrie.o : $(SRC_MOD)/OperateurSymetrie.hpp  $(SRC_MOD)/OperateurSymetrie.cpp $(OUT_DIR)
+	$(CPP) -c $(SRC_MOD)/OperateurSymetrie.cpp -o $(OUT_DIR)/OperateurSymetrie.o
+
 piececoncrete.o : $(SRC_MOD)/PieceConcrete.hpp $(SRC_MOD)/PieceConcrete.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/PieceConcrete.cpp -o $(OUT_DIR)/PieceConcrete.o
 
@@ -39,8 +42,8 @@ clean :
 	rm main testFiles
 
 #Pour nouveau test on ajoute le nom de regle apres la dernier puis on ajoute le chemin relatif du .o en question
-testAll : testMain.o 
-	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/PieceOperateur.o
+testAll : testMain.o testCoordonnee testCoordonnee testPieceConcrete testPieceOperateur testOperateurDeplacement testOperateurRotation testOperateurSymetrie
+	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/PieceOperateur.o
 
 
 testMain.o : $(TEST_DIR)/testMain.cpp $(OUT_DIR)
@@ -65,3 +68,5 @@ testOperateurDeplacement : $(TEST_DIR)/testOperateurDeplacement.cpp $(OUT_DIR) p
 testOperateurRotation : $(TEST_DIR)/testOperateurRotation.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o
 	$(CPP) -c $(TEST_DIR)/testOperateurRotation.cpp -o $(OUT_DIR)/testOperateurRotation.o  
 
+testOperateurSymetrie : $(TEST_DIR)/testOperateurSymetrie.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o operateursymetrie.o
+	$(CPP) -c $(TEST_DIR)/testOperateurSymetrie.cpp -o $(OUT_DIR)/testOperateurSymetrie.o  
