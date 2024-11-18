@@ -1,4 +1,5 @@
 #include "PieceOperateur.hpp"
+#include "OrientationSymetrie.hpp"
 #include "PieceConcrete.hpp"
 #include <iostream>
 
@@ -45,6 +46,11 @@ void PieceOperateur::trigger(const Coordonnee& relativePos,OrientationDeplacemen
 void PieceOperateur::trigger(const Coordonnee& relativePos,OrientationRotation o, Piece& origin){
 	//std::cout << "PieceOperateur::trigger" << std::endl ; 
 	if (relativePos==position && isRotation(o) ) origin.accept(*this);
+	else source->trigger(relativePos,o, origin);
+};
+void PieceOperateur::trigger(const Coordonnee& relativePos,OrientationSymetrie o, Piece& origin){
+	//std::cout << "PieceOperateur::trigger" << std::endl ; 
+	if (relativePos==position && isSymetrie(o) ) origin.accept(*this);
 	else source->trigger(relativePos,o, origin);
 };
 

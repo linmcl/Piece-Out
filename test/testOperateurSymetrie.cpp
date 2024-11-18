@@ -15,9 +15,9 @@ using namespace std;
 int testtriggerSymetrieNonAction(){
   //With
   PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-  Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],0,EST};
-  Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],2,SUD);
-  Piece *p2 = new OperateurSymetrie(*tetris_L,tetris_L->coordinates[3],3,HORIZONTALE);
+  Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
+  Piece *p1 = new OperateurDeplacement(tetris_L,tetris_L->getCoordinates()[2],2,SUD);
+  Piece *p2 = new OperateurSymetrie(tetris_L,tetris_L->getCoordinates()[3],3,HORIZONTALE);
   p2->trigger({-1,0});
 
 
@@ -38,9 +38,9 @@ int testtriggerSymetrieNonAction(){
 int testtriggerSymetrieHorizontalAction(){
   //With
   PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-  Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],0,EST};
-  Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],2,SUD);
-  Piece *p2 = new OperateurSymetrie(*tetris_L,tetris_L->coordinates[3],3,HORIZONTALE);
+  Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
+  Piece *p1 = new OperateurDeplacement(tetris_L,tetris_L->getCoordinates()[2],2,SUD);
+  Piece *p2 = new OperateurSymetrie(tetris_L,tetris_L->getCoordinates()[3],3,HORIZONTALE);
   p2->trigger({1,2});
 
 
@@ -61,12 +61,20 @@ int testtriggerSymetrieHorizontalAction(){
 
 int testtriggerSymetrieVerticalAction(){
   //With
-  PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-  Piece *p = new OperateurDeplacement{*tetris_L,tetris_L->coordinates[0],0,EST};
-  Piece *p1 = new OperateurDeplacement(*tetris_L,tetris_L->coordinates[2],2,SUD);
-  Piece *p2 = new OperateurSymetrie(*tetris_L,tetris_L->coordinates[3],3,VERTICALE);
+  PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}});
+  
+  Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
+  Piece *p1 = new OperateurDeplacement(tetris_L,tetris_L->getCoordinates()[2],2,SUD);
+  Piece *p2 = new OperateurSymetrie(tetris_L,tetris_L->getCoordinates()[3],3,VERTICALE);
   p2->trigger({1,2});
+  cout << '\n';
 
+  for (int i = 0; i<4; i+=1) {
+    cout << tetris_L->getCoordinates()[i]<<endl;
+  }
+  cout<<"a " << ((PieceOperateur*)p)->getPosition() <<endl;
+  cout<<"a "<< ((PieceOperateur*)p1)->getPosition() <<endl;
+  cout<<"a "<< ((PieceOperateur*)p2)->getPosition() <<endl;
   //When
   vector<Coordonnee> positions = tetris_L->getCoordinates(); 
   bool a =  positions[0]== Coordonnee{2,0} && positions[0] == ((PieceOperateur*)p)->getPosition();; 

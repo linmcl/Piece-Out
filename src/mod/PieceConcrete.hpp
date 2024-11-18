@@ -2,6 +2,7 @@
 #define _PIECECONCRETE
 
 #include <iostream>
+#include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
 
 class PieceConcrete : public Piece {
@@ -23,6 +24,7 @@ public:
 
 	virtual void trigger(const Coordonnee& coord, OrientationDeplacement o, Piece& origin);
 	virtual void trigger(const Coordonnee& coord, OrientationRotation, Piece& origin);
+	virtual void trigger(const Coordonnee& coord, OrientationSymetrie, Piece& origin);
 
 	std::string to_string()const; 
 

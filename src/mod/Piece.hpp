@@ -6,6 +6,7 @@
 #include "Coordonnee.hpp"
 #include "OrientationDeplacement.hpp"
 #include "OrientationRotation.hpp"
+#include "OrientationSymetrie.hpp"
 
 class PieceOperateur;
 
@@ -27,10 +28,12 @@ public :
 
 	void trigger(const Coordonnee & coord, OrientationDeplacement);
 	void trigger(const Coordonnee& coord, OrientationRotation);
+	void trigger(const Coordonnee& coord, OrientationSymetrie);
 
 	/* if *this correspond to the relativePos and Orientation then accept it else move to the source */
 	virtual void trigger(const Coordonnee& coord,OrientationDeplacement,Piece& origin) = 0;
 	virtual void trigger(const Coordonnee& coord,OrientationRotation,Piece& origin) = 0;
+        virtual void trigger(const Coordonnee& coord,OrientationSymetrie,Piece& origin) = 0;
 
 	virtual void accept(const PieceOperateur &v)=0;
 
