@@ -2,6 +2,7 @@
 #define _PIECEOPERATEUR
 
 
+#include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
 #include "PieceConcrete.hpp"
 #include <iostream>
@@ -48,10 +49,15 @@ public :
 	virtual void trigger(const Coordonnee& relativePos, OrientationDeplacement o, Piece& origin);
 	virtual void trigger(const Coordonnee& relativePos, OrientationRotation o, Piece& origin);
 
+        virtual void trigger(const Coordonnee& relativePos, OrientationSymetrie o, Piece& origin);
+
+  
 	/*return true if *this have the same OrientationDeplacement (if it have one) false else */
 	virtual bool isDeplacement(OrientationDeplacement)const  =0;
 	/*return true if *this have the same OrientationRotation (if it have one) false else */
 	virtual bool isRotation(OrientationRotation)const  = 0; 
+        /*return true if *this have the same OperateurSymetrie (if it have one) false else*/
+        virtual bool isSymetrie(OrientationSymetrie)const  = 0; 
 
 	virtual std::string to_string()const;
 

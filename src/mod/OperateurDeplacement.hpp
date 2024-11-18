@@ -2,6 +2,7 @@
 #define _OPERATEURDEPLACEMENT
 
 #include <iostream>
+#include "OrientationSymetrie.hpp"
 #include "PieceOperateur.hpp"
 #include "OrientationDeplacement.hpp"
 
@@ -26,7 +27,8 @@ public:
 	virtual void mapPosition( Coordonnee & pos) const;
 
 	virtual bool isRotation(OrientationRotation)const ;
-	virtual bool isDeplacement(OrientationDeplacement)const; 
+	virtual bool isDeplacement(OrientationDeplacement)const;
+        virtual bool isSymetrie(OrientationSymetrie) const;
 
 
 	virtual Piece* clone()const;

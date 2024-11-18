@@ -6,6 +6,7 @@
 #include "OrientationRotation.hpp"
 
 
+
 class OperateurRotation : public PieceOperateur
 {
 private:
@@ -26,7 +27,9 @@ public:
 	virtual void mapPosition( Coordonnee & pos) const; 
 
 	virtual bool isRotation(OrientationRotation)const ;
-	virtual bool isDeplacement(OrientationDeplacement)const; 
+	virtual bool isDeplacement(OrientationDeplacement)const;
+        virtual bool isSymetrie(OrientationSymetrie)const; 
+
 
 	virtual Piece* clone() const; 
 

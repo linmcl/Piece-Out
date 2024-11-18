@@ -4,21 +4,37 @@
 #include "PieceConcrete.hpp"
 #include "PieceOperateur.hpp"
 #include <iostream>
-
-enum OrientationSymetrie {VERTICALE, HORIZONTALE};
+#include "OrientationSymetrie.hpp"
 
 class OperateurSymetrie : public PieceOperateur {
 
 private:
   OrientationSymetrie sens;
+  
 public:
-  OperateurSymetrie(PieceConcrete & source, Coordonnee & position, int idxpos, OrientationSymetrie sens);
-  virtual void accept(const PieceOperateur &v) ;
-  virtual void visit(OperateurDeplacement &x) const ;
+  /* fonctions Initialisation Destructeur */
+  OperateurSymetrie(Piece * source, Coordonnee position,int idxpos, OrientationSymetrie sens);
+  ~OperateurSymetrie() =default;
+  OperateurSymetrie(const OperateurSymetrie&);
+  
+  /* fonctions */
+  virtual void accept(const PieceOperateur &v);
+  virtual void visit(OperateurDeplacement &x) const;
   virtual void visit(OperateurRotation &x) const;
   virtual void visit(OperateurSymetrie &x) const;
+
+  virtual void mapPosition( Coordonnee & pos) const; 
+
+  virtual bool isRotation(OrientationRotation)const ;
+  virtual bool isDeplacement(OrientationDeplacement)const; 
+  virtual bool isSymetrie(OrientationSymetrie)const; 
+
+  virtual Piece* clone() const; 
+
+  /* friends */
+  friend class OperateurDeplacement; // a changer 
+  friend class OperateurRotation;
   
-  virtual void mapPosition( Coordonnee & pos) const;
 };
 
 #endif

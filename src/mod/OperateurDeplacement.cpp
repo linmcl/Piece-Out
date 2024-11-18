@@ -1,6 +1,8 @@
 #include "OperateurDeplacement.hpp"
+#include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
 #include "OperateurRotation.hpp"
+#include "OperateurSymetrie.hpp"
 #include <iostream>
 
 
@@ -49,7 +51,9 @@ bool OperateurDeplacement::isRotation(OrientationRotation)const {
 bool OperateurDeplacement::isDeplacement(OrientationDeplacement o)const{
     return sens==o; 
 }
-
+bool OperateurDeplacement::isSymetrie(OrientationSymetrie)const {
+    return false; 
+}
 
 Piece* OperateurDeplacement::clone()const{
 	return new OperateurDeplacement(*this);
