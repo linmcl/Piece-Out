@@ -5,49 +5,60 @@
 #include "testPieceOperateur.cpp"
 #include "testOperateurDeplacement.cpp"
 #include "testOperateurRotation.cpp"
+#include "testOperateurSymetrie.cpp"
 
 using namespace std;
 int main(){
   int testTot=0;
   int testReussi= 0;
+  int a = 0;
   
   //Pour chaque fichier test on lance les test et print les result
   cout << "Test for Coordonnee.cpp "<< endl;
-  int a = testAllCoord();
-  cout << "\n\n" << TEST_COORD << " test runned : " << a << " passed, " << a - TEST_COORD << " failed"<<endl;
+  a = testAllCoord();
+  cout << "\n" << TEST_COORD << " test runned : " << a << " passed, " << TEST_COORD  -a << " failed"<<endl;
   testTot +=TEST_COORD;
   testReussi +=a;
+  cout<<"\n\n";
 
   cout << "Test for PieceConcrete.cpp"<< endl; 
   a = testAllPiece(); 
-  cout << "\n\n" << TEST_PIECECONCRETE << " test runned : " << a << " passed, " << a - TEST_PIECECONCRETE << " failed"<<endl;
+  cout << "\n" << TEST_PIECECONCRETE << " test runned : " << a << " passed, " << TEST_PIECECONCRETE  -a << " failed"<<endl;
   testTot +=TEST_PIECECONCRETE;
   testReussi +=a;
-
+  cout<<"\n\n";
+  
   cout << "Test for PieceOperateur.cpp"<< endl; 
   a = testAllPieceOperateur(); 
-  cout << "\n\n" << TEST_PIECEOPERATEUR << " test runned : " << a << " passed, " << a - TEST_PIECEOPERATEUR << " failed"<<endl;
+  cout << "\n" << TEST_PIECEOPERATEUR << " test runned : " << a << " passed, " << TEST_PIECEOPERATEUR -a  << " failed"<<endl;
   testTot +=TEST_PIECEOPERATEUR;
   testReussi +=a;
-
+  cout<<"\n\n";
   
   cout << "Test for OperateurDeplacement.cpp"<< endl; 
   a = testAllOperateurDeplacement(); 
-  cout << "\n\n" << TEST_OPERATEURDEPLACEMENT << " test runned : " << a << " passed, " << a - TEST_OPERATEURDEPLACEMENT << " failed"<<endl;
+  cout << "\n" << TEST_OPERATEURDEPLACEMENT << " test runned : " << a << " passed, " << TEST_OPERATEURDEPLACEMENT  -a << " failed"<<endl;
   testTot +=TEST_OPERATEURDEPLACEMENT;
   testReussi +=a;
-
+  cout<<"\n\n";
 
   cout << "Test for OperateurRotation.cpp"<< endl; 
   a = testAllOperateurRotation(); 
-  cout << "\n\n" << TEST_OPERATEURROTATION << " test runned : " << a << " passed, " << a - TEST_OPERATEURROTATION << " failed"<<endl;
+  cout << "\n" << TEST_OPERATEURROTATION << " test runned : " << a << " passed, " << TEST_OPERATEURROTATION  -a << " failed"<<endl;
   testTot +=TEST_OPERATEURROTATION;
   testReussi +=a;
+  cout<<"\n\n";
 
+  cout << "Test for OperateurSymetrie.cpp"<< endl; 
+  a = testAllOperateursymetrie(); 
+  cout << "\n" << TEST_OPERATEURSYMETRIE<< " test runned : " << a << " passed, " << TEST_OPERATEURSYMETRIE - a << " failed"<<endl;
+  testTot +=TEST_OPERATEURSYMETRIE;
+  testReussi +=a;
+  cout<<"\n\n";
 
     
   //A la fin on dit combien on passer de test et les stats
-  int testRate = testReussi - testTot;
+  int testRate = testTot- testReussi;
   cout <<"\n\n\n";
   cout << "Total : " << testTot << " test runned : " << testReussi << " passed, " << testRate << " failed"<<endl;  
 }
