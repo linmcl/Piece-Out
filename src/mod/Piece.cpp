@@ -13,22 +13,9 @@ void Piece::trigger(const Coordonnee & coord ) {
     trigger(coord, *this);
 }
 
-
-void Piece::trigger(const Coordonnee & coord, OrientationDeplacement o){
-    //std::cout <<"Piece::trigger"<<std::endl;
-    trigger(coord,o,*this);
-}
-void Piece::trigger(const Coordonnee& coord, OrientationRotation o){
-    //std::cout <<"Piece::trigger"<<std::endl;
-    trigger(coord,o,*this);
-}
-void Piece::trigger(const Coordonnee& coord, OrientationSymetrie o){
-    //std::cout <<"Piece::trigger"<<std::endl;
-    trigger(coord,o,*this);
-}
-
-
 std::ostream& operator<<(std::ostream& out , const Piece& p){
 	out << p.to_string();
 	return out ;
 } 
+
+

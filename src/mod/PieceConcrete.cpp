@@ -18,23 +18,12 @@ const std::vector<Coordonnee>& PieceConcrete::getCoordinates() const { return co
 
 void PieceConcrete::trigger(const Coordonnee & coord, Piece &origin) {
     //std::cout << "PieceConcrete::trigger" << std::endl; 
-} 
-void PieceConcrete::trigger(const Coordonnee& relativePos,OrientationDeplacement o, Piece& origin){
-    //std::cout << "PieceOperateur::trigger" << std::endl ; 
-};
-void PieceConcrete::trigger(const Coordonnee& relativePos,OrientationRotation o, Piece& origin){
-	//std::cout << "PieceOperateur::trigger" << std::endl ; 
-};
-void PieceConcrete::trigger(const Coordonnee& coord, OrientationSymetrie, Piece& origin){
-  //std::cout << "PieceOperateur::trigger" << std::endl ;
-};
-
+}
 
 void PieceConcrete::accept(const PieceOperateur & v) {
     //std::cout << "PieceConcrete::accept" << std::endl ; 
     v.visit(*this);
 }  
-
 
 std::string PieceConcrete::to_string()const{
     std::string res ="[ "; 

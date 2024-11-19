@@ -22,13 +22,15 @@ public:
 
 	virtual void accept(const PieceOperateur &v);
 	virtual void mapPosition( Coordonnee & pos) const;
-
-	virtual bool isRotation(OrientationRotation)const ;
-	virtual bool isDeplacement(OrientationDeplacement)const;
-    virtual bool isSymetrie(OrientationSymetrie) const;
-
+	virtual void visit(OperateurDeplacement&)const;
+	virtual void visit(OperateurRotation&)const;
+	virtual void visit(OperateurSymetrie&)const;
 
 	virtual Piece* clone()const;
+
+	/*friend*/
+	friend class OperateurRotation;
+	friend class OperateurSymetrie;
 	
 };
 

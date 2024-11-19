@@ -23,9 +23,7 @@ public:
 	void trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
 
-	virtual void trigger(const Coordonnee& coord, OrientationDeplacement o, Piece& origin);
-	virtual void trigger(const Coordonnee& coord, OrientationRotation, Piece& origin);
-	virtual void trigger(const Coordonnee& coord, OrientationSymetrie, Piece& origin);
+	
 
 	std::string to_string()const; 
 

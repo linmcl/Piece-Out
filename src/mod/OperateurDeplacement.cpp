@@ -28,18 +28,21 @@ void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
 	}
 }
 
-/* fonction visit*/
-
-
-bool OperateurDeplacement::isRotation(OrientationRotation)const {
-    return false; 
-}
-bool OperateurDeplacement::isDeplacement(OrientationDeplacement o)const{
-    return sens==o; 
-}
-bool OperateurDeplacement::isSymetrie(OrientationSymetrie)const {
-    return false; 
-}
+void OperateurDeplacement::visit(OperateurDeplacement&x)const{
+    //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
+	  mapPosition(x.position);
+	  x.source->accept(*this); 
+};
+void OperateurDeplacement::visit(OperateurRotation&x)const{
+    //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
+	  mapPosition(x.position);
+	  x.source->accept(*this); 
+};
+void OperateurDeplacement::visit(OperateurSymetrie&x )const{
+    //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
+	  mapPosition(x.position);
+	  x.source->accept(*this); 
+};
 
 Piece* OperateurDeplacement::clone()const{
 	return new OperateurDeplacement(*this);
