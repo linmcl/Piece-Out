@@ -1,4 +1,5 @@
 #include "Piece.hpp"
+#include "OrientationSymetrie.hpp"
 #include "iostream"
 
 /* fonctions Initialisation Destructeur */
@@ -18,6 +19,10 @@ void Piece::trigger(const Coordonnee & coord, OrientationDeplacement o){
     trigger(coord,o,*this);
 }
 void Piece::trigger(const Coordonnee& coord, OrientationRotation o){
+    //std::cout <<"Piece::trigger"<<std::endl;
+    trigger(coord,o,*this);
+}
+void Piece::trigger(const Coordonnee& coord, OrientationSymetrie o){
     //std::cout <<"Piece::trigger"<<std::endl;
     trigger(coord,o,*this);
 }

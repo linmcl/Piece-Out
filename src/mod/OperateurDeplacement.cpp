@@ -1,6 +1,8 @@
 #include "OperateurDeplacement.hpp"
+#include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
 #include "OperateurRotation.hpp"
+#include "OperateurSymetrie.hpp"
 #include <iostream>
 
 
@@ -28,20 +30,6 @@ void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
 
 /* fonction visit*/
 
-void OperateurDeplacement::visit(OperateurDeplacement &x) const {
-    //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
-	mapPosition(x.position);
-	x.source->accept(*this); 
-}
-void OperateurDeplacement::visit(OperateurRotation &x) const {
-	//std::cout << "OperateurDeplacement::visite(OperateurRotation) " << std::endl;
-	mapPosition(x.position);
-	x.source->accept(*this); 
-};
-void OperateurDeplacement::visit(OperateurSymetrie &x) const {
-	//TODO
-};
-
 
 bool OperateurDeplacement::isRotation(OrientationRotation)const {
     return false; 
@@ -49,7 +37,9 @@ bool OperateurDeplacement::isRotation(OrientationRotation)const {
 bool OperateurDeplacement::isDeplacement(OrientationDeplacement o)const{
     return sens==o; 
 }
-
+bool OperateurDeplacement::isSymetrie(OrientationSymetrie)const {
+    return false; 
+}
 
 Piece* OperateurDeplacement::clone()const{
 	return new OperateurDeplacement(*this);

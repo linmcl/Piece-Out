@@ -1,6 +1,9 @@
 #include "OperateurRotation.hpp"
 #include "OperateurDeplacement.hpp"
+#include "OperateurSymetrie.hpp"
+#include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
+#include "PieceOperateur.hpp"
 #include <iostream>
 
 /* fonctions d'initialisation , destructeur */
@@ -13,17 +16,6 @@ void OperateurRotation::accept(const PieceOperateur &v) {
 	//std::cout << "OperateurRotation::accept(PieceOperateur)" << std::endl ; 
 	v.visit(*this); 
 }
-void OperateurRotation::visit(OperateurDeplacement &x) const {
-    //std::cout << "OperateurRotation::visite(OperateurDeplacement) " << std::endl;
-    mapPosition(x.position);
-	x.source->accept(*this); 
-}; 
-void OperateurRotation::visit(OperateurRotation &x) const {
-    //std::cout << "OperateurRotation::visite(OperateurRotation) " << std::endl;
-    mapPosition(x.position);
-	x.source->accept(*this); 
-}; 
-void OperateurRotation::visit(OperateurSymetrie &x) const {}; //TODO?
 
 void OperateurRotation::mapPosition(Coordonnee & pos) const {
 	//std::cout<< "OperateurRotation::mapPosition" << std::endl ; 
@@ -45,8 +37,12 @@ bool OperateurRotation::isRotation(OrientationRotation o)const {
     return sens==o;
 }
 bool OperateurRotation::isDeplacement(OrientationDeplacement o)const{
-    return false; 
+    return false;
 }
+bool OperateurRotation::isSymetrie(OrientationSymetrie o) const {
+  return false;
+}
+
 
 Piece* OperateurRotation::clone()const{
     return new OperateurRotation(*this);
