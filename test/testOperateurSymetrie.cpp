@@ -18,7 +18,7 @@ int testtriggerSymetrieNonAction(){
   Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
   Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
   Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,HORIZONTALE);
-  p2->trigger({-1,0},VERTICALE);
+  p2->trigger({-1,0});
 
 
   
@@ -41,7 +41,7 @@ int testtriggerSymetrieHorizontalAction(){
   Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
   Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
   Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,HORIZONTALE);
-  p2->trigger({1,2},HORIZONTALE);
+  p2->trigger({1,2});
 
 
   
@@ -66,7 +66,7 @@ int testtriggerSymetrieVerticalAction(){
   Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
   Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
   Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,VERTICALE);
-  p2->trigger({1,2},VERTICALE);
+  p2->trigger({1,2});
   cout << '\n';
 
   for (int i = 0; i<4; i+=1) {

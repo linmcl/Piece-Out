@@ -16,7 +16,7 @@ int testtriggerDeplacement1(){
     Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
     Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
     Piece *p2 = new OperateurRotation(p1,tetris_L->getCoordinates()[3],3,ANTIHORAIRE);
-    p2->trigger({-1,0},SUD);
+    p2->trigger({-1,0});
 
     //When
     vector<Coordonnee> positions = tetris_L->getCoordinates(); 
@@ -37,7 +37,7 @@ int testtriggerDeplacement2(){
     Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
     Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
     Piece *p2 = new OperateurRotation(p1,tetris_L->getCoordinates()[3],3,HORAIRE);
-    p2->trigger({0,2},SUD);
+    p2->trigger({0,2});
 
     //When
     vector<Coordonnee> positions = tetris_L->getCoordinates(); 
@@ -57,7 +57,7 @@ int testCopieOperateurDeplacement(){
     Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
     Piece *p2 = new OperateurRotation(p1,tetris_L->getCoordinates()[3],3,HORAIRE);
     Piece* p2_copy = p2->clone();
-    p2->trigger({0,2},SUD);
+    p2->trigger({0,2});
     vector<Coordonnee> positions = p2->getCoordinates(); 
     bool a =  positions[0]== Coordonnee{0,1} ; 
     bool b =  positions[1]== Coordonnee{0,2} ;

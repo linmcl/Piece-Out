@@ -10,18 +10,18 @@ int main(int argc, char const *argv[])
 {
   PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
   Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},0,EST};
-  Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[0]},0,SUD);
+  Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[1]},0,SUD);
   Piece *p2 = new OperateurRotation(p1,{tetris_L->getCoordinates()[3]},3,ANTIHORAIRE);
   std::cout << *p2 << std::endl;
-  std::cout << "p2 trigger 0,0 SUD"<<std::endl;
-  p2->trigger({0,0},SUD);
+  std::cout << "p2 trigger 0,0 EST"<<std::endl;
+  p2->trigger({0,0});
   std::cout << *p2 << std::endl;
   std::cout << std::endl; 
-  std::cout << "p2 trigger 0,1 EST"<<std::endl;
-  p2->trigger({0,1},EST);
+  std::cout << "p2 trigger 1,1 SUD"<<std::endl;
+  p2->trigger({1,1});
   std::cout<<*p2<<std::endl;
   std::cout << "p2 trigger 0,0 ANTIHORAIRE -> ne doit rien changer"<<std::endl;
-  p2->trigger({0,0},ANTIHORAIRE);
+  p2->trigger({2,3});
   std::cout << *p2 << std::endl;
  
 

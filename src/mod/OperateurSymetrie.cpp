@@ -39,16 +39,21 @@ void OperateurSymetrie::mapPosition(Coordonnee & pos) const {
       break;
     }
 }
-
-bool OperateurSymetrie::isRotation(OrientationRotation o)const {
-  return false;
-}
-bool OperateurSymetrie::isDeplacement(OrientationDeplacement o)const{
-  return false;
-}
-bool OperateurSymetrie::isSymetrie(OrientationSymetrie o)const {
-  return sens==o;
-}
+void OperateurSymetrie::visit(OperateurDeplacement&x)const{
+    //std::cout << "OperateurSymetrie::visite(OperateurDeplacement) " << std::endl;
+	  mapPosition(x.position);
+	  x.source->accept(*this); 
+};
+void OperateurSymetrie::visit(OperateurRotation&x)const{
+    //std::cout << "OperateurSymetrie::visite(OperateurRotation) " << std::endl;
+	  mapPosition(x.position);
+	  x.source->accept(*this); 
+};
+void OperateurSymetrie::visit(OperateurSymetrie&x )const{
+    //std::cout << "OperateurSymetrie::visite(OperateurSymetrie) " << std::endl;
+	  mapPosition(x.position);
+	  x.source->accept(*this); 
+};
 
 Piece* OperateurSymetrie::clone()const{
     return new OperateurSymetrie(*this);
