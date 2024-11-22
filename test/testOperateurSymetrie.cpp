@@ -67,14 +67,7 @@ int testtriggerSymetrieVerticalAction(){
   Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
   Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,VERTICALE);
   p2->trigger({1,2});
-  cout << '\n';
 
-  for (int i = 0; i<4; i+=1) {
-    cout << tetris_L->getCoordinates()[i]<<endl;
-  }
-  cout<<"a " << ((PieceOperateur*)p)->getPosition() <<endl;
-  cout<<"a "<< ((PieceOperateur*)p1)->getPosition() <<endl;
-  cout<<"a "<< ((PieceOperateur*)p2)->getPosition() <<endl;
   //When
   vector<Coordonnee> positions = tetris_L->getCoordinates(); 
   bool a =  positions[0]== Coordonnee{2,0} && positions[0] == ((PieceOperateur*)p)->getPosition();; 
