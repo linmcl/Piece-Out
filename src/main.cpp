@@ -1,4 +1,5 @@
 #include <iostream>
+#include <array>
 #include "mod/PieceConcrete.hpp"
 #include "mod/OperateurDeplacement.hpp"
 #include "mod/Coordonnee.hpp"
