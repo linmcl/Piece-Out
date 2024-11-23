@@ -12,8 +12,8 @@
 class Plateau
 {
 private:
-    const static size_t ROW_SIZE=24;
-    const static size_t COL_SIZE=24;
+    const static int ROW_SIZE=24;
+    const static int COL_SIZE=24;
     std::vector<Piece*> pieces;
     std::array<std::array<Piece*,ROW_SIZE>,COL_SIZE> map;
     const std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked;
