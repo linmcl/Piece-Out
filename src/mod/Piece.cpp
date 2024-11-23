@@ -2,6 +2,8 @@
 #include "OrientationSymetrie.hpp"
 #include "iostream"
 #include <set>
+#include <vector>
+
 
 /* fonctions Initialisation Destructeur */
 Piece::~Piece() {         

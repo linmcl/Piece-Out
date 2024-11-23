@@ -3,7 +3,6 @@
 #include <vector>
 #include <array>
 
-
 /* fonction d'initialisation */
 
 Plateau::Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> blocked):unblocked{blocked}{
