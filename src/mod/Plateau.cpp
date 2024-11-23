@@ -37,12 +37,12 @@ Plateau::Plateau(const Plateau& other):pieces{},map{},unblocked{other.unblocked}
 
 Plateau::~Plateau(){
     std::cout << pieces.size() << std::endl; 
-    for(int i = 0;i<pieces.size();i++){
+    for(unsigned i = 0;i<pieces.size();i++){
         delete pieces[i] ; 
     }
     pieces.clear();
-    for(int i = 0; i<history.size(); i++){
-        for(int j =0 ; j<history[i].size();j++){
+    for(unsigned i = 0; i<history.size(); i++){
+        for(unsigned j =0 ; j<history[i].size();j++){
             delete history[i][j];
         }
     }
@@ -87,7 +87,7 @@ bool Plateau::containPiece(const Piece* const p)const {
 
 bool Plateau::is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const {
     std::array<std::array<bool,ROW_SIZE>,COL_SIZE> newmap{};
-    for(int i =0 ; i<pieces.size();i++){
+    for(unsigned i =0 ; i<pieces.size();i++){
         std::cout << "s1"<<std::endl;
         if(pieces[i]==nullptr)return false ;
         std::cout<<"i1"<<std::endl;
