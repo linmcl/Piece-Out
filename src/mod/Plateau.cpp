@@ -162,6 +162,9 @@ bool Plateau::trigger(const Coordonnee & c){
         history.push_back(ptmp);
         return true; 
     }
+    for(unsigned i = 0 ;i<ptmp.size();i++){
+        delete ptmp[i];
+    }
     std::cout<<"b2"<<std::endl;
     return false;
 }

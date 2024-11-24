@@ -47,44 +47,14 @@ int main(int argc, char const *argv[])
   std::cout << board->containPiece(p1) << std::endl;
   std::cout << *board << std::endl;
   std::cout << *board2 << std::endl ; 
-  if(!board2->trigger({11,10})){std::cout << "action impossible"<<std::endl;};
+  board2->trigger({11,10});
+  if(!board2->trigger({10,11})){std::cout << "action impossible"<<std::endl;};
   std::cout << *board2 << std::endl ; 
 
 
   delete board2;
   delete board ; 
 
-
- // Piece* p2_clone = p2->clone(); 
- // p2_clone->trigger({1,0});
- // std::cout << "p2 :" << std::endl ;
- // Coordonnee::pp_coordinates(p2->getCoordinates());
-  //std::cout << "p2_clone :" << std::endl ;
- // Coordonnee::pp_coordinates(p2_clone->getCoordinates());
-
-
-/*
-  cout << "p1.trigger({1,2})" << endl ; 
-  p1->trigger({1,2});
-  cout << p->getCoordinates()[0] << std::endl; 
-  cout << "p : " <<((PieceOperateur*)p)->position << std::endl; 
-  cout << p->getCoordinates()[1] << std::endl; 
-  cout << "p1 : "<< dynamic_cast<PieceOperateur*>(p1)->getPosition() << std::endl<< std::endl; 
-  cout << "p2 : " <<((PieceOperateur*)p2)->position << std::endl<<std::endl; 
-
-
-  cout << "P2.trigger()";
-  p2->trigger({2,3});
-  cout << p->getCoordinates()[0] << std::endl; s
-  cout << "p : " <<((PieceOperateur*)p)->position << std::endl; 
-  cout << p->getCoordinates()[1] << std::endl; 
-
-  cout << "p1 : "<< dynamic_cast<PieceOperateur*>(p1)->getPosition() << std::endl<< std::endl; 
-  cout << "p2 : " <<((PieceOperateur*)p2)->position << std::endl; 
-
-  delete p2;
-  delete p2_clone;
-  */
 
   return 0;
 }
