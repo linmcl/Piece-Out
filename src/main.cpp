@@ -5,6 +5,7 @@
 #include "mod/Coordonnee.hpp"
 #include "mod/OperateurRotation.hpp"
 #include "mod/Plateau.hpp"
+#include "mod/OperateurSymetrie.hpp"
 
 using namespace std ; 
 
@@ -15,6 +16,7 @@ int main(int argc, char const *argv[])
   Piece *psquare1 = new OperateurDeplacement(psquare,{9,10},3,OUEST);
   Piece *psquare2 = new OperateurDeplacement(psquare1,{11,10},5,EST);
   Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},7,SUD);
+  Piece *psquare4 = new OperateurSymetrie(psquare3,{10,10},5,VERTICALE);
   std::array<std::array<bool,24>,24> arr{} ;
 
   Plateau::addUnblock(arr,{2,3});
@@ -29,18 +31,24 @@ int main(int argc, char const *argv[])
   Plateau::addUnblock(arr,{9,6});
   std::cout << "debut board"<< std::endl; 
   Plateau* board = new Plateau{arr};
-//  std::cout << board->addPiece(psquare3)<<std::endl ;
 
   Plateau* board2 = new Plateau{*board};
   std::cout << "addpiece" << std::endl; 
-  board2->addPiece(psquare3);
+  board2->addPiece(psquare4);
 
-  std::cout << "test d'egalité" << std::endl ; 
-
+  std::cout << "test d'egalité" << std::endl ;
+  std::cout << "board:"<<std::endl;
   std::cout << *board << std::endl;
+  std::cout << "board2"<<std::endl;
   std::cout << *board2 << std::endl ; 
+
+
   board2->trigger({11,10});
-  if(!board2->trigger({10,11})){std::cout << "action impossible"<<std::endl;};
+  if(!board2->trigger({12,10})){std::cout << "action impossible 1"<<std::endl;};
+  if(!board2->trigger({10,9})){std::cout << "action impossible 2"<<std::endl;};
+  std::cout << *psquare3<< std::endl;
+  if(!board2->trigger({10,7})){std::cout << "action impossible 3"<<std::endl;};
+
   std::cout << *board2 << std::endl ; 
 
 

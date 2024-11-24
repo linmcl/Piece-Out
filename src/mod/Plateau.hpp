@@ -40,7 +40,7 @@ public:
     bool majMap(); 
     /*met a jour la mapOperateur en fonctions de pieces (supposé juste) */
     bool majMapOperator(); 
-
+    static std::string to_string_mapOperator_value(std::string);
     friend std::ostream& operator<<(std::ostream& out , const Plateau& b );
 };
 

@@ -15,7 +15,7 @@ Plateau::Plateau(const Plateau& other):pieces{},map{},mapOperateur{other.mapOper
     for(Piece* p : other.pieces) {
         Piece * tmp = p->clone();
         //copie profonde de map
-        std::cout << addPiece(tmp);
+        addPiece(tmp);
     }
     history.reserve(other.history.size());
     //copie profonde de history
@@ -95,7 +95,7 @@ bool Plateau::is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const {
         if(pieces[i]==nullptr)return false ;
         std::vector<Coordonnee> coords{pieces[i]->getCoordinates()};
         for(const Coordonnee& c : coords){
-            std::cout<<c<<std::endl;
+         //   std::cout<<c<<std::endl;
             if(unblocked[c.getX()][c.getY()]==false) return false; 
             if(newmap[c.getX()][c.getY()]==true) return false; 
             newmap[c.getX()][c.getY()] = true ; 
@@ -147,6 +147,7 @@ bool Plateau::trigger(const Coordonnee & c){
     for(unsigned i = 0 ;i<ptmp.size();i++){
         delete ptmp[i];
     }
+    std::cout << "trigger failed"<< std::endl;
     return false;
 }
 
@@ -181,6 +182,33 @@ bool Plateau::majMapOperator(){
     return true;  
 }
 
+std::string to_string_mapOperator_value(std::string m ){
+    std::cout << m << std::endl;
+    if(m == "verticale"){
+        return "v";
+    }
+    if(m == "horizontale"){
+        return "h";
+    }
+    if(m == "horaire"){
+        return "d";
+    }
+    if(m == "antihoraire"){
+        return "a";
+    }
+    if(m == "nord"){
+        return "n";
+    }
+    if(m == "sud"){
+        return "s";
+    }
+    if(m == "est"){
+        return "e";
+    }
+    else return "o";
+}
+
+
 std::ostream& operator<<(std::ostream& out , const Plateau& b ){
     std::string res{}; 
     for(int j =0;j<b.COL_SIZE; j++){
@@ -188,8 +216,8 @@ std::ostream& operator<<(std::ostream& out , const Plateau& b ){
             if(b.unblocked[i][j]==false){
                 res+="*";
             }
-            else if(b.mapOperateur[i][j]!= ""){
-                res+="s";
+            else if(b.mapOperateur[i][j]!="\0"){
+                res+=to_string_mapOperator_value(b.mapOperateur[i][j]);
             }
             else if(b.map[i][j]){
                 

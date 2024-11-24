@@ -50,9 +50,7 @@ std::string PieceOperateur::to_string_concrete()const{
 } 
 
 void PieceOperateur::get_all_operator(std::vector<std::pair<Coordonnee,std::string>>& vect)const {
-	std::cout << "a1"<<std::endl;
-	vect.push_back(std::make_pair(Coordonnee{position},to_string_concrete()));
-	std::cout << "a2"<<std::endl;
+	vect.push_back(std::make_pair(Coordonnee{position},to_string_operator()));
 	PieceOperateur* ptr = dynamic_cast<PieceOperateur*>(source);
 	if(ptr!= nullptr){
 		ptr->get_all_operator(vect);
