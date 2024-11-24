@@ -21,7 +21,8 @@ int main(int argc, char const *argv[])
   Piece *psquare1 = new OperateurDeplacement(psquare,{9,10},3,OUEST);
   Piece *psquare2 = new OperateurDeplacement(psquare1,{11,10},5,EST);
   Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},7,SUD);
-  std::array<std::array<bool,24>,24> arr ;
+  std::array<std::array<bool,24>,24> arr{} ;
+
   Plateau::addUnblock(arr,{2,3});
   Plateau::addUnblock(arr,{4,0});
   Plateau::addUnblock(arr,{0,0});

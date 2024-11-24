@@ -6,13 +6,11 @@
 
 /* fonction d'initialisation */
 
-Plateau::Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> blocked):unblocked{blocked}{
+Plateau::Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked):unblocked{unblocked}{
     for(std::array<Piece*,COL_SIZE>&row : map){
         row.fill(nullptr);
     }
-    for(std::array<bool,COL_SIZE>&row : blocked){
-        row.fill(false);
-    }
+   
 };
 
 Plateau::Plateau(const Plateau& other):pieces{},map{},unblocked{other.unblocked},history{}{
