@@ -27,7 +27,7 @@ public:
 	virtual void visit(OperateurSymetrie&)const;
 
 	virtual Piece* clone()const;
-
+  
 	/*friend*/
 	friend class OperateurRotation;
 	friend class OperateurSymetrie;
