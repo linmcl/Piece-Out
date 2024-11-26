@@ -1,10 +1,4 @@
 #include "PieceBuilder.hpp"
-#include "Coordonnee.hpp"
-#include "OrientationDeplacement.hpp"
-#include "OrientationRotation.hpp"
-#include "OrientationSymetrie.hpp"
-#include "PieceConcrete.hpp"
-#include "PieceOperateur.hpp"
 #include <iostream> 
 #include <algorithm> 
 #include <vector>

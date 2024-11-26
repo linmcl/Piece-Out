@@ -6,8 +6,8 @@ SRC_CONT = $(SRC)/cont
 SRC_GUI = $(SRC)/gui
 TEST_DIR = test
 
-main :$(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o 
-	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o  $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o
+main :$(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o builder.o
+	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o  $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceBuilder.o
 
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
@@ -36,6 +36,9 @@ pieceoperateur.o : $(SRC_MOD)/PieceOperateur.hpp $(SRC_MOD)/PieceOperateur.cpp $
 
 coordonnee.o : $(SRC_MOD)/Coordonnee.hpp $(SRC_MOD)/Coordonnee.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/Coordonnee.cpp -o $(OUT_DIR)/Coordonnee.o
+
+builder.o : $(SRC_MOD)/PieceBuilder.hpp $(SRC_MOD)/PieceBuilder.cpp $(OUT_DIR)
+	$(CPP) -c $(SRC_MOD)/PieceBuilder.cpp -o $(OUT_DIR)/PieceBuilder.o
 
 clean : 
 	rm -rd out

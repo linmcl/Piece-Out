@@ -5,6 +5,7 @@
 #include "Coordonnee.hpp"
 #include "OperateurDeplacement.hpp"
 #include "OperateurRotation.hpp"
+#include "OperateurSymetrie.hpp"
 #include "OrientationDeplacement.hpp"
 #include "OrientationRotation.hpp"
 #include "OrientationSymetrie.hpp"
