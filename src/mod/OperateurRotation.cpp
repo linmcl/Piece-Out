@@ -33,6 +33,21 @@ void OperateurRotation::mapPosition(Coordonnee & pos) const {
 	}
 }
 
+void OperateurRotation::mapOperateur(OperateurDeplacement& o) const{
+  if(sens==HORAIRE){
+    o.sens = (OrientationDeplacement) ((o.sens+1)%4);
+  }
+  else{
+   o.sens = (OrientationDeplacement) ((o.sens-1)%4);
+  }
+};
+void OperateurRotation::mapOperateur(OperateurRotation& o)const{
+    //do nothing
+};
+void OperateurRotation::mapOperateur(OperateurSymetrie& o)const{
+    o.sens = (OrientationSymetrie) ((o.sens+2)%4);
+}
+
 void OperateurRotation::visit(OperateurDeplacement&x)const{
     //std::cout << "OperateurRotation::visite(OperateurDeplacement) " << std::endl;
 	  mapPosition(x.position);

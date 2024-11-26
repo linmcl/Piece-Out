@@ -22,6 +22,9 @@ public:
 
 
   virtual void mapPosition( Coordonnee & pos) const; 
+  void mapOperateur(OperateurDeplacement&) const;
+	void mapOperateur(OperateurRotation&)const ; 
+	void mapOperateur(OperateurSymetrie&)const ; 
 
   virtual void visit(OperateurDeplacement&)const;
 	virtual void visit(OperateurRotation&)const;

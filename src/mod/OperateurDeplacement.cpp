@@ -29,20 +29,33 @@ void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
   case OUEST : pos.plus(-s,0); break;
   }
 }
+void OperateurDeplacement::mapOperateur(OperateurDeplacement& o) const{
+	//do nothing
+};
+void OperateurDeplacement::mapOperateur(OperateurRotation& o)const{
+	//do nothing
+};
+void OperateurDeplacement::mapOperateur(OperateurSymetrie& o)const{
+	//do nothing
+}
+
 
 void OperateurDeplacement::visit(OperateurDeplacement&x)const{
     //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
 	  mapPosition(x.position);
+	  mapOperateur(x);
 	  x.source->accept(*this); 
 };
 void OperateurDeplacement::visit(OperateurRotation&x)const{
     //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
 	  mapPosition(x.position);
+	  mapOperateur(x);
 	  x.source->accept(*this); 
 };
 void OperateurDeplacement::visit(OperateurSymetrie&x )const{
     //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
 	  mapPosition(x.position);
+	  mapOperateur(x);
 	  x.source->accept(*this); 
 };
 
