@@ -6,6 +6,7 @@
 #include "testOperateurDeplacement.cpp"
 #include "testOperateurRotation.cpp"
 #include "testOperateurSymetrie.cpp"
+#include "testBuilderPiece.cpp"
 
 using namespace std;
 int main(){
@@ -53,6 +54,13 @@ int main(){
   a = testAllOperateursymetrie(); 
   cout << "\n" << TEST_OPERATEURSYMETRIE<< " test runned : " << a << " passed, " << TEST_OPERATEURSYMETRIE - a << " failed"<<endl;
   testTot +=TEST_OPERATEURSYMETRIE;
+  testReussi +=a;
+  cout<<"\n\n";
+
+  cout << "Test for PieceBuilder.cpp"<< endl; 
+  a = testAllPieceBuilder(); 
+  cout << "\n" << TEST_PIECEBUILDER<< " test runned : " << a << " passed, " << TEST_PIECEBUILDER - a << " failed"<<endl;
+  testTot +=TEST_PIECEBUILDER;
   testReussi +=a;
   cout<<"\n\n";
 

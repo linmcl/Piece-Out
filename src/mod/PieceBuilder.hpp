@@ -24,7 +24,14 @@ private:
   PieceConcrete* pieceConcrete;
 public:
 
-  PieceBuilder (int size);
+  PieceBuilder ();
+
+  //Getteurs
+  std::vector<Coordonnee> getListeCoord();
+  std::vector<Coordonnee> getListeCoordOp();
+  std::vector<Coordonnee> getListeCentre();
+  Piece* getLastSource();
+  PieceConcrete* getPieceConcrete();
 
   //Function to add "Blocks" to the shape
   PieceBuilder* addOperateurDeplacement(OrientationDeplacement, int idX, Coordonnee pos);
