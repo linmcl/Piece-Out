@@ -1,5 +1,7 @@
 #include "PieceBuilder.hpp"
 #include "Coordonnee.hpp"
+#include "OperateurDeplacement.hpp"
+#include "OperateurRotation.hpp"
 #include <initializer_list>
 #include <iostream> 
 #include <algorithm> 
@@ -18,23 +20,25 @@ PieceBuilder* PieceBuilder::addOperateurDeplacement(OrientationDeplacement orDep
       std::cerr<<"Cas non possible" <<std::endl;
       return nullptr;
     }
-    //On verifie qu'un operateur n'est pas deja mis a cette pos
-    auto it = std::find(listeCoordOp.begin(), listeCoordOp.end(), pos);
-    if(it == listeCoordOp.end()){
-      std::cerr<<"Erreur mise a une pos deja occuper"<<std::endl;
-      return nullptr;
-    } else {
-      //On verifie qu'il y a un "Block" a cette pos si non on l'ajoute
-      auto it = std::find(listeCoord.begin(), listeCoord.end(), pos);
-      if(it == listeCoord.end()){
-	//On ajoute un "block"
-        int xPos = pos.getX() % 3 == 1 ? pos.getX() : pos.getX()/3 * 3 +1 ;
-	int yPos = pos.getY() % 3 == 1 ? pos.getY() : pos.getY()/3 * 3 +1;
-	this ->addBlock(Coordonnee(xPos, yPos));
-      }
-      //On peux l'ajouter on met donc dans les listes
-      
+  }
+  //On verifie qu'un operateur n'est pas deja mis a cette pos
+  auto it = std::find(listeCoordOp.begin(), listeCoordOp.end(), pos);
+  if(it == listeCoordOp.end()){
+    //On verifie qu'il y a un "Block" a cette pos si non on l'ajoute
+    auto it = std::find(listeCoord.begin(), listeCoord.end(), pos);
+    if(it == listeCoord.end()){
+      //On ajoute un "block"
+      int xPos = pos.getX() % 3 == 1 ? pos.getX() : pos.getX()/3 * 3 +1 ;
+      int yPos = pos.getY() % 3 == 1 ? pos.getY() : pos.getY()/3 * 3 +1;
+      this ->addBlock(Coordonnee(xPos, yPos));
     }
+    //On peux l'ajouter on met donc dans les listes
+    Piece* p = new OperateurDeplacement(lastSource, pos, idX, orDep);
+    lastSource = p;
+    listeCoordOp.push_back(pos);
+  } else {
+      std::cerr<<"Erreur mise a une pos deja occuper"<<std::endl;
+    return nullptr;
   }
   return this;
 }
@@ -80,7 +84,41 @@ PieceBuilder* PieceBuilder::addOperateurSymetrie(OrientationSymetrie opSym, int 
 
 
 PieceBuilder* PieceBuilder::addOperateurRotation(OrientationRotation opRot, int idX, Coordonnee pos){
+  
+  if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
+    //On a pas encore ajouter "Block" dans la Piece
+    if(pieceConcrete == nullptr){
+      pieceConcrete = new PieceConcrete();
+      lastSource = pieceConcrete;
+    } else {
+      //On est techniquement dans un cas impossible
+      if(lastSource == nullptr){
+	std::cerr<<"Cas non possible" <<std::endl;
+	return nullptr;
+      }
+    }
+    //On verifie qu'un operateur n'est pas deja mis a cette pos
+    auto it = std::find(listeCoordOp.begin(), listeCoordOp.end(), pos);
+    if(it == listeCoordOp.end()){
+      //On verifie qu'il y a un "Block" a cette pos si non on l'ajoute
+      auto it = std::find(listeCoord.begin(), listeCoord.end(), pos);
+      if(it == listeCoord.end()){
+	//On ajoute un "block"
+	this->addBlock(pos);
+      }
+      //On peux l'ajouter on met donc dans les listes
+      Piece* p = new OperateurRotation(lastSource, pos, idX, opRot);
+      lastSource = p;
+      listeCoordOp.push_back(pos);
+    } else {
+      std::cerr<<"Erreur mise a une pos deja occuper"<<std::endl;
+      return nullptr;
+    }
+    return this;
+  } else {
+    std::cerr<<"Operateur Rotation n'est pas au centre on ne peux pas l'ajouter"<<std::endl;
     return nullptr;
+  }
 }
 
 bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
@@ -89,10 +127,10 @@ bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
     if (c == pos) {
       return false;
     }
-    Coordonnee north = pos; north.plus(2, 0);
-    Coordonnee east = pos; east.plus(0, 2);
-    Coordonnee west = pos; west.moins(0, 2);
-    Coordonnee south = pos; south.moins(2, 0);
+    Coordonnee north = pos; north.plus(0, 3);
+    Coordonnee east = pos; east.plus(3, 0);
+    Coordonnee west = pos; west.moins(0, 3);
+    Coordonnee south = pos; south.moins(3, 0);
     if(north == c ||
        east == c ||
        west == c ||
