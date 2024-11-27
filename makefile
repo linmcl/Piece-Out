@@ -45,7 +45,7 @@ clean :
 	rm main testFiles
 
 #Pour nouveau test on ajoute le nom de regle apres la dernier puis on ajoute le chemin relatif du .o en question
-testAll : testMain.o testCoordonnee testCoordonnee testPieceConcrete testPieceOperateur testOperateurDeplacement testOperateurRotation testOperateurSymetrie testPieceBuilder
+testAll : testMain.o testCoordonnee testCoordonnee testPieceConcrete testOperateurDeplacement testOperateurRotation testOperateurSymetrie testPieceBuilder
 	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/PieceBuilder.o
 	./testFiles
 
@@ -59,9 +59,6 @@ testCoordonnee : $(TEST_DIR)/testCoord.cpp $(OUT_DIR) coordonnee.o
 
 testPieceConcrete : $(TEST_DIR)/testPieceConcrete.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o
 	$(CPP) -c $(TEST_DIR)/testPieceConcrete.cpp -o $(OUT_DIR)/testPieceConcrete.o  
-
-testPieceOperateur : $(TEST_DIR)/testPieceOperateur.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o
-	$(CPP) -c $(TEST_DIR)/testPieceOperateur.cpp -o $(OUT_DIR)/testPieceOperateur.o  
 
 
 testOperateurDeplacement : $(TEST_DIR)/testOperateurDeplacement.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o

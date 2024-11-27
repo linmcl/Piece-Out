@@ -3,6 +3,7 @@
 #include "Piece.hpp"
 #include "OperateurRotation.hpp"
 #include "OperateurSymetrie.hpp"
+#include "PieceConcrete.hpp"
 #include <iostream>
 
 
@@ -19,13 +20,14 @@ void OperateurDeplacement::accept(const PieceOperateur &v) {
 }
 
 void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
-	//std::cout<< "OperateurDeplacement::mapPosition" << std::endl ; 
-	switch (sens) {
-		case NORD : pos.plus(0,-1); break;
-		case SUD : pos.plus(0,1); break;
-		case EST : pos.plus(1,0); break;
-		case OUEST : pos.plus(-1,0); break;
-	}
+	//std::cout<< "OperateurDeplacement::mapPosition" << std::endl ;
+  int s = ((PieceConcrete* )this)->size_block;
+  switch (sens) {
+  case NORD : pos.plus(0,-s); break;
+  case SUD : pos.plus(0,s); break;
+  case EST : pos.plus(s,0); break;
+  case OUEST : pos.plus(-s,0); break;
+  }
 }
 
 void OperateurDeplacement::visit(OperateurDeplacement&x)const{

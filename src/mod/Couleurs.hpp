@@ -1,0 +1,6 @@
+#ifndef _COULEUR
+#define _COULEUR
+
+enum Couleur {ROUGE, BLANC, BLEUE, NOIRE, VERT, ORANGE, ROSE, MARRON, JAUNE, NONE};
+
+#endif

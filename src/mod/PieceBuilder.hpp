@@ -3,6 +3,7 @@
 #define _PIECEBUILDER
 
 #include "Coordonnee.hpp"
+#include "Couleurs.hpp"
 #include "OperateurDeplacement.hpp"
 #include "OperateurRotation.hpp"
 #include "OperateurSymetrie.hpp"
@@ -39,7 +40,8 @@ public:
   PieceBuilder* addOperateurRotation(OrientationRotation, int idX, Coordonnee pos);
   PieceBuilder* addCoord(Coordonnee pos);
   PieceBuilder* addBlock(Coordonnee pos);
-
+  PieceBuilder* setCouleurs(Couleur col);
+  
   //Function To build the shape
   Piece* build();
   

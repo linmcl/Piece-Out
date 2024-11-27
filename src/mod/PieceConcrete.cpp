@@ -1,4 +1,5 @@
 #include "PieceConcrete.hpp"
+#include "Couleurs.hpp"
 #include "PieceOperateur.hpp"
 #include "Coordonnee.hpp"
 #include <iostream> 
@@ -33,6 +34,10 @@ void PieceConcrete::addCoords(std::initializer_list<Coordonnee> liste){
     coordinates.push_back(c);
   }
 }
+
+void PieceConcrete::setCouleur(Couleur c) { this->col = c; }
+
+Couleur PieceConcrete::getCouleur() { return col; }
 
 std::string PieceConcrete::to_string()const{
     std::string res ="[ "; 

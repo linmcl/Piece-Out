@@ -7,12 +7,14 @@
 #include "Coordonnee.hpp"
 #include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
+#include "Couleurs.hpp"
 
 class PieceConcrete : public Piece {
 private:
 	std::vector<Coordonnee> coordinates;
+  Couleur col;
 public:
-
+  const static int size_block = 3;
 	/* fonctions Initialisation Destructeur */
 
 	PieceConcrete(std::initializer_list<Coordonnee> liste);
@@ -29,7 +31,8 @@ public:
 	void trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
 
-	
+  void setCouleur(Couleur c);
+  Couleur getCouleur();
 
 	std::string to_string()const; 
 
