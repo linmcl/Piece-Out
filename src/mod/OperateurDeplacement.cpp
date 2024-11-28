@@ -21,7 +21,7 @@ void OperateurDeplacement::accept(const PieceOperateur &v) {
 
 void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
 	//std::cout<< "OperateurDeplacement::mapPosition" << std::endl ;
-  int s = ((PieceConcrete* )this)->size_block;
+  int s = PieceConcrete::size_block;
   switch (sens) {
   case NORD : pos.plus(0,-s); break;
   case SUD : pos.plus(0,s); break;

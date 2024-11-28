@@ -18,7 +18,7 @@ int testtriggerSymetrieNonAction(){
   //With
   PieceBuilder pb {};
   Piece *p = pb.addOperateurSymetrie(VERTICALE, 0, {1,1})
-    -> build();
+    . build();
   
   //When
   p->trigger(Coordonnee{-1,0});
@@ -45,8 +45,8 @@ int testtriggerSymetrieHorizontalAction(){
   //With  
   PieceBuilder pb {};
   Piece *p = pb.addOperateurSymetrie(HORIZONTALE, 0, Coordonnee{4,4})
-    -> addBlock(Coordonnee{4,7})
-    -> build();
+    . addBlock(Coordonnee{4,7})
+    . build();
 
   //When
   p->trigger(Coordonnee{4,4});
@@ -86,8 +86,8 @@ int testtriggerSymetrieVerticalAction(){
   //With  
   PieceBuilder pb {};
   Piece *p = pb.addOperateurSymetrie(VERTICALE, 0, Coordonnee{4,1})
-    -> addBlock(Coordonnee{1,1})
-    -> build();
+    . addBlock(Coordonnee{1,1})
+    . build();
 
   //When
   p->trigger(Coordonnee{4,1});

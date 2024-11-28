@@ -16,8 +16,10 @@ int testtriggerDeplacement1(){
   //With
   PieceBuilder pb {};
   Piece * p = pb.addOperateurDeplacement(EST, 0, {0,0})
-    -> build();
+    . build();
   //When
+  cout<<"\n"<< pb.getLastSource()<<endl;
+  cout<<"\n"<< pb.getListeCoord().size()<<endl;
   p->trigger(Coordonnee{-1,0});
 
   //assert
@@ -42,7 +44,7 @@ int testtriggerDeplacement2(){
   //With
   PieceBuilder pb {};
   Piece * p = pb.addOperateurDeplacement(EST, 0, {0,0})
-    -> build();
+    . build();
   //When
   p->trigger(Coordonnee{0,0});
 
@@ -68,7 +70,7 @@ int testCopieOperateurDeplacement(){
   
   PieceBuilder pb {};
   Piece * p = pb.addOperateurDeplacement(EST, 0, {0,0})
-    -> build();
+    . build();
   
   //When
   Piece* p2_copy = p->clone();

@@ -37,10 +37,10 @@ int testAddOpSymRotBesideExistentBlock(){
   
   //When
   pBuilder.addBlock(Coordonnee{4,4})
-    -> addOperateurRotation(ANTIHORAIRE, 0, Coordonnee{4,1})
-    -> addOperateurSymetrie(HORIZONTALE, 0, Coordonnee{1,4})
-    -> addOperateurRotation(ANTIHORAIRE, 0, Coordonnee{4,7})
-    -> addOperateurRotation(ANTIHORAIRE, 0, Coordonnee{7,4});
+    .addOperateurRotation(ANTIHORAIRE, 0, Coordonnee{4,1})
+    .addOperateurSymetrie(HORIZONTALE, 0, Coordonnee{1,4})
+    .addOperateurRotation(ANTIHORAIRE, 0, Coordonnee{4,7})
+    .addOperateurRotation(ANTIHORAIRE, 0, Coordonnee{7,4});
 
   
   
@@ -69,7 +69,7 @@ int testAddDeplacementOnExistentBlock(){
   
   //When
   pBuilder.addBlock(Coordonnee{1,1})
-    -> addOperateurDeplacement(NORD, 0, Coordonnee{0,1});
+    .addOperateurDeplacement(NORD, 0, Coordonnee{0,1});
   
   //assert
   return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
@@ -83,10 +83,10 @@ int testAddMutipleDeplacementOnExistentBlock(){
   
   //When
   pBuilder.addBlock(Coordonnee{1,1})
-    -> addOperateurDeplacement(NORD, 0, Coordonnee{0,1})
-    -> addOperateurDeplacement(OUEST, 0, Coordonnee{0,0})
-    -> addOperateurDeplacement(SUD, 0, Coordonnee{2,0})
-    -> addOperateurDeplacement(EST, 0, Coordonnee{0,2});
+    . addOperateurDeplacement(NORD, 0, Coordonnee{0,1})
+    . addOperateurDeplacement(OUEST, 0, Coordonnee{0,0})
+    . addOperateurDeplacement(SUD, 0, Coordonnee{2,0})
+    . addOperateurDeplacement(EST, 0, Coordonnee{0,2});
 
   //assert
   return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
@@ -100,10 +100,10 @@ int testAddOpDeplacementBesideExistentBlock(){
   
   //When
   pBuilder.addBlock(Coordonnee{4,4})
-    -> addOperateurDeplacement(NORD, 0, Coordonnee{4,1})
-    -> addOperateurDeplacement(EST, 0, Coordonnee{1,4})
-    -> addOperateurDeplacement(OUEST, 0, Coordonnee{4,7})
-    -> addOperateurDeplacement(SUD, 0, Coordonnee{7,4});
+    . addOperateurDeplacement(NORD, 0, Coordonnee{4,1})
+    . addOperateurDeplacement(EST, 0, Coordonnee{1,4})
+    . addOperateurDeplacement(OUEST, 0, Coordonnee{4,7})
+    . addOperateurDeplacement(SUD, 0, Coordonnee{7,4});
 
   
   Piece* a  = pBuilder.build();
@@ -117,17 +117,6 @@ int testAddOpDeplacementBesideExistentBlock(){
 
 int testAllPieceBuilder(){
   int res =0; 
-  /*
-
-  cout << "testing : ";
-  if(test()){
-    cout << " Passed"<<endl;
-    res+=1;
-  }else {
-    cout << " Failed"<<endl;
-  }
-
-  */
   cout << "testing : testAddOpSymRotWithoutBlock";
   if(testAddOpSymRotWithoutBlock()){
     cout << " Passed"<<endl;
@@ -186,15 +175,3 @@ int testAllPieceBuilder(){
   
   return res;
 }
-
-/*int main() {
-    try {
-        // Simuler une situation d'erreur
-        throw std::runtime_error("Une erreur s'est produite !");
-    } catch (const std::runtime_error& e) {
-        // Attraper l'exception de type std::runtime_error
-        std::cout << "Exception capturée: " << e.what() << std::endl;
-    }
-    
-    return 0;
-    }*/

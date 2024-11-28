@@ -10,16 +10,16 @@
 
 PieceBuilder::PieceBuilder(): listeCoord{}, listeCoordOp{}, lastSource(nullptr), pieceConcrete(nullptr) {}
 
-PieceBuilder* PieceBuilder::addOperateurDeplacement(OrientationDeplacement orDep, int idX, Coordonnee pos){
+PieceBuilder& PieceBuilder::addOperateurDeplacement(OrientationDeplacement orDep, int idX, Coordonnee pos){
   //On a pas encore ajouter "Block" dans la Piece
-  if(lastSource == nullptr){
+  if(pieceConcrete == nullptr){
     pieceConcrete = new PieceConcrete();
     lastSource = pieceConcrete;
   } else {
     //On est techniquement dans un cas impossible
     if(lastSource == nullptr){
       //std::cerr<<"Cas non possible" <<std::endl;
-      return this;
+      return *this;
     }
   }
   //On verifie qu'un operateur n'est pas deja mis a cette pos
@@ -39,14 +39,13 @@ PieceBuilder* PieceBuilder::addOperateurDeplacement(OrientationDeplacement orDep
     listeCoordOp.push_back(pos);
   } else {
     //std::cerr<<"Erreur mise a une pos deja occuper"<<std::endl;
-    return this;
   }
-  return this;
+  return *this;
 }
 
 
 
-PieceBuilder* PieceBuilder::addOperateurSymetrie(OrientationSymetrie opSym, int idX, Coordonnee pos){
+PieceBuilder& PieceBuilder::addOperateurSymetrie(OrientationSymetrie opSym, int idX, Coordonnee pos){
   if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
     //On a pas encore ajouter "Block" dans la Piece
     if(pieceConcrete == nullptr){
@@ -56,7 +55,7 @@ PieceBuilder* PieceBuilder::addOperateurSymetrie(OrientationSymetrie opSym, int 
       //On est techniquement dans un cas impossible
       if(lastSource == nullptr){
 	//std::cerr<<"Cas non possible" <<std::endl;
-	return this;
+	return *this;
       }
     }
     //On verifie qu'un operateur n'est pas deja mis a cette pos
@@ -74,17 +73,15 @@ PieceBuilder* PieceBuilder::addOperateurSymetrie(OrientationSymetrie opSym, int 
       listeCoordOp.push_back(pos);
     } else {
       //std::cerr<<"Erreur mise a une pos deja occuper"<<std::endl;
-      return this;
     }
-    return this;
   } else {
     //std::cerr<<"Operateur Symetrie n'est pas au centre on ne peux pas l'ajouter"<<std::endl;
-    return this;
   }
+  return *this;
 }
 
 
-PieceBuilder* PieceBuilder::addOperateurRotation(OrientationRotation opRot, int idX, Coordonnee pos){
+PieceBuilder& PieceBuilder::addOperateurRotation(OrientationRotation opRot, int idX, Coordonnee pos){
   
   if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
     //On a pas encore ajouter "Block" dans la Piece
@@ -95,7 +92,7 @@ PieceBuilder* PieceBuilder::addOperateurRotation(OrientationRotation opRot, int 
       //On est techniquement dans un cas impossible
       if(lastSource == nullptr){
 	//std::cerr<<"Cas non possible" <<std::endl;
-	return this;
+	return *this;
       }
     }
     //On verifie qu'un operateur n'est pas deja mis a cette pos
@@ -113,25 +110,23 @@ PieceBuilder* PieceBuilder::addOperateurRotation(OrientationRotation opRot, int 
       listeCoordOp.push_back(pos);
     } else {
       //std::cerr<<"Erreur mise a une pos deja occuper"<<std::endl;
-      return this;
     }
-    return this;
   } else {
     //std::cerr<<"Operateur Rotation n'est pas au centre on ne peux pas l'ajouter"<<std::endl;
-    return this;
   }
+  return *this;
 }
 
 bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
   //Verifie si c'est pas un block qui existe pas deja et si c'est le voisin dun block qui existe
+  Coordonnee north = pos; north.plus(0, 3);
+  Coordonnee east = pos; east.plus(3, 0);
+  Coordonnee west = pos; west.moins(0, 3);
+  Coordonnee south = pos; south.moins(3, 0);
   for(Coordonnee c : listeCentre){
     if (c == pos) {
       return false;
     }
-    Coordonnee north = pos; north.plus(0, 3);
-    Coordonnee east = pos; east.plus(3, 0);
-    Coordonnee west = pos; west.moins(0, 3);
-    Coordonnee south = pos; south.moins(3, 0);
     if(north == c ||
        east == c ||
        west == c ||
@@ -142,13 +137,13 @@ bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
   return false;
 }
 
-PieceBuilder* PieceBuilder::addBlock(Coordonnee pos){
+PieceBuilder& PieceBuilder::addBlock(Coordonnee pos){
   //on verifie que pos soit le centre d'un "block"
   if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
     //On verifie qu'il y a un "Block" sur l'un des coter de cette pos
-    if (!isAGoodNewBlock(listeCentre, pos) && listeCentre.size()!=0){
+    if (!isAGoodNewBlock(listeCentre, pos) && listeCentre.size() != 0){
       //std::cerr<<"Addblock err pos n'est pas le voisin d'un block existantx"<<std::endl;
-      return this;
+      return *this;
     }
     if(pieceConcrete == nullptr){
       pieceConcrete = new PieceConcrete();
@@ -168,21 +163,20 @@ PieceBuilder* PieceBuilder::addBlock(Coordonnee pos){
       listeCoord.push_back(c);
     }
     listeCentre.push_back(pos);
-    return this;
   } else {
     //std::cerr<<"Addblock err pos n'xest pas au centre"<<std::endl;
-    return this;
   }
+  return *this;    
 }
 
-PieceBuilder* PieceBuilder::setCouleurs(Couleur col){
+PieceBuilder& PieceBuilder::setCouleurs(Couleur col){
   if(pieceConcrete == nullptr){
     pieceConcrete = new PieceConcrete();
     lastSource = pieceConcrete;
   }
   pieceConcrete -> setCouleur(col);
 
-  return this;
+  return *this;
 }
 
 Piece * PieceBuilder::build(){
@@ -210,7 +204,7 @@ Piece* PieceBuilder::getLastSource(){
 
 PieceConcrete* PieceBuilder::getPieceConcrete(){
   return pieceConcrete;
- }
+}
 
 
 

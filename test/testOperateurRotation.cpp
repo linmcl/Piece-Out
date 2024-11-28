@@ -15,7 +15,7 @@ int testtriggerRotation1(){
   //With
   PieceBuilder pb {};
   Piece *p = pb.addOperateurRotation(HORAIRE, 0, {1,1})
-    -> build();
+    . build();
   
   //When
   p->trigger(Coordonnee{-1,0});
@@ -42,8 +42,8 @@ int testtriggerRotation2(){
   //With  
   PieceBuilder pb {};
   Piece *p = pb.addOperateurRotation(HORAIRE, 0, Coordonnee{4,1})
-    -> addBlock(Coordonnee{4,4})
-    -> build();
+    . addBlock(Coordonnee{4,4})
+    . build();
 
   //When
   p->trigger(Coordonnee{4,1});
@@ -85,8 +85,8 @@ int testtriggerRotation3(){
   //With  
   PieceBuilder pb {};
   Piece *p = pb.addOperateurRotation(ANTIHORAIRE, 0, Coordonnee{4,1})
-    -> addBlock(Coordonnee{4,4})
-    -> build();
+    . addBlock(Coordonnee{4,4})
+    . build();
 
   //When
   p->trigger(Coordonnee{4,1});
