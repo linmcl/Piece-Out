@@ -6,6 +6,8 @@ SRC_CONT = $(SRC)/cont
 SRC_GUI = $(SRC)/gui
 TEST_DIR = test
 
+main :$(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o plateau.o 
+	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o  $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/Plateau.o
 
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
@@ -39,9 +41,21 @@ pieceoperateur.o : $(SRC_MOD)/PieceOperateur.hpp $(SRC_MOD)/PieceOperateur.cpp $
 coordonnee.o : $(SRC_MOD)/Coordonnee.hpp $(SRC_MOD)/Coordonnee.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/Coordonnee.cpp -o $(OUT_DIR)/Coordonnee.o
 
+<<<<<<< HEAD
 builder.o : $(SRC_MOD)/PieceBuilder.hpp $(SRC_MOD)/PieceBuilder.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/PieceBuilder.cpp -o $(OUT_DIR)/PieceBuilder.o
 	
+=======
+orientationdeplacement.o : $(SRC_MOD)/OrientationDeplacement.hpp $(SRC_MOD)/OrientationDeplacement.cpp $(OUT_DIR)
+	$(CPP) -c $(SRC_MOD)/OrientationDeplacement.cpp -o $(OUT_DIR)/OrientationDeplacement.o
+
+orientationrotation.o : $(SRC_MOD)/OrientationRotation.hpp $(SRC_MOD)/OrientationRotation.cpp $(OUT_DIR)
+	$(CPP) -c $(SRC_MOD)/OrientationRotation.cpp -o $(OUT_DIR)/OrientationRotation.o
+
+orientationsymetrie.o : $(SRC_MOD)/OrientationSymetrie.hpp $(SRC_MOD)/OrientationSymetrie.cpp $(OUT_DIR)
+	$(CPP) -c $(SRC_MOD)/OrientationSymetrie.cpp -o $(OUT_DIR)/OrientationSymetrie.o
+
+>>>>>>> 843f012 (add file)
 plateau.o : $(SRC_MOD)/Plateau.hpp $(SRC_MOD)/Plateau.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/Plateau.cpp -o $(OUT_DIR)/Plateau.o
 
