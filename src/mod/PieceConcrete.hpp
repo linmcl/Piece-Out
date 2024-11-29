@@ -18,23 +18,23 @@ public:
 	/* fonctions Initialisation Destructeur */
 
 	PieceConcrete(std::initializer_list<Coordonnee> liste);
-        PieceConcrete();
-        ~PieceConcrete();
+    PieceConcrete();
+    ~PieceConcrete();
 	PieceConcrete(const PieceConcrete&);
 
 	/* fonctions */
 
-        const std::vector<Coordonnee>& getCoordinates() const;
-        void addCoord(Coordonnee coord);
-        void addCoords(std::initializer_list<Coordonnee> liste);
-        /*obsolete*/
-	void trigger(const Coordonnee& coord, Piece &origin);
+    const std::vector<Coordonnee>& getCoordinates() const;
+    void addCoord(Coordonnee coord);
+    void addCoords(std::initializer_list<Coordonnee> liste);
+
+    void setCouleur(Couleur c);
+    Couleur getCouleur();
+
+	bool trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
 
-  void setCouleur(Couleur c);
-  Couleur getCouleur();
-
-	std::string to_string()const; 
+	std::string to_string_concrete()const; 
 
 	virtual Piece* clone() const;
 

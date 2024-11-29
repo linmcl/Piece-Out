@@ -18,8 +18,9 @@ PieceConcrete::PieceConcrete(const PieceConcrete& x):coordinates{x.coordinates} 
 
 const std::vector<Coordonnee>& PieceConcrete::getCoordinates() const { return coordinates; }
 
-void PieceConcrete::trigger(const Coordonnee & coord, Piece &origin) {
+bool PieceConcrete::trigger(const Coordonnee & coord, Piece &origin) {
     //std::cout << "PieceConcrete::trigger" << std::endl; 
+    return false; 
 }
 
 void PieceConcrete::accept(const PieceOperateur & v) {
@@ -39,7 +40,7 @@ void PieceConcrete::setCouleur(Couleur c) { this->col = c; }
 
 Couleur PieceConcrete::getCouleur() { return col; }
 
-std::string PieceConcrete::to_string()const{
+std::string PieceConcrete::to_string_concrete()const{
     std::string res ="[ "; 
     for (const Coordonnee& c : coordinates){
         res+=c.to_string()+" ";

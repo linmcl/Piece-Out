@@ -1,5 +1,3 @@
-#ifndef _COORDONNEE_CPP
-#define _COORDONNEE_CPP
 
 #include "Coordonnee.hpp"
 
@@ -87,4 +85,4 @@ void Coordonnee::pp_coordinates(const std::vector<Coordonnee>& coordinates){
         std::cout << c << std::endl; 
     }
 }
-#endif
+

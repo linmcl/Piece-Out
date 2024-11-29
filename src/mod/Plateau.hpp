@@ -16,6 +16,7 @@ private:
     const static int COL_SIZE=24;
     std::vector<Piece*> pieces;
     std::array<std::array<Piece*,ROW_SIZE>,COL_SIZE> map;
+    std::array<std::array<std::string,ROW_SIZE>,COL_SIZE> mapOperateur ;  
     const std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked;
     std::vector<std::vector<Piece*>>  history;  
 public:
@@ -35,8 +36,11 @@ public:
     bool trigger(const Coordonnee& );
     /* renvoie true si pieces ne contient que des pointeurs valide ,qui ne se superpoe pas et qui rentre dans unblocked */
     bool is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const;
-    /*met a jours la map en fonctions de pieces (supposé juste) */
+    /*met a jour la map en fonctions de pieces (supposé juste) */
     bool majMap(); 
+    /*met a jour la mapOperateur en fonctions de pieces (supposé juste) */
+    bool majMapOperator(); 
+
     friend std::ostream& operator<<(std::ostream& out , const Plateau& b );
 };
 

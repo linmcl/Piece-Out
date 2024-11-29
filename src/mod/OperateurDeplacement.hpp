@@ -27,7 +27,10 @@ public:
 	virtual void visit(OperateurSymetrie&)const;
 
 	virtual Piece* clone()const;
-  
+
+	virtual std::string to_string_operator() const; 
+
+
 	/*friend*/
 	friend class OperateurRotation;
 	friend class OperateurSymetrie;

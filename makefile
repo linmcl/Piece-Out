@@ -58,7 +58,7 @@ clean :
 
 #Pour nouveau test on ajoute le nom de regle apres la dernier puis on ajoute le chemin relatif du .o en question
 testAll : testMain.o testCoordonnee testCoordonnee testPieceConcrete testOperateurDeplacement testOperateurRotation testOperateurSymetrie testPieceBuilder
-	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/PieceBuilder.o
+	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurSymetrie.o  $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o  $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/PieceBuilder.o
 	./testFiles
 
 testMain.o : $(TEST_DIR)/testMain.cpp $(OUT_DIR)

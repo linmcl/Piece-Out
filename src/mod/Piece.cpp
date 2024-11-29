@@ -11,13 +11,13 @@ Piece::~Piece() {
 
 /* fonctions */
 
-void Piece::trigger(const Coordonnee & coord ) { 
+bool Piece::trigger(const Coordonnee & coord ) { 
     //std::cout <<"Piece::trigger" << std::endl; 
-    trigger(coord, *this);
+    return trigger(coord, *this);
 }
 
 std::ostream& operator<<(std::ostream& out , const Piece& p){
-	out << p.to_string();
+	out << p.to_string_concrete();
 	return out ;
 } 
 bool operator==(const Piece&p1 ,const Piece&p2){

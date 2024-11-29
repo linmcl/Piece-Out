@@ -29,6 +29,7 @@ public:
 
   virtual Piece* clone() const; 
 
+  virtual std::string to_string_operator() const;
 
   /*friend*/
   friend class OperateurDeplacement;

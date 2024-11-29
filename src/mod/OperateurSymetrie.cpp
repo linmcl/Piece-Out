@@ -58,3 +58,8 @@ void OperateurSymetrie::visit(OperateurSymetrie&x )const{
 Piece* OperateurSymetrie::clone()const{
     return new OperateurSymetrie(*this);
 }
+
+
+std::string OperateurSymetrie::to_string_operator() const{
+	return to_string_orientationSymetrie(sens);
+} ; 

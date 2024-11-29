@@ -50,3 +50,6 @@ Piece* OperateurDeplacement::clone()const{
 	return new OperateurDeplacement(*this);
 }
 
+std::string OperateurDeplacement::to_string_operator() const{
+	return to_string_orientationDeplacement(sens);
+} ; 

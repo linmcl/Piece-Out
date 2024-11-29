@@ -1,19 +1,15 @@
 #include "Plateau.hpp"
 #include <iostream>
+#include <utility>
 #include <vector>
 #include <array>
-#include<array>
 
 /* fonction d'initialisation */
 
-Plateau::Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked):unblocked{unblocked}{
-    for(std::array<Piece*,COL_SIZE>&row : map){
-        row.fill(nullptr);
-    }
-   
+Plateau::Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked):map{},mapOperateur{},unblocked{unblocked},history{}{
 };
 
-Plateau::Plateau(const Plateau& other):pieces{},map{},unblocked{other.unblocked},history{}{
+Plateau::Plateau(const Plateau& other):pieces{},map{},mapOperateur{other.mapOperateur},unblocked{other.unblocked},history{}{
     pieces.reserve(other.pieces.size());
     //copie profonde de pieces
     for(Piece* p : other.pieces) {
@@ -49,7 +45,7 @@ Plateau::~Plateau(){
 }
 
 
-
+/* fonctions */
 
 bool Plateau::addPiece(Piece*p){ 
     if(p==nullptr) return false;
@@ -60,7 +56,17 @@ bool Plateau::addPiece(Piece*p){
 
     for(const Coordonnee& c : coords){
         map[c.getX()][c.getY()]=p;
+        std::vector<std::pair<Coordonnee,std::string>> vect_ope{} ;
+        PieceOperateur* ptr =  dynamic_cast<PieceOperateur*>(map[c.getX()][c.getY()]);
+        if(ptr!=nullptr){
+            ptr->get_all_operator(vect_ope);
+            for(std::pair<Coordonnee,std::string>& p : vect_ope ){
+                mapOperateur[p.first.getX()][p.first.getY()] = p.second;
+            }
+        }
     }
+
+
     return true; 
 }
 
@@ -86,17 +92,13 @@ bool Plateau::containPiece(const Piece* const p)const {
 bool Plateau::is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const {
     std::array<std::array<bool,ROW_SIZE>,COL_SIZE> newmap{};
     for(unsigned i =0 ; i<pieces.size();i++){
-        std::cout << "s1"<<std::endl;
         if(pieces[i]==nullptr)return false ;
-        std::cout<<"i1"<<std::endl;
         std::vector<Coordonnee> coords{pieces[i]->getCoordinates()};
-        std::cout<<"i2"<<std::endl;
         for(const Coordonnee& c : coords){
             std::cout<<c<<std::endl;
             if(unblocked[c.getX()][c.getY()]==false) return false; 
             if(newmap[c.getX()][c.getY()]==true) return false; 
             newmap[c.getX()][c.getY()] = true ; 
-            std::cout << "i3"<<std::endl;
         }
     }
     return true ; 
@@ -120,52 +122,31 @@ bool Plateau::addUnblock(std::array<std::array<bool,ROW_SIZE>,COL_SIZE>& blocked
 }
 
 
-std::ostream& operator<<(std::ostream& out , const Plateau& b ){
-    std::string res{}; 
-    for(int j =0;j<b.COL_SIZE; j++){
-        for(int i = 0;i<b.ROW_SIZE;i++){
-            if(b.unblocked[i][j]==false){
-                res+="X";
-            }
-            else if(b.map[i][j]){
-                res+= "O";
-            }else{
-                res+="-";
-            }
-        }
-        res+='\n';
-    }
-    out<< res; 
-    return out ; 
-}
-
 
 bool Plateau::trigger(const Coordonnee & c){
 
     Piece* p_ptr = map[c.getX()][c.getY()];
     if(p_ptr == nullptr) return false;
-        std::cout<<"a1"<<std::endl;
+
     //copie profonde de pieces a mettre dans history 
     std::vector<Piece*> ptmp;
     for(Piece *p : pieces){
         ptmp.emplace_back(p->clone());
     }
-    std::cout<<"m3"<<std::endl;
-    map[c.getX()][c.getY()]->trigger(c);
-    std::cout << "m2"<<std::endl;
-    if(is_valid_set_of_pieces(pieces)){
-        std::cout<<"s1"<<std::endl;
-        if(!majMap()){
-            std::cout<<"a2"<<std::endl;     
-            return false;
+
+    //trigger de la piece à la position c 
+    if(map[c.getX()][c.getY()]->trigger(c)){
+        if(is_valid_set_of_pieces(pieces)){
+            majMap();
+            majMapOperator();
+            history.push_back(ptmp);
+            return true; 
         }
-        history.push_back(ptmp);
-        return true; 
     }
+    // suppression de ptmp n'est pas ajouté dans history
     for(unsigned i = 0 ;i<ptmp.size();i++){
         delete ptmp[i];
     }
-    std::cout<<"b2"<<std::endl;
     return false;
 }
 
@@ -182,4 +163,44 @@ bool Plateau::majMap(){
     return true ;
 }
 
+bool Plateau::majMapOperator(){
+    for(std::array<std::string,COL_SIZE>&row : mapOperateur){
+        row.fill("\0");
+    } 
+    for(Piece *p :pieces){
+        PieceOperateur* ptr = dynamic_cast<PieceOperateur*>(p);
+        std::vector<std::pair<Coordonnee,std::string>> vect_ope{} ;
+        if(ptr!=nullptr){
+            ptr->get_all_operator(vect_ope);
+            for(std::pair<Coordonnee,std::string>& p : vect_ope ){
+                mapOperateur[p.first.getX()][p.first.getY()] = p.second;
+            }
+        }
+    }
+
+    return true;  
+}
+
+std::ostream& operator<<(std::ostream& out , const Plateau& b ){
+    std::string res{}; 
+    for(int j =0;j<b.COL_SIZE; j++){
+        for(int i = 0;i<b.ROW_SIZE;i++){
+            if(b.unblocked[i][j]==false){
+                res+="*";
+            }
+            else if(b.mapOperateur[i][j]!= ""){
+                res+="s";
+            }
+            else if(b.map[i][j]){
+                
+                res+= "O";
+            }else{
+                res+="-";
+            }
+        }
+        res+='\n';
+    }
+    out<< res; 
+    return out ; 
+}
 

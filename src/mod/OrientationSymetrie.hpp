@@ -4,6 +4,6 @@
 
 enum OrientationSymetrie { VERTICALE, HORIZONTALE };
 
-std::string to_string_orientationSymetrie(OrientationSymetrie ) ; 
+std::string to_string_orientationSymetrie(OrientationSymetrie) ; 
 
 #endif
