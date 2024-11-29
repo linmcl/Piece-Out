@@ -6,10 +6,10 @@
 
 /* fonction d'initialisation */
 
-Plateau::Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked):map{},mapOperateur{},unblocked{unblocked},history{}{
+Plateau::Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked):map{},mapOperateur{},unblocked{unblocked}{
 };
 
-Plateau::Plateau(const Plateau& other):pieces{},map{},mapOperateur{other.mapOperateur},unblocked{other.unblocked},history{}{
+Plateau::Plateau(const Plateau& other):pieces{},map{},mapOperateur{other.mapOperateur},unblocked{other.unblocked}{
     pieces.reserve(other.pieces.size());
     //copie profonde de pieces
     for(Piece* p : other.pieces) {
@@ -17,15 +17,15 @@ Plateau::Plateau(const Plateau& other):pieces{},map{},mapOperateur{other.mapOper
         //copie profonde de map
         addPiece(tmp);
     }
-    history.reserve(other.history.size());
+ //   history.reserve(other.history.size());
     //copie profonde de history
-    for(std::vector<Piece*> vp : other.history){
-        std::vector<Piece*> ptmp;
-            for(Piece *p : vp){
-                ptmp.emplace_back(p->clone());
-            }
-        history.emplace_back(ptmp);
-    }
+   // for(std::vector<Piece*> vp : other.history){
+     //   std::vector<Piece*> ptmp;
+       //     for(Piece *p : vp){
+        //        ptmp.emplace_back(p->clone());
+        //    }
+       // history.emplace_back(ptmp);
+   // }
 }
 
 
@@ -35,12 +35,12 @@ Plateau::~Plateau(){
         delete pieces[i] ; 
     }
     pieces.clear();
-    for(unsigned i = 0; i<history.size(); i++){
-        for(unsigned j =0 ; j<history[i].size();j++){
-            delete history[i][j];
-        }
-    }
-    history.clear();
+  //  for(unsigned i = 0; i<history.size(); i++){
+   //     for(unsigned j =0 ; j<history[i].size();j++){
+     //       delete history[i][j];
+     //   }
+    //}
+   // history.clear();
     std::cout<<"Destructeur Plateau"<<std::endl;
 }
 
@@ -123,7 +123,7 @@ bool Plateau::addUnblock(std::array<std::array<bool,ROW_SIZE>,COL_SIZE>& blocked
 
 
 
-bool Plateau::trigger(const Coordonnee & c){
+bool Plateau::trigger(const Coordonnee & c,std::vector<std::vector<Piece*>>&history){
 
     Piece* p_ptr = map[c.getX()][c.getY()];
     if(p_ptr == nullptr) return false;
@@ -134,16 +134,17 @@ bool Plateau::trigger(const Coordonnee & c){
         ptmp.emplace_back(p->clone());
     }
 
+    std::vector<Coordonnee> previous_coords{p_ptr->getCoordinates()};
     //trigger de la piece à la position c 
-    if(map[c.getX()][c.getY()]->trigger(c)){
+    if(p_ptr->trigger(c)){
         if(is_valid_set_of_pieces(pieces)){
-            majMap();
-            majMapOperator();
+            majMapFromPiece(*p_ptr,previous_coords);
+            majAllMapOperator();
             history.push_back(ptmp);
             return true; 
         }
     }
-    // suppression de ptmp n'est pas ajouté dans history
+    // suppression de ptmp car n'est pas ajouté dans history
     for(unsigned i = 0 ;i<ptmp.size();i++){
         delete ptmp[i];
     }
@@ -151,7 +152,7 @@ bool Plateau::trigger(const Coordonnee & c){
     return false;
 }
 
-bool Plateau::majMap(){
+bool Plateau::majAllMap(){
     for(std::array<Piece*,COL_SIZE>&row : map){
         row.fill(nullptr);
     }
@@ -164,7 +165,17 @@ bool Plateau::majMap(){
     return true ;
 }
 
-bool Plateau::majMapOperator(){
+bool Plateau::majMapFromPiece(Piece&p,std::vector<Coordonnee>&deleteCoords){
+    for(Coordonnee& c : deleteCoords){
+        map[c.getX()][c.getY()]= nullptr;
+    }
+    for(const Coordonnee& c : p.getCoordinates()){
+        map[c.getX()][c.getY()] = &p;
+    }
+    return true ;
+}
+
+bool Plateau::majAllMapOperator(){
     for(std::array<std::string,COL_SIZE>&row : mapOperateur){
         row.fill("\0");
     } 

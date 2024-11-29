@@ -6,6 +6,7 @@
 #include "mod/OperateurRotation.hpp"
 #include "mod/Plateau.hpp"
 #include "mod/OperateurSymetrie.hpp"
+#include "mod/Jeu.hpp"
 
 using namespace std ; 
 
@@ -42,12 +43,12 @@ int main(int argc, char const *argv[])
   std::cout << "board2"<<std::endl;
   std::cout << *board2 << std::endl ; 
 
-
-  board2->trigger({11,10});
-  if(!board2->trigger({12,10})){std::cout << "action impossible 1"<<std::endl;};
-  if(!board2->trigger({10,9})){std::cout << "action impossible 2"<<std::endl;};
+  Jeu jeu{*board2};
+  jeu.trigger({11,10});
+  if(!jeu.trigger({12,10})){std::cout << "action impossible 1"<<std::endl;};
+  if(!jeu.trigger({10,9})){std::cout << "action impossible 2"<<std::endl;};
   std::cout << *psquare3<< std::endl;
-  if(!board2->trigger({10,7})){std::cout << "action impossible 3"<<std::endl;};
+  if(!jeu.trigger({10,7})){std::cout << "action impossible 3"<<std::endl;};
 
   std::cout << *board2 << std::endl ; 
 

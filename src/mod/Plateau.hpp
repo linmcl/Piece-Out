@@ -18,7 +18,7 @@ private:
     std::array<std::array<Piece*,ROW_SIZE>,COL_SIZE> map;
     std::array<std::array<std::string,ROW_SIZE>,COL_SIZE> mapOperateur ;  
     const std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked;
-    std::vector<std::vector<Piece*>>  history;  
+   // std::vector<std::vector<Piece*>>  history;  
 public:
     Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> blocked);
     Plateau(const Plateau& p);
@@ -32,14 +32,16 @@ public:
     bool addPiece(Piece*);
     /* renvoie true si l'ensemble de coordonée de vector verifie les dimension COL_SIZE , ROW_SIZE et peut rentrer dans map et unblocked */
     bool featInBoard(const std::vector<Coordonnee> )const;
-    /*applique l'action au plateau selon la coordonée */
-    bool trigger(const Coordonnee& );
+    /*applique l'action au plateau selon la coordonée et met a jours history si il y a eu un changement d'etat*/
+    bool trigger(const Coordonnee&,std::vector<std::vector<Piece*>>& history );
     /* renvoie true si pieces ne contient que des pointeurs valide ,qui ne se superpoe pas et qui rentre dans unblocked */
     bool is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const;
     /*met a jour la map en fonctions de pieces (supposé juste) */
-    bool majMap(); 
+    bool majAllMap(); 
+    /*met a jour la map qui correspond a Piece& (supposé juste) */
+    bool majMapFromPiece(Piece&,std::vector<Coordonnee>&); 
     /*met a jour la mapOperateur en fonctions de pieces (supposé juste) */
-    bool majMapOperator(); 
+    bool majAllMapOperator(); 
     /* convertie en char */
     static std::string to_string_mapOperator_value(std::string);
     friend std::ostream& operator<<(std::ostream& out , const Plateau& b );
