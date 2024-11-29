@@ -31,7 +31,10 @@ public :
 	virtual std::string to_string()const =0;
 
 	friend std::ostream& operator<<(std::ostream& out ,const Piece&);
-
+	/* two Piece are equals if theire concrete coordinate are the same*/
+	friend bool operator==(const Piece& ,const Piece&);
+	friend bool operator!=(const Piece& ,const Piece&);
+	
 };
 
 

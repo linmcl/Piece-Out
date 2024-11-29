@@ -1,16 +1,42 @@
+#ifndef _PLATEAU
+#define _PLATEAU
 
+#include "Plateau.hpp"
 #include "PieceOperateur.hpp"
 #include "Piece.hpp"
 #include <iostream>
+#include <vector>
+#include <set>
 
 class Plateau
 {
 private:
-    
+    const static size_t ROW_SIZE=24;
+    const static size_t COL_SIZE=24;
+    std::vector<Piece*> pieces;
+    std::array<std::array<Piece*,ROW_SIZE>,COL_SIZE> map;
+    const std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked;
+    std::vector<std::vector<Piece*>>  history;  
 public:
-    Plateau(/* args */);
+    Plateau(std::array<std::array<bool,ROW_SIZE>,COL_SIZE> blocked);
+    Plateau(const Plateau& p);
     ~Plateau();
-    bool trigger(PieceOperateur& );
-    void update(std::vector<std::pair<std::pair<int,int>,Piece&>>);
 
+    /*modifie unblocked en mettant à jours les coordonée ou c appartient , ne fait rien si impossible */
+    static bool addUnblock(std::array<std::array<bool,ROW_SIZE>,COL_SIZE>& unblocked,const Coordonnee& c );
+    /* renvoie true si le plateau contient deja une piece de meme reference que p */
+    bool containPiece(const Piece* const p)const;
+    /*ajoute la piece a pieces et modifie map en conséquence si elle est ajouté*/
+    bool addPiece(Piece*);
+    /* renvoie true si l'ensemble de coordonée de vector verifie les dimension COL_SIZE , ROW_SIZE et peut rentrer dans map et unblocked */
+    bool featInBoard(const std::vector<Coordonnee> )const;
+    /*applique l'action au plateau selon la coordonée */
+    bool trigger(const Coordonnee& );
+    /* renvoie true si pieces ne contient que des pointeurs valide ,qui ne se superpoe pas et qui rentre dans unblocked */
+    bool is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const;
+   // bool trigger(Piece& );
+    friend std::ostream& operator<<(std::ostream& out , const Plateau& b );
 };
+
+
+#endif

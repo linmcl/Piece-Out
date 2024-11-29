@@ -52,6 +52,20 @@ void operator-= (Coordonnee& a, const Coordonnee& b){
   a.setX(a.getX() - b.getX());
   a.setY(a.getY() - b.getY());
 }
+bool Coordonnee::operator<(const Coordonnee&c){
+  if(getX()< c.getX() || (getX() == c.getX() && getY()<c.getY()) )return true;
+  return false ;
+}
+bool Coordonnee::operator>(const Coordonnee&c){
+  if(getX()> c.getX() || (getX() == c.getX() && getY()>c.getY()) )return true;
+  return false ;
+}
+bool Coordonnee::operator>=(const Coordonnee&c){
+  return *this == c || *this > c ;
+}
+bool Coordonnee::operator<=(const Coordonnee&c){
+  return *this == c || *this < c ;
+}
 
 
 void Coordonnee::plus(int x, int y){
