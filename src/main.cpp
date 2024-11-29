@@ -45,8 +45,11 @@ int main(int argc, char const *argv[])
   std::cout << board->containPiece(p1) << std::endl;
   std::cout << *board << std::endl;
   std::cout << *board2 << std::endl ; 
+  if(!board2->trigger({11,10})){std::cout << "action impossible"<<std::endl;};
+  std::cout << *board2 << std::endl ; 
 
 
+  delete board2;
   delete board ; 
 
 

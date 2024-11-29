@@ -88,12 +88,17 @@ bool Plateau::containPiece(const Piece* const p)const {
 bool Plateau::is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const {
     std::array<std::array<bool,ROW_SIZE>,COL_SIZE> newmap{};
     for(int i =0 ; i<pieces.size();i++){
+        std::cout << "s1"<<std::endl;
         if(pieces[i]==nullptr)return false ;
+        std::cout<<"i1"<<std::endl;
         std::vector<Coordonnee> coords{pieces[i]->getCoordinates()};
+        std::cout<<"i2"<<std::endl;
         for(const Coordonnee& c : coords){
+            std::cout<<c<<std::endl;
             if(unblocked[c.getX()][c.getY()]==false) return false; 
             if(newmap[c.getX()][c.getY()]==true) return false; 
             newmap[c.getX()][c.getY()] = true ; 
+            std::cout << "i3"<<std::endl;
         }
     }
     return true ; 
@@ -141,21 +146,39 @@ bool Plateau::trigger(const Coordonnee & c){
 
     Piece* p_ptr = map[c.getX()][c.getY()];
     if(p_ptr == nullptr) return false;
-    Piece & p = *p_ptr;
+        std::cout<<"a1"<<std::endl;
     //copie profonde de pieces a mettre dans history 
     std::vector<Piece*> ptmp;
     for(Piece *p : pieces){
         ptmp.emplace_back(p->clone());
     }
+    std::cout<<"m3"<<std::endl;
     map[c.getX()][c.getY()]->trigger(c);
-    //history.push_back(ptmp);
-
-    p.trigger(c);
-    
-
-
-    return true; 
+    std::cout << "m2"<<std::endl;
+    if(is_valid_set_of_pieces(pieces)){
+        std::cout<<"s1"<<std::endl;
+        if(!majMap()){
+            std::cout<<"a2"<<std::endl;     
+            return false;
+        }
+        history.push_back(ptmp);
+        return true; 
+    }
+    std::cout<<"b2"<<std::endl;
+    return false;
 }
 
+bool Plateau::majMap(){
+    for(std::array<Piece*,COL_SIZE>&row : map){
+        row.fill(nullptr);
+    }
+    for(Piece *p : pieces){
+        const std::vector<Coordonnee> coords = p->getCoordinates();
+        for(const Coordonnee& c : coords){
+            map[c.getX()][c.getY()]=p;
+        }
+    }
+    return true ;
+}
 
 

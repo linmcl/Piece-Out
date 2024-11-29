@@ -34,7 +34,8 @@ public:
     bool trigger(const Coordonnee& );
     /* renvoie true si pieces ne contient que des pointeurs valide ,qui ne se superpoe pas et qui rentre dans unblocked */
     bool is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const;
-   // bool trigger(Piece& );
+    /*met a jours la map en fonctions de pieces (supposé juste) */
+    bool majMap(); 
     friend std::ostream& operator<<(std::ostream& out , const Plateau& b );
 };
 
