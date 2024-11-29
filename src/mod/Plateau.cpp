@@ -182,8 +182,7 @@ bool Plateau::majMapOperator(){
     return true;  
 }
 
-std::string to_string_mapOperator_value(std::string m ){
-    std::cout << m << std::endl;
+std::string Plateau::to_string_mapOperator_value(std::string m ){
     if(m == "verticale"){
         return "v";
     }
@@ -217,7 +216,7 @@ std::ostream& operator<<(std::ostream& out , const Plateau& b ){
                 res+="*";
             }
             else if(b.mapOperateur[i][j]!="\0"){
-                res+=to_string_mapOperator_value(b.mapOperateur[i][j]);
+                res+= Plateau::to_string_mapOperator_value(b.mapOperateur[i][j]);
             }
             else if(b.map[i][j]){
                 
