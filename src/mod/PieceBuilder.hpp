@@ -13,8 +13,6 @@
 #include "Piece.hpp"
 #include "PieceConcrete.hpp"
 #include <vector>
-class Piece;
-enum typeOp { SYMETRIE, DEPLACEMENT, ROTATION };
 
 class PieceBuilder{
 private:
