@@ -28,7 +28,7 @@ void OperateurSymetrie::mapOperateur(OperateurDeplacement& o) const{
             o.sens = (OrientationDeplacement) ((o.sens+2)%4);
         }
     }else {
-        if(o.sens == NORD || o.sens == EST ){
+        if(o.sens == NORD || o.sens == SUD ){
             o.sens = (OrientationDeplacement) ((o.sens+2)%4);
         } 
     }
