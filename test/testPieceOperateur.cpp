@@ -12,8 +12,8 @@ using namespace std;
 int testConstructorPieceOperateur(){
     //With
     PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-    Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},0,EST};
-    Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[2]},2,SUD);
+    Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},EST};
+    Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[2]},SUD);
     bool b =  &tetris_L->getCoordinates()[0] != &((PieceOperateur*)p)->getPosition() && &tetris_L->getCoordinates()[2] != &((PieceOperateur*)p1)->getPosition();
     b = b && tetris_L->getCoordinates()[0] == ((PieceOperateur*)p)->getPosition() && tetris_L->getCoordinates()[2] == ((PieceOperateur*)p1)->getPosition();
 
@@ -24,9 +24,9 @@ int testConstructorPieceOperateur(){
 int testTrigger(){
     bool b =1;
     PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-    Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},0,EST};
-    Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[1]},1,SUD);
-    Piece *p2 = new OperateurRotation(p1,{tetris_L->getCoordinates()[3]},3,ANTIHORAIRE);
+    Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},EST};
+    Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[1]},SUD);
+    Piece *p2 = new OperateurRotation(p1,{tetris_L->getCoordinates()[3]},ANTIHORAIRE);
   
     p2->trigger({0,1});
     std::cout << *p2 << std::endl;

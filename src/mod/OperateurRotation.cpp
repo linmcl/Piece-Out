@@ -8,7 +8,7 @@
 
 /* fonctions d'initialisation , destructeur */
 
-OperateurRotation::OperateurRotation(Piece * source, Coordonnee  position,int idxpos, OrientationRotation sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+OperateurRotation::OperateurRotation(Piece * source, Coordonnee  position, OrientationRotation sens) : PieceOperateur(source,position) , sens{sens} {};
 OperateurRotation::OperateurRotation(const OperateurRotation& x):PieceOperateur{x},sens{x.sens} {};
 /* fonctions */
 

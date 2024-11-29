@@ -33,9 +33,9 @@ public:
   PieceConcrete* getPieceConcrete();
 
   //Function to add "Blocks" to the shape
-  PieceBuilder& addOperateurDeplacement(OrientationDeplacement, int idX, Coordonnee pos);
-  PieceBuilder& addOperateurSymetrie(OrientationSymetrie, int idX, Coordonnee pos);
-  PieceBuilder& addOperateurRotation(OrientationRotation, int idX, Coordonnee pos);
+  PieceBuilder& addOperateurDeplacement(OrientationDeplacement, Coordonnee pos);
+  PieceBuilder& addOperateurSymetrie(OrientationSymetrie, Coordonnee pos);
+  PieceBuilder& addOperateurRotation(OrientationRotation, Coordonnee pos);
   PieceBuilder& addCoord(Coordonnee pos);
   PieceBuilder& addBlock(Coordonnee pos);
   PieceBuilder& setCouleurs(Couleur col);

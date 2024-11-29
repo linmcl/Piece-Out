@@ -9,7 +9,7 @@
 
 /* fonctions Initialisation Destructeur */
 
-OperateurDeplacement::OperateurDeplacement(Piece* source, Coordonnee position,int idxpos, OrientationDeplacement sens) : PieceOperateur(source,position,idxpos) , sens{sens} {};
+OperateurDeplacement::OperateurDeplacement(Piece* source, Coordonnee position, OrientationDeplacement sens) : PieceOperateur(source,position) , sens{sens} {};
 OperateurDeplacement::OperateurDeplacement(const OperateurDeplacement& x):PieceOperateur{x},sens{x.sens} {};
 
 /* fonctions */

@@ -29,7 +29,7 @@ public:
     void addCoords(std::initializer_list<Coordonnee> liste);
 
     void setCouleur(Couleur c);
-    Couleur getCouleur();
+    virtual Couleur getCouleur()const;
 
 	bool trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);

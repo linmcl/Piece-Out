@@ -17,17 +17,8 @@ Plateau::Plateau(const Plateau& other):pieces{},map{},mapOperateur{other.mapOper
         //copie profonde de map
         addPiece(tmp);
     }
- //   history.reserve(other.history.size());
-    //copie profonde de history
-   // for(std::vector<Piece*> vp : other.history){
-     //   std::vector<Piece*> ptmp;
-       //     for(Piece *p : vp){
-        //        ptmp.emplace_back(p->clone());
-        //    }
-       // history.emplace_back(ptmp);
-   // }
+ 
 }
-
 
 Plateau::~Plateau(){
     std::cout << pieces.size() << std::endl; 
@@ -35,13 +26,8 @@ Plateau::~Plateau(){
         delete pieces[i] ; 
     }
     pieces.clear();
-  //  for(unsigned i = 0; i<history.size(); i++){
-   //     for(unsigned j =0 ; j<history[i].size();j++){
-     //       delete history[i][j];
-     //   }
-    //}
-   // history.clear();
-    std::cout<<"Destructeur Plateau"<<std::endl;
+ 
+   // std::cout<<"Destructeur Plateau"<<std::endl;
 }
 
 

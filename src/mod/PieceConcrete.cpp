@@ -9,7 +9,7 @@
 PieceConcrete::PieceConcrete(std::initializer_list<Coordonnee> liste):coordinates{liste} {};
 PieceConcrete::PieceConcrete(): coordinates({}) {};
 PieceConcrete::~PieceConcrete(){
-    std::cout << "Destructeur PieceConcrete " << std::endl;
+    //std::cout << "Destructeur PieceConcrete " << std::endl;
 }
 PieceConcrete::PieceConcrete(const PieceConcrete& x):coordinates{x.coordinates} {}; 
 
@@ -38,7 +38,7 @@ void PieceConcrete::addCoords(std::initializer_list<Coordonnee> liste){
 
 void PieceConcrete::setCouleur(Couleur c) { this->col = c; }
 
-Couleur PieceConcrete::getCouleur() { return col; }
+Couleur PieceConcrete::getCouleur() const { return col; }
 
 std::string PieceConcrete::to_string_concrete()const{
     std::string res ="[ "; 

@@ -14,7 +14,7 @@ private :
 
 public:
 	/* fonctions Initialisation Destructeur */
-	OperateurDeplacement(Piece* source, Coordonnee position,int idxpos, OrientationDeplacement sens);
+	OperateurDeplacement(Piece* source, Coordonnee position, OrientationDeplacement sens);
 	~OperateurDeplacement() =default;
 	OperateurDeplacement(const OperateurDeplacement& );
 

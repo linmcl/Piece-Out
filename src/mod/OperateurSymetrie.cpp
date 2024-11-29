@@ -8,9 +8,8 @@
 
 /* fonctions d'initialisation , destructeur */
 
-OperateurSymetrie::OperateurSymetrie(Piece *source, Coordonnee position,
-                                     int idxpos, OrientationSymetrie sens)
-    : PieceOperateur(source, position, idxpos), sens{sens} {};
+OperateurSymetrie::OperateurSymetrie(Piece *source, Coordonnee position, OrientationSymetrie sens)
+    : PieceOperateur(source, position), sens{sens} {};
 
 OperateurSymetrie::OperateurSymetrie(const OperateurSymetrie &x)
     : PieceOperateur{x}, sens{x.sens} {};

@@ -1,7 +1,6 @@
 #include "Jeu.hpp"
 
 Jeu::Jeu(Plateau& p ):board{p},history{}{
-
 }
 
 Jeu::~Jeu(){

@@ -14,7 +14,7 @@ using namespace std;
 int testtriggerRotation1(){
   //With
   PieceBuilder pb {};
-  Piece *p = pb.addOperateurRotation(HORAIRE, 0, {1,1})
+  Piece *p = pb.addOperateurRotation(HORAIRE, {1,1})
     . build();
   
   //When
@@ -41,7 +41,7 @@ int testtriggerRotation1(){
 int testtriggerRotation2(){
   //With  
   PieceBuilder pb {};
-  Piece *p = pb.addOperateurRotation(HORAIRE, 0, Coordonnee{4,1})
+  Piece *p = pb.addOperateurRotation(HORAIRE, Coordonnee{4,1})
     . addBlock(Coordonnee{4,4})
     . build();
 
@@ -84,7 +84,7 @@ int testtriggerRotation2(){
 int testtriggerRotation3(){
   //With  
   PieceBuilder pb {};
-  Piece *p = pb.addOperateurRotation(ANTIHORAIRE, 0, Coordonnee{4,1})
+  Piece *p = pb.addOperateurRotation(ANTIHORAIRE, Coordonnee{4,1})
     . addBlock(Coordonnee{4,4})
     . build();
 

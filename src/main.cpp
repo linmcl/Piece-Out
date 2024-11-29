@@ -13,11 +13,11 @@ using namespace std ;
 int main(int argc, char const *argv[])
 {
   PieceConcrete * tetris_square = new PieceConcrete({{9,9},{10,9},{11,9},{9,10},{10,10},{11,10},{9,11},{10,11},{11,11}});
-  Piece *psquare = new OperateurDeplacement(tetris_square,{10,9},1,NORD);
-  Piece *psquare1 = new OperateurDeplacement(psquare,{9,10},3,OUEST);
-  Piece *psquare2 = new OperateurDeplacement(psquare1,{11,10},5,EST);
-  Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},7,SUD);
-  Piece *psquare4 = new OperateurSymetrie(psquare3,{10,10},5,VERTICALE);
+  Piece *psquare = new OperateurDeplacement(tetris_square,{10,9},NORD);
+  Piece *psquare1 = new OperateurDeplacement(psquare,{9,10},OUEST);
+  Piece *psquare2 = new OperateurDeplacement(psquare1,{11,10},EST);
+  Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SUD);
+  Piece *psquare4 = new OperateurSymetrie(psquare3,{10,10},VERTICALE);
   std::array<std::array<bool,24>,24> arr{} ;
 
   Plateau::addUnblock(arr,{2,3});

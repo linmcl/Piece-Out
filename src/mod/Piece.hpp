@@ -7,6 +7,7 @@
 #include "OrientationDeplacement.hpp"
 #include "OrientationRotation.hpp"
 #include "OrientationSymetrie.hpp"
+#include "Couleurs.hpp"
 
 class PieceOperateur;
 
@@ -20,8 +21,9 @@ public :
 	/* fonctions */
 
 	virtual const std::vector<Coordonnee>& getCoordinates() const =0 ;
+	virtual  Couleur getCouleur() const =0;
 
-	
+
 	virtual bool trigger(const Coordonnee& coord , Piece &origin)=0;
 	bool trigger(const Coordonnee & coord);
 	

@@ -14,7 +14,7 @@ private:
 
 public:
 	/* fonctions Initialisation Destructeur */
-	OperateurRotation(Piece * source, Coordonnee position,int idxpos, OrientationRotation sens);
+	OperateurRotation(Piece * source, Coordonnee position, OrientationRotation sens);
         ~OperateurRotation() =default;
 	OperateurRotation(const OperateurRotation&);
 

@@ -13,7 +13,7 @@ private:
   
 public:
   /* fonctions Initialisation Destructeur */
-  OperateurSymetrie(Piece * source, Coordonnee position,int idxpos, OrientationSymetrie sens);
+  OperateurSymetrie(Piece * source, Coordonnee position, OrientationSymetrie sens);
   ~OperateurSymetrie() =default;
   OperateurSymetrie(const OperateurSymetrie&);
   

@@ -7,23 +7,20 @@
 
 /* fonctions Initialisation Destructeur*/
 
-PieceOperateur::PieceOperateur(Piece* source,Coordonnee position,int idxpos): source{source},position{position},idxposition{idxpos} {
+PieceOperateur::PieceOperateur(Piece* source,Coordonnee position): source{source},position{position} {
 }
 PieceOperateur::~PieceOperateur() {
 	delete source ; 
-	std::cout << "Destructeur Operateur" << std::endl;
+	//std::cout << "Destructeur Operateur" << std::endl;
 };
 
-PieceOperateur::PieceOperateur(const PieceOperateur& x):source{x.source->clone()},position{x.position},idxposition{x.idxposition} {};
+PieceOperateur::PieceOperateur(const PieceOperateur& x):source{x.source->clone()},position{x.position} {};
 
 
 /* fonctions Setter Getter*/
 
 const Coordonnee& PieceOperateur::getPosition() const {
 	return this->position ;
-}
-const int PieceOperateur::getidxPosition()const{
-	return idxposition;
 }
 
  /* fonctions */
@@ -56,4 +53,8 @@ void PieceOperateur::get_all_operator(std::vector<std::pair<Coordonnee,std::stri
 		ptr->get_all_operator(vect);
 	}
 }; 
+
+Couleur PieceOperateur::getCouleur()const{
+	return source->getCouleur();
+}
 
