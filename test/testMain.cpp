@@ -2,10 +2,10 @@
 #include <iostream>
 #include "testCoord.cpp"
 #include "testPieceConcrete.cpp"
-#include "testPieceOperateur.cpp"
 #include "testOperateurDeplacement.cpp"
 #include "testOperateurRotation.cpp"
 #include "testOperateurSymetrie.cpp"
+#include "testBuilderPiece.cpp"
 
 using namespace std;
 int main(){
@@ -28,13 +28,6 @@ int main(){
   testReussi +=a;
   cout<<"\n\n";
   
-  cout << "Test for PieceOperateur.cpp"<< endl; 
-  a = testAllPieceOperateur(); 
-  cout << "\n" << TEST_PIECEOPERATEUR << " test runned : " << a << " passed, " << TEST_PIECEOPERATEUR -a  << " failed"<<endl;
-  testTot +=TEST_PIECEOPERATEUR;
-  testReussi +=a;
-  cout<<"\n\n";
-  
   cout << "Test for OperateurDeplacement.cpp"<< endl; 
   a = testAllOperateurDeplacement(); 
   cout << "\n" << TEST_OPERATEURDEPLACEMENT << " test runned : " << a << " passed, " << TEST_OPERATEURDEPLACEMENT  -a << " failed"<<endl;
@@ -48,11 +41,18 @@ int main(){
   testTot +=TEST_OPERATEURROTATION;
   testReussi +=a;
   cout<<"\n\n";
-
+  
   cout << "Test for OperateurSymetrie.cpp"<< endl; 
   a = testAllOperateursymetrie(); 
   cout << "\n" << TEST_OPERATEURSYMETRIE<< " test runned : " << a << " passed, " << TEST_OPERATEURSYMETRIE - a << " failed"<<endl;
   testTot +=TEST_OPERATEURSYMETRIE;
+  testReussi +=a;
+  cout<<"\n\n";
+  
+  cout << "Test for PieceBuilder.cpp"<< endl; 
+  a = testAllPieceBuilder(); 
+  cout << "\n" << TEST_PIECEBUILDER<< " test runned : " << a << " passed, " << TEST_PIECEBUILDER - a << " failed"<<endl;
+  testTot +=TEST_PIECEBUILDER;
   testReussi +=a;
   cout<<"\n\n";
 

@@ -1,4 +1,5 @@
 #include "PieceConcrete.hpp"
+#include "Couleurs.hpp"
 #include "PieceOperateur.hpp"
 #include "Coordonnee.hpp"
 #include <iostream> 
@@ -6,6 +7,7 @@
 /* fonctions Initialisation Destructeur*/
 
 PieceConcrete::PieceConcrete(std::initializer_list<Coordonnee> liste):coordinates{liste} {};
+PieceConcrete::PieceConcrete(): coordinates({}) {};
 PieceConcrete::~PieceConcrete(){
     std::cout << "Destructeur PieceConcrete " << std::endl;
 }
@@ -23,7 +25,19 @@ void PieceConcrete::trigger(const Coordonnee & coord, Piece &origin) {
 void PieceConcrete::accept(const PieceOperateur & v) {
     //std::cout << "PieceConcrete::accept" << std::endl ; 
     v.visit(*this);
-}  
+}
+
+void PieceConcrete::addCoord(Coordonnee coord) { coordinates.push_back(coord); }
+
+void PieceConcrete::addCoords(std::initializer_list<Coordonnee> liste){
+  for(Coordonnee c: liste){
+    coordinates.push_back(c);
+  }
+}
+
+void PieceConcrete::setCouleur(Couleur c) { this->col = c; }
+
+Couleur PieceConcrete::getCouleur() { return col; }
 
 std::string PieceConcrete::to_string()const{
     std::string res ="[ "; 

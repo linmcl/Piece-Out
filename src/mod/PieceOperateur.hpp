@@ -20,12 +20,14 @@ protected:
 public : 
 	/* Constructor Destructor Copy */
 	PieceOperateur( Piece * source,Coordonnee position,int idxpos);
-	~PieceOperateur();	
+  	PieceOperateur( Coordonnee position,int idxpos);
+~PieceOperateur();	
 	PieceOperateur(const PieceOperateur&);
 
 	/* Getter Setter */
 	const Coordonnee& getPosition() const;
-	const int getidxPosition() const ;
+	const int getidxPosition() const;
+        const void setSource( Piece* piece);
 
 	/* fonctions*/
 

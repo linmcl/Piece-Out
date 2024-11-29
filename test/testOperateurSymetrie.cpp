@@ -6,6 +6,8 @@
 #include "../src/mod/OperateurSymetrie.hpp"
 #include "../src/mod/PieceConcrete.hpp"
 #include "../src/mod/Coordonnee.hpp"
+#include "../src/mod/PieceBuilder.hpp"
+
 
 #define TEST_OPERATEURSYMETRIE 3
 
@@ -14,80 +16,111 @@ using namespace std;
 
 int testtriggerSymetrieNonAction(){
   //With
-  PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-  Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
-  Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
-  Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,HORIZONTALE);
-  p2->trigger({-1,0});
-
-
+  PieceBuilder pb {};
+  Piece *p = pb.addOperateurSymetrie(VERTICALE, 0, {1,1})
+    . build();
   
   //When
-  vector<Coordonnee> positions = tetris_L->getCoordinates(); 
-  bool a =  positions[0]== Coordonnee{0,0} && positions[0] == ((PieceOperateur*)p)->getPosition(); 
-  bool b =  positions[1]== Coordonnee{0,1};
-  bool c =  positions[2]== Coordonnee{0,2} && positions[2] == ((PieceOperateur*)p1)->getPosition();
-  bool d = positions[3]== Coordonnee{1,2}  && positions[3] == ((PieceOperateur*)p2)->getPosition();
+  p->trigger(Coordonnee{-1,0});
 
-  delete p2; 
+  //assert
+  vector<Coordonnee> positions = p->getCoordinates();
+  bool a0 = positions[0] == Coordonnee { 0, 0 };
+  bool a1 = positions[1] == Coordonnee { 0, 1 };
+  bool a2 = positions[2] == Coordonnee { 0, 2 };
+  bool a3 = positions[3] == Coordonnee { 1, 0 };
+  bool a4 = positions[4] == Coordonnee { 1, 1 } && ((PieceOperateur * )p) ->getPosition() == Coordonnee{1,1};
+  bool a5 = positions[5] == Coordonnee { 1, 2 };
+  bool a6 = positions[6] == Coordonnee { 2, 0 };
+  bool a7 = positions[7] == Coordonnee { 2, 1 };
+  bool a8 = positions[8] == Coordonnee { 2, 2 };
 
-  return a && b && c && d ;
+  delete p; 
+
+  return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7&& a8  ;
 
 }
 
 int testtriggerSymetrieHorizontalAction(){
-  //With
-  PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-  Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
-  Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
-  Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,HORIZONTALE);
-  p2->trigger({1,2});
+  //With  
+  PieceBuilder pb {};
+  Piece *p = pb.addOperateurSymetrie(HORIZONTALE, 0, Coordonnee{4,4})
+    . addBlock(Coordonnee{4,7})
+    . build();
 
-
-  
   //When
-  vector<Coordonnee> positions = tetris_L->getCoordinates(); 
-  bool a =  positions[0]== Coordonnee{0,4} && positions[0] == ((PieceOperateur*)p)->getPosition(); 
-  bool b =  positions[1]== Coordonnee{0,3};
-  bool c =  positions[2]== Coordonnee{0,2} && positions[2] == ((PieceOperateur*)p1)->getPosition();
-  bool d = positions[3]== Coordonnee{1,2}  && positions[3] == ((PieceOperateur*)p2)->getPosition();
+  p->trigger(Coordonnee{4,4});
 
-  delete p2; 
+  //assert
+  vector<Coordonnee> positions = p->getCoordinates();  
 
-  return a && b && c && d ;
+  bool a0 = positions[0] == Coordonnee { 3, 5 };
+  bool a1 = positions[1] == Coordonnee { 3, 4 };
+  bool a2 = positions[2] == Coordonnee { 3, 3 };
+  bool a3 = positions[3] == Coordonnee { 4, 5 };
+  bool a4 = positions[4] == Coordonnee { 4, 4 }&& ((PieceOperateur * )p) ->getPosition() == positions[4]; 
+  bool a5 = positions[5] == Coordonnee { 4, 3 };
+  bool a6 = positions[6] == Coordonnee { 5, 5 };
+  bool a7 = positions[7] == Coordonnee { 5, 4 };
+  bool a8 = positions[8] == Coordonnee { 5, 3 };
+  
+  bool a10 = positions[17] == Coordonnee { 5, 0 };
+  bool a13 = positions[16] == Coordonnee { 5, 1 };
+  bool a16 = positions[15] == Coordonnee { 5, 2 };
+  bool a11 = positions[14] == Coordonnee { 4, 0 };
+  bool a14 = positions[13] == Coordonnee { 4, 1 };
+  bool a17 = positions[12] == Coordonnee { 4, 2 };
+  bool a12 = positions[11] == Coordonnee { 3, 0 };
+  bool a15 = positions[10] == Coordonnee { 3, 1 };
+  bool a18 = positions[9] == Coordonnee { 3, 2 };
+  
 
+  return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
+    &&
+    a10 && a11 && a12 && a13 && a14 && a15 && a16 && a17 && a18;
 }
 
 
+
 int testtriggerSymetrieVerticalAction(){
-  //With
-  PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}});
-  
-  Piece *p = new OperateurDeplacement{tetris_L,tetris_L->getCoordinates()[0],0,EST};
-  Piece *p1 = new OperateurDeplacement(p,tetris_L->getCoordinates()[2],2,SUD);
-  Piece *p2 = new OperateurSymetrie(p1,tetris_L->getCoordinates()[3],3,VERTICALE);
-  p2->trigger({1,2});
-  cout << '\n';
+  //With  
+  PieceBuilder pb {};
+  Piece *p = pb.addOperateurSymetrie(VERTICALE, 0, Coordonnee{4,1})
+    . addBlock(Coordonnee{1,1})
+    . build();
 
-  for (int i = 0; i<4; i+=1) {
-    cout << tetris_L->getCoordinates()[i]<<endl;
-  }
-  cout<<"a " << ((PieceOperateur*)p)->getPosition() <<endl;
-  cout<<"a "<< ((PieceOperateur*)p1)->getPosition() <<endl;
-  cout<<"a "<< ((PieceOperateur*)p2)->getPosition() <<endl;
   //When
-  vector<Coordonnee> positions = tetris_L->getCoordinates(); 
-  bool a =  positions[0]== Coordonnee{2,0} && positions[0] == ((PieceOperateur*)p)->getPosition();; 
-  bool b =  positions[1]== Coordonnee{2,1} ;
-  bool c =  positions[2]== Coordonnee{2,2} && positions[2] == ((PieceOperateur*)p1)->getPosition();;
-  bool d = positions[3]== Coordonnee{1,2} && positions[3] == ((PieceOperateur*)p2)->getPosition();;   
+  p->trigger(Coordonnee{4,1});
 
+  //assert
+  vector<Coordonnee> positions = p->getCoordinates();  
 
-  delete p2; 
+  bool a0 = positions[0] == Coordonnee { 5, 0 };
+  bool a3 = positions[1] == Coordonnee { 5, 1 };
+  bool a6 = positions[2] == Coordonnee { 5, 2 };
+  bool a1 = positions[3] == Coordonnee { 4, 0 };
+  bool a4 = positions[4] == Coordonnee { 4, 1 }&& ((PieceOperateur * )p) ->getPosition() == positions[4];
+  bool a7 = positions[5] == Coordonnee { 4, 2 };
+  bool a2 = positions[6] == Coordonnee { 3, 0 };
+  bool a5 = positions[7] == Coordonnee { 3, 1 };
+  bool a8 = positions[8] == Coordonnee { 3, 2 };
 
-  return a && b && c && d ;
+  bool a10 = positions[9] == Coordonnee { 8, 0 };
+  bool a11 = positions[10] == Coordonnee { 8, 1 };
+  bool a12 = positions[11] == Coordonnee { 8, 2 };
+  bool a13 = positions[12] == Coordonnee { 7, 0 };
+  bool a14 = positions[13] == Coordonnee { 7, 1 };
+  bool a15 = positions[14] == Coordonnee { 7, 2 };
+  bool a16 = positions[15] == Coordonnee { 6, 0 };
+  bool a17 = positions[16] == Coordonnee { 6, 1 };
+  bool a18 = positions[17] == Coordonnee { 6, 2 };
+  
 
-  }
+  return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
+    &&
+    a10 && a11 && a12 && a13 && a14 && a15 && a16 && a17 && a18;
+}
+
 
 int testAllOperateursymetrie(){
   int res =0; 
