@@ -3,7 +3,7 @@
 #include "PieceOperateur.hpp"
 #include "Coordonnee.hpp"
 #include <iostream> 
-
+#include <algorithm>
 /* fonctions Initialisation Destructeur*/
 
 PieceConcrete::PieceConcrete(std::initializer_list<Coordonnee> liste):coordinates{liste} {};
