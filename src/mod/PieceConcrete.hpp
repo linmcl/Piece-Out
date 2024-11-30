@@ -11,7 +11,7 @@
 
 class PieceConcrete : public Piece {
 private:
-	std::vector<Coordonnee> coordinates;
+  std::vector<Coordonnee> coordinates;
   Couleur col;
 public:
   const static int size_block = 3;
@@ -33,6 +33,8 @@ public:
 
 	bool trigger(const Coordonnee& coord, Piece &origin);
 	void accept(const PieceOperateur & v);
+	virtual bool is_equivalent(const Piece& p)const;
+
 
 	std::string to_string_concrete()const; 
 

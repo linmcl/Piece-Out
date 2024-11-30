@@ -58,3 +58,7 @@ Couleur PieceOperateur::getCouleur()const{
 	return source->getCouleur();
 }
 
+
+bool PieceOperateur::is_equivalent(const Piece& p)const{
+    return source->is_equivalent(p);
+};

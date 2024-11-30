@@ -39,6 +39,7 @@ void OperateurRotation::mapOperateur(OperateurDeplacement& o) const{
   }
   else{
    o.sens = (OrientationDeplacement) ((o.sens-1)%4);
+   std::cout << o.sens<<"aaaaaa"<< std::endl; 
   }
 };
 void OperateurRotation::mapOperateur(OperateurRotation& o)const{
@@ -51,16 +52,19 @@ void OperateurRotation::mapOperateur(OperateurSymetrie& o)const{
 void OperateurRotation::visit(OperateurDeplacement&x)const{
     //std::cout << "OperateurRotation::visite(OperateurDeplacement) " << std::endl;
 	  mapPosition(x.position);
+      mapOperateur(x);
 	  x.source->accept(*this); 
 };
 void OperateurRotation::visit(OperateurRotation&x)const{
     //std::cout << "OperateurRotation::visite(OperateurRotation) " << std::endl;
 	  mapPosition(x.position);
+      mapOperateur(x);
 	  x.source->accept(*this); 
 };
 void OperateurRotation::visit(OperateurSymetrie&x )const{
     //std::cout << "OperateurSymetrie::visite(OperateurSymetrie) " << std::endl;
 	  mapPosition(x.position);
+      mapOperateur(x);
 	  x.source->accept(*this); 
 };
 

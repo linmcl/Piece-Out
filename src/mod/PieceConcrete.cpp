@@ -11,7 +11,7 @@ PieceConcrete::PieceConcrete(): coordinates({}) {};
 PieceConcrete::~PieceConcrete(){
     //std::cout << "Destructeur PieceConcrete " << std::endl;
 }
-PieceConcrete::PieceConcrete(const PieceConcrete& x):coordinates{x.coordinates} {}; 
+PieceConcrete::PieceConcrete(const PieceConcrete& x):coordinates{x.coordinates},col{x.col} {}; 
 
 
 /* fonctions */
@@ -48,6 +48,18 @@ std::string PieceConcrete::to_string_concrete()const{
     res+="]";
     return res; 
 }
+bool PieceConcrete::is_equivalent(const Piece& p)const{
+    std::vector<Coordonnee> c1{coordinates};
+    std::vector<Coordonnee> c2{p.getCoordinates()};
+    std::sort(c1.begin(),c1.end(),[](const Coordonnee& a , const Coordonnee& b ){
+        return a<b;});
+    std::sort(c2.begin(),c2.end(),[](const Coordonnee& a , const Coordonnee& b ){
+        return a<b;});
+    return c1 == c2 ; 
+        
+}
+
+
 
 Piece* PieceConcrete::clone() const{
     return new PieceConcrete(*this);

@@ -6,18 +6,33 @@
 #include "mod/OperateurRotation.hpp"
 #include "mod/Plateau.hpp"
 #include "mod/OperateurSymetrie.hpp"
+#include "mod/PieceBuilder.hpp"
 #include "mod/Jeu.hpp"
 
 using namespace std ; 
 
 int main(int argc, char const *argv[])
 {
+  
   PieceConcrete * tetris_square = new PieceConcrete({{9,9},{10,9},{11,9},{9,10},{10,10},{11,10},{9,11},{10,11},{11,11}});
+  tetris_square->setCouleur(ROSE);
   Piece *psquare = new OperateurDeplacement(tetris_square,{10,9},NORD);
   Piece *psquare1 = new OperateurDeplacement(psquare,{9,10},OUEST);
   Piece *psquare2 = new OperateurDeplacement(psquare1,{11,10},EST);
-  Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SUD);
-  Piece *psquare4 = new OperateurSymetrie(psquare3,{10,10},VERTICALE);
+  //Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SUD);
+  Piece *psquare4 = new OperateurSymetrie(psquare2,{10,10},HORIZONTALE);
+
+  PieceBuilder pb{};
+  pb.addBlock({0,0}).addBlock({4,1});
+  pb.setCouleurs(VERT);
+  pb.addOperateurDeplacement(EST,{2,1});
+  pb.addOperateurDeplacement(NORD,{1,0});
+  pb.addOperateurRotation(ANTIHORAIRE,{4,1});
+  Piece * tetris_2{pb.build()};
+  std::cout << *tetris_2 << std::endl;
+
+  
+
   std::array<std::array<bool,24>,24> arr{} ;
 
   Plateau::addUnblock(arr,{2,3});
@@ -32,25 +47,42 @@ int main(int argc, char const *argv[])
   Plateau::addUnblock(arr,{9,6});
   std::cout << "debut board"<< std::endl; 
   Plateau* board = new Plateau{arr};
+  
+  Piece* psol{tetris_2->clone()};
+  psol->trigger({2,1});
+  psol->trigger({7,1});
+  std::vector<Piece*> sol{psol};
+
 
   Plateau* board2 = new Plateau{*board};
   std::cout << "addpiece" << std::endl; 
   board2->addPiece(psquare4);
-
+  if(board2->addPiece(tetris_2)) std::cout <<"ajout de tetris2"<<endl;
   std::cout << "test d'egalité" << std::endl ;
   std::cout << "board:"<<std::endl;
   std::cout << *board << std::endl;
   std::cout << "board2"<<std::endl;
   std::cout << *board2 << std::endl ; 
 
+  board2->setSoluce(sol);
+
   Jeu jeu{*board2};
   jeu.trigger({11,10});
   if(!jeu.trigger({12,10})){std::cout << "action impossible 1"<<std::endl;};
   if(!jeu.trigger({10,9})){std::cout << "action impossible 2"<<std::endl;};
-  std::cout << *psquare3<< std::endl;
+  //std::cout << *psquare3<< std::endl;
   if(!jeu.trigger({10,7})){std::cout << "action impossible 3"<<std::endl;};
+  if(board2->is_win()){std::cout << "gagner !!" << std::endl;}
+  else{
+    std::cout << "pas encore gagner :c"<< endl; 
+  }
+  if(!jeu.trigger({2,1})){std::cout << "action impossible 4"<<std::endl;};
+  if(!jeu.trigger({7,1})){std::cout << "action impossible 5"<<std::endl;};
+  if(board2->is_win()){std::cout << "gagner !!" << std::endl;}
 
   std::cout << *board2 << std::endl ; 
+
+
 
 
   delete board2;

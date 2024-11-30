@@ -81,7 +81,7 @@ PieceBuilder& PieceBuilder::addOperateurSymetrie(OrientationSymetrie opSym, Coor
 }
 
 
-PieceBuilder& PieceBuilder::addOperateurRotation(OrientationRotation opRot, Coordonnee pos){
+PieceBuilder& PieceBuilder::addOperateurRotation(OrientationRotation opRot ,Coordonnee pos){
   
   if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
     //On a pas encore ajouter "Block" dans la Piece

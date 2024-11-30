@@ -31,6 +31,7 @@ public :
 
 	virtual Piece* clone() const =0; 
 	virtual std::string to_string_concrete()const =0;
+	virtual bool is_equivalent(const Piece& p)const =0;
 
 	friend std::ostream& operator<<(std::ostream& out ,const Piece&);
 	/* two Piece are equals if theire concrete coordinate are the same*/
