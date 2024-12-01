@@ -8,8 +8,6 @@ class Jeu
 {
 private:
     Plateau& board;
-    std::vector<std::vector<Piece*>>  history;  
-
 public:
 
 /* fonctions d'initialisation */

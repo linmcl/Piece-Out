@@ -6,7 +6,7 @@
 
 /* fonction d'initialisation */
 
-Plateau::Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : map{}, mapOperateur{}, unblocked{unblocked}, soluce{} {
+Plateau::Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : map{}, mapOperateur{}, unblocked{unblocked}, soluce{},history{} {
                                                                                };
 
 Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapOperateur{other.mapOperateur}, unblocked{other.unblocked}
@@ -25,6 +25,12 @@ Plateau::~Plateau()
 {
     delete_pieces(pieces);
     delete_pieces(soluce);
+    for(unsigned i = 0; i<history.size(); i++){
+        for(unsigned j =0 ; j<history[i].size();j++){
+            delete history[i][j];
+        }
+    }
+    history.clear();
 
     // std::cout<<"Destructeur Plateau"<<std::endl;
 }
@@ -80,27 +86,12 @@ bool Plateau::setSoluce(std::vector<Piece *> s)
 bool Plateau::setSoluce(const std::vector<Coordonnee> skey)
 {
     Plateau p_tmp{*this};
-    std::vector<std::vector<Piece *>> tmp_history{};
     for (const Coordonnee &c : skey)
     {
-        p_tmp.trigger(c, tmp_history);
+        p_tmp.trigger(c);
     }
     // copie profonde de la copie
-    std::vector<Piece *> soluce{};
-    soluce.reserve(pieces.size());
-    for (int i = 0; i < pieces.size(); i++)
-    {
-        soluce[i] = p_tmp.pieces[i];
-    }
-    // delete de tmp_history
-    for (unsigned i = 0; i < tmp_history.size(); i++)
-    {
-        for (unsigned j = 0; j < tmp_history[i].size(); j++)
-        {
-            delete tmp_history[i][j];
-        }
-    }
-    tmp_history.clear();
+    std::vector<Piece *> soluce{p_tmp.pieces};
     setSoluce(soluce);
     return true;
 }
@@ -194,7 +185,7 @@ bool Plateau::addUnblock(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &block
     return true;
 }
 
-bool Plateau::trigger(const Coordonnee &c, std::vector<std::vector<Piece *>> &history)
+bool Plateau::trigger(const Coordonnee &c)
 {
     Piece *p_ptr = map[c.getX()][c.getY()];
     if (p_ptr == nullptr)

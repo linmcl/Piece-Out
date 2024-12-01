@@ -21,6 +21,8 @@ private:
     std::array<std::array<std::string,ROW_SIZE>,COL_SIZE> mapOperateur ;  
     const std::array<std::array<bool,ROW_SIZE>,COL_SIZE> unblocked;
     std::vector<Piece*> soluce;
+    std::vector<std::vector<Piece*>>  history;  
+
 
    // std::vector<std::vector<Piece*>>  history;  
 public:
@@ -52,7 +54,7 @@ public:
     bool featInBoard(const std::vector<Coordonnee> )const;
 
     /*applique l'action au plateau selon la coordonée et met a jours history si il y a eu un changement d'etat*/
-    bool trigger(const Coordonnee&,std::vector<std::vector<Piece*>>& history );
+    bool trigger(const Coordonnee&);
 
     /* renvoie true si pieces ne contient que des pointeurs valide ,qui ne se superpoe pas et qui rentre dans unblocked */
     bool is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const;
