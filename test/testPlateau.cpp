@@ -1,0 +1,252 @@
+#include <iostream>
+#include "../src/mod/Plateau.hpp"
+#include "../src/mod/PieceBuilder.hpp"
+#include "../src/mod/Jeu.hpp"
+
+#define TEST_PLATEAU 5
+
+int testAddUnblock()
+{
+
+    std::array<std::array<bool, 24>, 24> arr{};
+    Plateau::addUnblock(arr, {2, 3});
+    Plateau::addUnblock(arr, {4, 0});
+
+    bool b{true};
+    std::vector<Coordonnee> block{{-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {0, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1}};
+    for (int i = 0; i < block.size(); i++)
+    {
+        b = b && arr[4 + block[i].getX()][1 + block[i].getY()];
+        b = b && arr[1 + block[i].getX()][4 + block[i].getY()];
+    }
+    return b;
+}
+
+int testAddPiece()
+{
+
+    PieceBuilder pb{};
+    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.setCouleurs(VERT);
+    pb.addOperateurDeplacement(EST, {2, 1});
+    pb.addOperateurDeplacement(NORD, {1, 0});
+    pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
+    Piece *tetris_2{pb.build()};
+    std::cout << *tetris_2 << std::endl;
+
+    std::array<std::array<bool, 24>, 24> arr{};
+
+    Plateau::addUnblock(arr, {2, 3});
+    Plateau::addUnblock(arr, {4, 0});
+    Plateau::addUnblock(arr, {0, 0});
+    Plateau::addUnblock(arr, {6, 1});
+    Plateau::addUnblock(arr, {6, 4});
+    Plateau::addUnblock(arr, {11, 11});
+    Plateau::addUnblock(arr, {14, 11});
+    Plateau::addUnblock(arr, {8, 11});
+    Plateau::addUnblock(arr, {9, 3});
+    Plateau::addUnblock(arr, {9, 6});
+
+    Plateau *board = new Plateau{arr};
+
+    board->addPiece(tetris_2);
+    bool b{board->addPiece(tetris_2)};
+
+    delete board;
+    return b == false;
+}
+
+int testGetMapsFromPieces()
+{
+
+    PieceBuilder pb{};
+    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.setCouleurs(VERT);
+    pb.addOperateurDeplacement(EST, {2, 1});
+    pb.addOperateurDeplacement(NORD, {1, 0});
+    pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
+    Piece *tetris_2{pb.build()};
+    std::vector<Piece *> vect{tetris_2};
+    std::pair<std::string, std::string> m{Plateau::get_maps_from_pieces(vect)};
+    bool b{true};
+    b = b && (m.first[0] == '4');
+    b = b && (m.second[1] == 'n');
+    delete tetris_2;
+    return b;
+}
+
+int testPlateauTrigger()
+{
+
+    PieceConcrete *tetris_square = new PieceConcrete({{9, 9}, {10, 9}, {11, 9}, {9, 10}, {10, 10}, {11, 10}, {9, 11}, {10, 11}, {11, 11}});
+    tetris_square->setCouleur(ROSE);
+    Piece *psquare = new OperateurDeplacement(tetris_square, {10, 9}, NORD);
+    Piece *psquare1 = new OperateurDeplacement(psquare, {9, 10}, OUEST);
+    Piece *psquare2 = new OperateurDeplacement(psquare1, {11, 10}, EST);
+    // Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SUD);
+    Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTALE);
+
+    PieceBuilder pb{};
+    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.setCouleurs(VERT);
+    pb.addOperateurDeplacement(EST, {2, 1});
+    pb.addOperateurDeplacement(NORD, {1, 0});
+    pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
+    Piece *tetris_2{pb.build()};
+
+    std::array<std::array<bool, 24>, 24> arr{};
+
+    Plateau::addUnblock(arr, {2, 3});
+    Plateau::addUnblock(arr, {4, 0});
+    Plateau::addUnblock(arr, {0, 0});
+    Plateau::addUnblock(arr, {6, 1});
+    Plateau::addUnblock(arr, {6, 4});
+    Plateau::addUnblock(arr, {11, 11});
+    Plateau::addUnblock(arr, {14, 11});
+    Plateau::addUnblock(arr, {8, 11});
+    Plateau::addUnblock(arr, {9, 3});
+    Plateau::addUnblock(arr, {9, 6});
+    Plateau *board = new Plateau{arr};
+    Plateau *board2 = new Plateau{*board};
+    board2->addPiece(psquare4);
+    if (board2->addPiece(tetris_2))
+        std::cout << "ajout de tetris2" << std::endl;
+
+    Jeu jeu{*board2};
+    bool b{true};
+    b = b && jeu.trigger({11, 10});
+    b = b && jeu.trigger({12, 10});
+    b = b && jeu.trigger({10, 9});
+    b = b && jeu.trigger({10, 7});
+    b = b && jeu.trigger({2, 1});
+    b = b && jeu.trigger({7, 1});
+    b = b && !jeu.trigger({6, 4});
+
+    delete board2;
+    delete board;
+
+    return b;
+}
+
+int testisWin()
+{
+
+    PieceConcrete *tetris_square = new PieceConcrete({{9, 9}, {10, 9}, {11, 9}, {9, 10}, {10, 10}, {11, 10}, {9, 11}, {10, 11}, {11, 11}});
+    tetris_square->setCouleur(ROSE);
+    Piece *psquare = new OperateurDeplacement(tetris_square, {10, 9}, NORD);
+    Piece *psquare1 = new OperateurDeplacement(psquare, {9, 10}, OUEST);
+    Piece *psquare2 = new OperateurDeplacement(psquare1, {11, 10}, EST);
+    // Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SUD);
+    Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTALE);
+
+    PieceBuilder pb{};
+    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.setCouleurs(VERT);
+    pb.addOperateurDeplacement(EST, {2, 1});
+    pb.addOperateurDeplacement(NORD, {1, 0});
+    pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
+    Piece *tetris_2{pb.build()};
+
+    std::cout << *tetris_2 << std::endl;
+
+    std::array<std::array<bool, 24>, 24> arr{};
+
+    Plateau::addUnblock(arr, {2, 3});
+    Plateau::addUnblock(arr, {4, 0});
+    Plateau::addUnblock(arr, {0, 0});
+    Plateau::addUnblock(arr, {6, 1});
+    Plateau::addUnblock(arr, {6, 4});
+    Plateau::addUnblock(arr, {11, 11});
+    Plateau::addUnblock(arr, {14, 11});
+    Plateau::addUnblock(arr, {8, 11});
+    Plateau::addUnblock(arr, {9, 3});
+    Plateau::addUnblock(arr, {9, 6});
+
+    Plateau *board = new Plateau{arr};
+
+    Piece *psol{tetris_2->clone()};
+    psol->trigger({2, 1});
+    psol->trigger({7, 1});
+    std::vector<Piece *> sol{psol};
+
+    Plateau *board2 = new Plateau{*board};
+    board2->addPiece(psquare4);
+    board2->addPiece(tetris_2);
+
+
+    board2->setSoluce(sol);
+    bool b{true};
+    Jeu jeu{*board2};
+    jeu.trigger({11, 10});
+    jeu.trigger({12, 10});
+
+    jeu.trigger({10, 9});
+    jeu.trigger({10, 7});
+    b = b && !board2->is_win();
+
+    jeu.trigger({2, 1});
+
+    jeu.trigger({7, 1});
+    b = b && board2->is_win();
+
+    delete board2;
+    delete board;
+
+    return b;
+}
+
+int testAllPlateau()
+{
+    int res = 0;
+    std::cout << "testing : testAddUnblock";
+    if (testAddUnblock())
+    {
+        std::cout << " Passed" << std::endl;
+        res += 1;
+    }
+    else
+    {
+        std::cout << " Failed" << std::endl;
+    }
+    std::cout << "testing : testAddPiece";
+    if (testAddPiece())
+    {
+        std::cout << " Passed" << std::endl;
+        res += 1;
+    }
+    else
+    {
+        std::cout << " Failed" << std::endl;
+    }
+    std::cout << "testing : testGetMapsFromPieces";
+    if (testGetMapsFromPieces())
+    {
+        std::cout << " Passed" << std::endl;
+        res += 1;
+    }
+    else
+    {
+        std::cout << " Failed" << std::endl;
+    }
+    std::cout << "testing : testtrigger";
+    if (testPlateauTrigger())
+    {
+        std::cout << " Passed" << std::endl;
+        res += 1;
+    }
+    else
+    {
+        std::cout << " Failed" << std::endl;
+    }
+     std::cout << "testing : testisWin";
+    if (testisWin())
+    {
+        std::cout << " Passed" << std::endl;
+        res += 1;
+    }
+    else
+    {
+        std::cout << " Failed" << std::endl;
+    }
+    return res;
+}

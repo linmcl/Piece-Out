@@ -18,7 +18,7 @@ OperateurSymetrie::OperateurSymetrie(const OperateurSymetrie &x)
 /* fonctions */
 
 void OperateurSymetrie::accept(const PieceOperateur &v) {
-	//std::cout << "OperateurSymetrie::accept(PieceOperateur)" << std::endl ; 
+	std::cout << "OperateurSymetrie::accept(PieceOperateur)" << std::endl ; 
 	v.visit(*this); 
 }
 

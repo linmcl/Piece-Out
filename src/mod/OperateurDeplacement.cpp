@@ -28,6 +28,7 @@ void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
   case EST : pos.plus(s,0); break;
   case OUEST : pos.plus(-s,0); break;
   }
+  
 }
 void OperateurDeplacement::mapOperateur(OperateurDeplacement& o) const{
 	//do nothing

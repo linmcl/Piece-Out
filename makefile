@@ -60,8 +60,8 @@ clean :
 	rm main testFiles
 
 #Pour nouveau test on ajoute le nom de regle apres la dernier puis on ajoute le chemin relatif du .o en question
-testAll : testMain.o testCoordonnee testCoordonnee testPieceConcrete testOperateurDeplacement testOperateurRotation testOperateurSymetrie testPieceBuilder
-	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurSymetrie.o  $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o  $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/PieceBuilder.o
+testAll : testMain.o testCoordonnee testCoordonnee testPieceConcrete testOperateurDeplacement testOperateurRotation testOperateurSymetrie testPieceBuilder testPlateau 
+	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurSymetrie.o  $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o  $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/Jeu.o
 	./testFiles
 
 testMain.o : $(TEST_DIR)/testMain.cpp $(OUT_DIR)
@@ -88,3 +88,6 @@ testOperateurSymetrie : $(TEST_DIR)/testOperateurSymetrie.cpp $(OUT_DIR) piece.o
 
 testPieceBuilder : $(TEST_DIR)/testBuilderPiece.cpp $(OUT_DIR) builder.o
 	$(CPP) -c $(TEST_DIR)/testBuilderPiece.cpp -o $(OUT_DIR)/testBuilderPiece.o  
+
+testPlateau :  $(TEST_DIR)/testPlateau.cpp $(OUT_DIR) plateau.o jeu.o
+	$(CPP) -c $(TEST_DIR)/testPlateau.cpp -o $(OUT_DIR)/testPlateau.o  

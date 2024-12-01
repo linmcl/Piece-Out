@@ -29,6 +29,8 @@ int main(int argc, char const *argv[])
   pb.addOperateurDeplacement(NORD,{1,0});
   pb.addOperateurRotation(ANTIHORAIRE,{4,1});
   Piece * tetris_2{pb.build()};
+  
+  Piece * tetris_2_clone{tetris_2->clone()};
   std::cout << *tetris_2 << std::endl;
 
   
@@ -45,7 +47,9 @@ int main(int argc, char const *argv[])
   Plateau::addUnblock(arr,{8,11});
   Plateau::addUnblock(arr,{9,3});
   Plateau::addUnblock(arr,{9,6});
-  std::cout << "debut board"<< std::endl; 
+  //Plateau::addUnblock(arr,{3,3});
+
+
   Plateau* board = new Plateau{arr};
   
   Piece* psol{tetris_2->clone()};
@@ -63,12 +67,15 @@ int main(int argc, char const *argv[])
   std::cout << *board << std::endl;
   std::cout << "board2"<<std::endl;
   std::cout << *board2 << std::endl ; 
-
+ 
   board2->setSoluce(sol);
 
   Jeu jeu{*board2};
   jeu.trigger({11,10});
+  cout << "test1"<< endl; 
   if(!jeu.trigger({12,10})){std::cout << "action impossible 1"<<std::endl;};
+  
+  cout << "test2"<< endl; 
   if(!jeu.trigger({10,9})){std::cout << "action impossible 2"<<std::endl;};
   //std::cout << *psquare3<< std::endl;
   if(!jeu.trigger({10,7})){std::cout << "action impossible 3"<<std::endl;};
@@ -76,17 +83,30 @@ int main(int argc, char const *argv[])
   else{
     std::cout << "pas encore gagner :c"<< endl; 
   }
+  cout << "test3"<< endl; 
   if(!jeu.trigger({2,1})){std::cout << "action impossible 4"<<std::endl;};
+  
+  cout << "test4"<< endl; 
   if(!jeu.trigger({7,1})){std::cout << "action impossible 5"<<std::endl;};
   if(board2->is_win()){std::cout << "gagner !!" << std::endl;}
 
   std::cout << *board2 << std::endl ; 
 
+  std::cout << tetris_2 << std::endl;
+//  tetris_2->trigger({6,4});
+//  std::cout << *tetris_2 << std::endl;
+
+  cout << "test5"<< endl; 
+  if(!jeu.trigger({6,4})){std::cout << "action impossible 6"<<std::endl;};
+  std::cout << *board2 << std::endl ; 
+
+std::vector<Piece*> vect{tetris_2_clone};
+std::pair<string,string>m{Plateau::get_maps_from_pieces(vect)};
+std::cout<< m.first <<endl<< m.second<< std::endl; 
 
 
-
-  delete board2;
-  delete board ; 
+delete board2;
+delete board ; 
 
 
   return 0;

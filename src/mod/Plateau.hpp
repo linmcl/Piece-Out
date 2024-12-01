@@ -44,7 +44,7 @@ public:
     bool setSoluce(const std::vector<Coordonnee> skey);
 
     /* renvoie true si la solution [s] rentre dans le plateau */
-    bool soluceFeatInBoard(const std::vector<Piece*> s);
+    bool soluceFeatInBoard(const std::vector<Piece*> s)const;
 
     /* renvoie true si l'ensemble de coordonée de vector verifie les dimension COL_SIZE , ROW_SIZE et peut rentrer dans map et unblocked */
     bool featInBoard(const std::vector<Coordonnee> )const;

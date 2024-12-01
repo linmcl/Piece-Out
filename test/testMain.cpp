@@ -6,6 +6,7 @@
 #include "testOperateurRotation.cpp"
 #include "testOperateurSymetrie.cpp"
 #include "testBuilderPiece.cpp"
+#include "testPlateau.cpp"
 
 using namespace std;
 int main(){
@@ -55,6 +56,14 @@ int main(){
   testTot +=TEST_PIECEBUILDER;
   testReussi +=a;
   cout<<"\n\n";
+
+  cout << "Test for Plateau.cpp"<< endl; 
+  a = testAllPlateau(); 
+  cout << "\n" << TEST_PLATEAU<< " test runned : " << a << " passed, " << TEST_PLATEAU - a << " failed"<<endl;
+  testTot +=TEST_PLATEAU;
+  testReussi +=a;
+  cout<<"\n\n";
+
 
     
   //A la fin on dit combien on passer de test et les stats
