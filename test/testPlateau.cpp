@@ -32,7 +32,6 @@ int testAddPiece()
     pb.addOperateurDeplacement(NORD, {1, 0});
     pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
     Piece *tetris_2{pb.build()};
-    std::cout << *tetris_2 << std::endl;
 
     std::array<std::array<bool, 24>, 24> arr{};
 

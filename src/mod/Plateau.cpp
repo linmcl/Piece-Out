@@ -75,7 +75,7 @@ bool Plateau::addPiece(Piece *p)
 
 bool Plateau::setSoluce(std::vector<Piece *> s)
 {
-    for (int i = 0; i < s.size(); i++)
+    for (unsigned i = 0; i < s.size(); i++)
     {
         soluce.emplace_back(s[i]);
     }
@@ -209,7 +209,7 @@ bool Plateau::trigger(const Coordonnee &c)
         {
             delete_pieces(pieces);
             pieces.reserve(ptmp.size());
-            for (int i = 0; i < ptmp.size(); i++)
+            for (unsigned i = 0; i < ptmp.size(); i++)
             {
                 pieces.emplace_back(ptmp[i]);
             }
