@@ -11,9 +11,11 @@
 
 class Plateau
 {
-private:
+public: 
     const static int ROW_SIZE=24;
     const static int COL_SIZE=24;
+private:
+
     std::vector<Piece*> pieces;
     std::array<std::array<Piece*,ROW_SIZE>,COL_SIZE> map;
     std::array<std::array<std::string,ROW_SIZE>,COL_SIZE> mapOperateur ;  

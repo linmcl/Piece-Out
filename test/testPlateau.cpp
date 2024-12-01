@@ -3,7 +3,7 @@
 #include "../src/mod/PieceBuilder.hpp"
 #include "../src/mod/Jeu.hpp"
 
-#define TEST_PLATEAU 5
+#define TEST_PLATEAU 6
 
 int testAddUnblock()
 {
@@ -194,6 +194,52 @@ int testisWin()
 
     return b;
 }
+int testisWin2(){
+    
+    std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> unblocked{};
+    for (std::array<bool, Plateau::ROW_SIZE>& row : unblocked)
+    {
+        row.fill(true);
+    }
+    Plateau p{unblocked};
+
+    PieceBuilder pb{};
+    pb.addBlock({1, 1}).addBlock({4,1}).addBlock({7,1}).addBlock({4,4});
+    pb.setCouleurs(VERT);
+    pb.addOperateurDeplacement(OUEST, {0, 1});
+    pb.addOperateurDeplacement(SUD, {4, 5});
+    pb.addOperateurSymetrie(HORIZONTALE,{4, 1});
+    pb.addOperateurDeplacement(EST,{8,1});
+    Piece *t1{pb.build()};
+    PieceBuilder pb2{};
+    pb2.addBlock({10,10});
+    pb2.setCouleurs(ROUGE);
+    pb2.addOperateurDeplacement(EST,{11,10});
+    Piece * t2{pb2.build()};
+    p.addPiece(t1);
+    p.addPiece(t2);
+    Piece* solt1{t1->clone()};
+    solt1->trigger({4,5});
+    solt1->trigger({4,4});
+    Piece* solt2{t2->clone()};
+    solt2->trigger({11,10});
+    std::vector<Piece*>sol{solt1,solt2};
+    p.setSoluce(sol);
+    Jeu jeu{p};
+    bool b{true};
+
+    b = b && !p.is_win();
+    jeu.trigger({4,5});
+    jeu.trigger({4,4});
+    b = b && !p.is_win();
+    jeu.trigger({11,10});
+    b = b && p.is_win();
+
+
+    return b ;
+
+
+}
 
 int testAllPlateau()
 {
@@ -240,6 +286,16 @@ int testAllPlateau()
     }
      std::cout << "testing : testisWin";
     if (testisWin())
+    {
+        std::cout << " Passed" << std::endl;
+        res += 1;
+    }
+    else
+    {
+        std::cout << " Failed" << std::endl;
+    }
+    std::cout << "testing : testisWi2";
+    if (testisWin2())
     {
         std::cout << " Passed" << std::endl;
         res += 1;
