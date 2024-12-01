@@ -103,7 +103,7 @@ int main(int argc, char const *argv[])
 std::vector<Piece*> vect{tetris_2_clone};
 std::pair<string,string>m{Plateau::get_maps_from_pieces(vect)};
 std::cout<< m.first <<endl<< m.second<< std::endl; 
-
+delete tetris_2_clone;
 
 delete board2;
 delete board ; 
