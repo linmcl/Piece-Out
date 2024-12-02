@@ -54,20 +54,9 @@ bool Plateau::addPiece(Piece *p)
     }
     pieces.emplace_back(p);
 
-    for (const Coordonnee &c : coords)
-    {
-        map[c.getX()][c.getY()] = p;
-        std::vector<std::pair<Coordonnee, std::string>> vect_ope{};
-        PieceOperateur *ptr = dynamic_cast<PieceOperateur*>(map[c.getX()][c.getY()]);
-        if (ptr != nullptr)
-        {
-            ptr->get_all_operator(vect_ope);
-            for (std::pair<Coordonnee, std::string> &p : vect_ope)
-            {
-                mapOperateur[p.first.getX()][p.first.getY()] = p.second;
-            }
-        }
-    }
+    majMapFromPiece(*p,{});
+    majMapOperatorFromPiece(*p,{});
+    
     std::cout << "end"<< std::endl;
 
     return true;
@@ -97,7 +86,7 @@ bool Plateau::setSoluce(const std::vector<Coordonnee> skey)
 }
 
 bool Plateau::soluceFeatInBoard(std::vector<Piece*>s)const{
-return true; 
+return false; 
 }
 
 bool Plateau::featInBoard(const std::vector<Coordonnee> coords) const
@@ -201,7 +190,7 @@ bool Plateau::trigger(const Coordonnee &c)
         if (is_valid_set_of_pieces(pieces))
         {
             majMapFromPiece(*p_ptr, previous_coords);
-            majAllMapOperator();
+            majMapOperatorFromPiece(*p_ptr,previous_coords);
             history.push_back(ptmp);
             return true;
         }
@@ -224,26 +213,36 @@ bool Plateau::trigger(const Coordonnee &c)
     return false;
 }
 
+bool Plateau::undo(){
+    if(history.empty()){
+        return false; 
+    }
+    std::vector<Piece*> restored{history.back()}; 
+    history.pop_back(); 
+    delete_pieces(pieces);
+    clearMap();
+    clearMapOperator();
+    for(Piece* p : restored){
+        addPiece(p);
+    }
+    
+    return true ;
+
+}
+
 bool Plateau::majAllMap()
 {
-    for (std::array<Piece *, COL_SIZE> &row : map)
-    {
-        row.fill(nullptr);
-    }
+    clearMap();
     for (Piece *p : pieces)
     {
-        const std::vector<Coordonnee> coords = p->getCoordinates();
-        for (const Coordonnee &c : coords)
-        {
-            map[c.getX()][c.getY()] = p;
-        }
+     majMapFromPiece(*p,{});
     }
     return true;
 }
 
-bool Plateau::majMapFromPiece(Piece &p, std::vector<Coordonnee> &deleteCoords)
+bool Plateau::majMapFromPiece(Piece &p,const  std::vector<Coordonnee> &deleteCoords)
 {
-    for (Coordonnee &c : deleteCoords)
+    for (const Coordonnee &c : deleteCoords)
     {
         map[c.getX()][c.getY()] = nullptr;
     }
@@ -253,17 +252,12 @@ bool Plateau::majMapFromPiece(Piece &p, std::vector<Coordonnee> &deleteCoords)
     }
     return true;
 }
-
-bool Plateau::majAllMapOperator()
-{
-    for (std::array<std::string, COL_SIZE> &row : mapOperateur)
-    {
-        row.fill("\0");
+bool Plateau::majMapOperatorFromPiece(Piece& p,const  std::vector<Coordonnee>&deleteCoords){
+    for(const Coordonnee& c : deleteCoords){
+        mapOperateur[c.getX()][c.getY()] = "\0";
     }
-    for (Piece *p : pieces)
-    {
-        PieceOperateur *ptr = dynamic_cast<PieceOperateur *>(p);
-        std::vector<std::pair<Coordonnee, std::string>> vect_ope{};
+    PieceOperateur *ptr = dynamic_cast<PieceOperateur *>(&p);
+    std::vector<std::pair<Coordonnee, std::string>> vect_ope{};
         if (ptr != nullptr)
         {
             ptr->get_all_operator(vect_ope);
@@ -272,9 +266,37 @@ bool Plateau::majAllMapOperator()
                 mapOperateur[p.first.getX()][p.first.getY()] = p.second;
             }
         }
-    }
+        return true; 
+    
+}
 
+
+bool Plateau::majAllMapOperator()
+{
+    clearMapOperator();
+    for (Piece *p : pieces)
+    {
+        majMapOperatorFromPiece(*p,{});
+    }
     return true;
+}
+
+bool Plateau::clearMap(){
+    for (std::array<Piece *, COL_SIZE> &row : map)
+    {
+        row.fill(nullptr);
+    }
+    return true; 
+}
+
+
+
+bool Plateau::clearMapOperator(){
+    for (std::array<std::string, COL_SIZE> &row : mapOperateur)
+    {
+        row.fill("\0");
+    }
+    return true; 
 }
 
 std::string Plateau::to_string_mapOperator_value(std::string m)

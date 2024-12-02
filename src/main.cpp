@@ -100,9 +100,10 @@ int main(int argc, char const *argv[])
   if(!jeu.trigger({6,4})){std::cout << "action impossible 6"<<std::endl;};
   std::cout << *board2 << std::endl ; 
 
-std::vector<Piece*> vect{tetris_2_clone};
-std::pair<string,string>m{Plateau::get_maps_from_pieces(vect)};
-std::cout<< m.first <<endl<< m.second<< std::endl; 
+  board2->undo();
+  board2->undo();
+  std::cout << *board2 << std::endl;
+
 delete tetris_2_clone;
 
 delete board2;

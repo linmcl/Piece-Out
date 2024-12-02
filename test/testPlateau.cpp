@@ -1,9 +1,8 @@
 #include <iostream>
 #include "../src/mod/Plateau.hpp"
 #include "../src/mod/PieceBuilder.hpp"
-#include "../src/mod/Jeu.hpp"
 
-#define TEST_PLATEAU 6
+#define TEST_PLATEAU 7
 
 int testAddUnblock()
 {
@@ -108,18 +107,16 @@ int testPlateauTrigger()
     Plateau *board = new Plateau{arr};
     Plateau *board2 = new Plateau{*board};
     board2->addPiece(psquare4);
-    if (board2->addPiece(tetris_2))
-        std::cout << "ajout de tetris2" << std::endl;
+    board2->addPiece(tetris_2);
 
-    Jeu jeu{*board2};
     bool b{true};
-    b = b && jeu.trigger({11, 10});
-    b = b && jeu.trigger({12, 10});
-    b = b && jeu.trigger({10, 9});
-    b = b && jeu.trigger({10, 7});
-    b = b && jeu.trigger({2, 1});
-    b = b && jeu.trigger({7, 1});
-    b = b && !jeu.trigger({6, 4});
+    b = b && board2->trigger({11, 10});
+    b = b && board2->trigger({12, 10});
+    b = b && board2->trigger({10, 9});
+    b = b && board2->trigger({10, 7});
+    b = b && board2->trigger({2, 1});
+    b = b && board2->trigger({7, 1});
+    b = b && !board2->trigger({6, 4});
 
     delete board2;
     delete board;
@@ -145,8 +142,6 @@ int testisWin()
     pb.addOperateurDeplacement(NORD, {1, 0});
     pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
     Piece *tetris_2{pb.build()};
-
-    std::cout << *tetris_2 << std::endl;
 
     std::array<std::array<bool, 24>, 24> arr{};
 
@@ -175,18 +170,19 @@ int testisWin()
 
     board2->setSoluce(sol);
     bool b{true};
-    Jeu jeu{*board2};
-    jeu.trigger({11, 10});
-    jeu.trigger({12, 10});
+    board2->trigger({11, 10});
+    board2->trigger({12, 10});
 
-    jeu.trigger({10, 9});
-    jeu.trigger({10, 7});
+    board2->trigger({10, 9});
+    board2->trigger({10, 7});
     b = b && !board2->is_win();
 
-    jeu.trigger({2, 1});
 
-    jeu.trigger({7, 1});
+    board2->trigger({2, 1});
+
+    board2->trigger({7, 1});
     b = b && board2->is_win();
+
 
     delete board2;
     delete board;
@@ -224,19 +220,56 @@ int testisWin2(){
     solt2->trigger({11,10});
     std::vector<Piece*>sol{solt1,solt2};
     p.setSoluce(sol);
-    Jeu jeu{p};
     bool b{true};
 
     b = b && !p.is_win();
-    jeu.trigger({4,5});
-    jeu.trigger({4,4});
+    p.trigger({4,5});
+    p.trigger({4,4});
     b = b && !p.is_win();
-    jeu.trigger({11,10});
+
+    p.trigger({11,10});
     b = b && p.is_win();
 
 
     return b ;
+}
 
+int testCopiePlateau(){
+
+    PieceBuilder pb{};
+    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.setCouleurs(VERT);
+    pb.addOperateurDeplacement(EST, {2, 1});
+    pb.addOperateurDeplacement(NORD, {1, 0});
+    pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
+    Piece *tetris_2{pb.build()};
+
+    std::array<std::array<bool, 24>, 24> arr{};
+
+    Plateau::addUnblock(arr, {2, 3});
+    Plateau::addUnblock(arr, {4, 0});
+    Plateau::addUnblock(arr, {0, 0});
+    Plateau::addUnblock(arr, {6, 1});
+    Plateau::addUnblock(arr, {6, 4});
+    Plateau::addUnblock(arr, {11, 11});
+    Plateau::addUnblock(arr, {14, 11});
+    Plateau::addUnblock(arr, {8, 11});
+    Plateau::addUnblock(arr, {9, 3});
+    Plateau::addUnblock(arr, {9, 6});
+
+    Plateau *board = new Plateau{arr};
+
+
+    Plateau *board2 = new Plateau{*board};
+    board2->addPiece(tetris_2);
+
+    bool b{true};
+
+    b = b && (board2->to_string_map() != board->to_string_map());
+
+    delete board ; 
+    delete board2; 
+    return b ;
 
 }
 
@@ -293,8 +326,18 @@ int testAllPlateau()
     {
         std::cout << " Failed" << std::endl;
     }
-    std::cout << "testing : testisWi2";
+    std::cout << "testing : testisWin2";
     if (testisWin2())
+    {
+        std::cout << " Passed" << std::endl;
+        res += 1;
+    }
+    else
+    {
+        std::cout << " Failed" << std::endl;
+    }
+    std::cout << "testing : testCopiePlateau";
+    if (testCopiePlateau())
     {
         std::cout << " Passed" << std::endl;
         res += 1;

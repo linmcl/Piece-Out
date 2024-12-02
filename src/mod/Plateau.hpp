@@ -56,6 +56,9 @@ public:
     /*applique l'action au plateau selon la coordonée et met a jours history si il y a eu un changement d'etat*/
     bool trigger(const Coordonnee&);
 
+    /* renvoi true et remet le plateau precedent si celui existe dans history sinon fait rien et renvoi false*/
+    bool undo();
+    
     /* renvoie true si pieces ne contient que des pointeurs valide ,qui ne se superpoe pas et qui rentre dans unblocked */
     bool is_valid_set_of_pieces(const std::vector<Piece*>& pieces)const;
 
@@ -63,10 +66,17 @@ public:
     bool majAllMap(); 
 
     /*met a jour la map qui correspond a Piece& (supposé juste) */
-    bool majMapFromPiece(Piece&,std::vector<Coordonnee>&); 
+    bool majMapFromPiece(Piece&,const std::vector<Coordonnee>&); 
 
+    /*met a jour la mapOperator qui correspond a Piece& (supposé juste)*/
+    bool majMapOperatorFromPiece(Piece&,const std::vector<Coordonnee>&);
     /*met a jour la mapOperateur en fonctions de pieces (supposé juste) */
     bool majAllMapOperator();   
+
+    /* efface complement les données de map a nullptr */
+    bool clearMap();
+    /* efface complement les données de mapOperator a \0 */
+    bool clearMapOperator();
 
     bool is_win()const; 
     static bool are_pieces_equivalent(std::vector<Piece*>pieces1 , std::vector<Piece*>piece2);
