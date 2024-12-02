@@ -13,7 +13,7 @@ int testAddUnblock()
 
     bool b{true};
     std::vector<Coordonnee> block{{-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {0, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1}};
-    for (int i = 0; i < block.size(); i++)
+    for (unsigned i = 0; i < block.size(); i++)
     {
         b = b && arr[4 + block[i].getX()][1 + block[i].getY()];
         b = b && arr[1 + block[i].getX()][4 + block[i].getY()];
