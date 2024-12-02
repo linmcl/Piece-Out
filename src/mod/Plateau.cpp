@@ -40,24 +40,20 @@ Plateau::~Plateau()
 bool Plateau::addPiece(Piece *p)
 {
     if (p == nullptr){
-        std::cout << "null"<<std::endl;
         return false;
     }
     if (containPiece(p)){
-        std::cout << "contain"<<std::endl;
          return false;
     }
     const std::vector<Coordonnee> coords = p->getCoordinates();
     if (!featInBoard(coords)){
-        std::cout << "feat"<< std::endl;
         return false;
     }
     pieces.emplace_back(p);
 
     majMapFromPiece(*p,{});
     majMapOperatorFromPiece(*p,{});
-    
-    std::cout << "end"<< std::endl;
+
 
     return true;
 }
@@ -94,15 +90,12 @@ bool Plateau::featInBoard(const std::vector<Coordonnee> coords) const
     for (const Coordonnee &c : coords)
     {
         if (c.getX() < 0 || c.getX() > ROW_SIZE || c.getY() < 0 || c.getY() > COL_SIZE){
-            std::cout << "cord"<<std::endl;
             return false;
         }
         if (map[c.getX()][c.getY()]){
-            std::cout << "map"<< std::endl;
             return false;
         }
         if (unblocked[c.getX()][c.getY()] == false){
-            std::cout << "unblocked"<< std::endl;
             return false;
         }
     }
@@ -203,13 +196,11 @@ bool Plateau::trigger(const Coordonnee &c)
                 pieces.emplace_back(ptmp[i]);
             }
             majAllMap();
-            std::cout <<"echec"<< std::endl;
             return false;
         }
     }
     // suppression de ptmp car n'est pas ajouté dans history et trigger a echoué
     delete_pieces(ptmp);
-    std::cout << "trigger failed" << std::endl;
     return false;
 }
 
@@ -371,7 +362,7 @@ std::string Plateau::get_map_from_pieces(std::vector<Piece *> pieces)
     Plateau tmp_p{unblocked};
     for (Piece *piece : pieces_copy)
     {
-        if(!tmp_p.addPiece(piece)) std::cout << "echec d'ajout" << std::endl;
+        if(!tmp_p.addPiece(piece)) std::cout << "echec d'ajout" << std::endl; // bizarre si ca affiche et cela remettrait toute mon existence en question 
     }
     std::string map{tmp_p.to_string_map()};
     return map;
@@ -451,7 +442,6 @@ std::vector<Piece *> clone_pieces(std::vector<Piece *> pieces)
 
 void delete_pieces(std::vector<Piece *> &pieces)
 {
-    std::cout << pieces.size() << std::endl;
     for (unsigned i = 0; i < pieces.size(); i++)
     {
         delete pieces[i];

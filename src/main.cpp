@@ -7,7 +7,6 @@
 #include "mod/Plateau.hpp"
 #include "mod/OperateurSymetrie.hpp"
 #include "mod/PieceBuilder.hpp"
-#include "mod/Jeu.hpp"
 
 using namespace std ; 
 
@@ -70,24 +69,23 @@ int main(int argc, char const *argv[])
  
   board2->setSoluce(sol);
 
-  Jeu jeu{*board2};
-  jeu.trigger({11,10});
+  board2->trigger({11,10});
   cout << "test1"<< endl; 
-  if(!jeu.trigger({12,10})){std::cout << "action impossible 1"<<std::endl;};
+  if(!board2->trigger({12,10})){std::cout << "action impossible 1"<<std::endl;};
   
   cout << "test2"<< endl; 
-  if(!jeu.trigger({10,9})){std::cout << "action impossible 2"<<std::endl;};
+  if(!board2->trigger({10,9})){std::cout << "action impossible 2"<<std::endl;};
   //std::cout << *psquare3<< std::endl;
-  if(!jeu.trigger({10,7})){std::cout << "action impossible 3"<<std::endl;};
+  if(!board2->trigger({10,7})){std::cout << "action impossible 3"<<std::endl;};
   if(board2->is_win()){std::cout << "gagner !!" << std::endl;}
   else{
     std::cout << "pas encore gagner :c"<< endl; 
   }
   cout << "test3"<< endl; 
-  if(!jeu.trigger({2,1})){std::cout << "action impossible 4"<<std::endl;};
+  if(!board2->trigger({2,1})){std::cout << "action impossible 4"<<std::endl;};
   
   cout << "test4"<< endl; 
-  if(!jeu.trigger({7,1})){std::cout << "action impossible 5"<<std::endl;};
+  if(!board2->trigger({7,1})){std::cout << "action impossible 5"<<std::endl;};
   if(board2->is_win()){std::cout << "gagner !!" << std::endl;}
 
   std::cout << *board2 << std::endl ; 
@@ -97,7 +95,7 @@ int main(int argc, char const *argv[])
 //  std::cout << *tetris_2 << std::endl;
 
   cout << "test5"<< endl; 
-  if(!jeu.trigger({6,4})){std::cout << "action impossible 6"<<std::endl;};
+  if(!board2->trigger({6,4})){std::cout << "action impossible 6"<<std::endl;};
   std::cout << *board2 << std::endl ; 
 
   board2->undo();
