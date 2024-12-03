@@ -12,9 +12,14 @@ int testAddOpSymRotWithoutBlock (){
   pBuilder.addOperateurSymetrie(HORIZONTALE, 0, Coordonnee{1,1});
 
   //assert
-  return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
+  bool a =  pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
     && pBuilder.getListeCentre().size() == 1 && pBuilder.getListeCoordOp().size() == 1
     && pBuilder.getListeCoord().size() == 9;
+
+  delete pBuilder.getPieceConcrete();
+  //delete pBuilder.getLastSource();
+
+  return a;
 }
 
 int testAddOpSymRotOnExistentBlock(){
@@ -26,9 +31,14 @@ int testAddOpSymRotOnExistentBlock(){
   pBuilder.addOperateurSymetrie(HORIZONTALE, 0, Coordonnee{1,1});
 
   //assert
-  return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
+  bool a = pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
     && pBuilder.getListeCentre().size() == 1 && pBuilder.getListeCoordOp().size() == 1
     && pBuilder.getListeCoord().size() == 9;
+
+  delete pBuilder.getPieceConcrete();
+  //delete pBuilder.getLastSource();
+
+  return a;
 }
 
 int testAddOpSymRotBesideExistentBlock(){
@@ -45,9 +55,14 @@ int testAddOpSymRotBesideExistentBlock(){
   
   
   //assert
-  return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
+  bool a = pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
     && pBuilder.getListeCentre().size() == 5 && pBuilder.getListeCoordOp().size() == 4
     && pBuilder.getListeCoord().size() == (9*5);
+
+  delete pBuilder.getPieceConcrete();
+  //delete pBuilder.getLastSource();
+  
+  return a;
 }
 
 int testAddDeplacementWithoutBlock(){
@@ -58,9 +73,15 @@ int testAddDeplacementWithoutBlock(){
   pBuilder.addOperateurDeplacement(NORD, 0, Coordonnee{0,1});
   
   //assert
-  return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
+  bool a =  pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
     && pBuilder.getListeCentre().size() == 1 && pBuilder.getListeCoordOp().size() == 1
     && pBuilder.getListeCoord().size() == 9;
+
+  
+  delete pBuilder.getPieceConcrete();
+  //delete pBuilder.getLastSource();
+
+  return a;
 }
 
 int testAddDeplacementOnExistentBlock(){
@@ -72,9 +93,15 @@ int testAddDeplacementOnExistentBlock(){
     .addOperateurDeplacement(NORD, 0, Coordonnee{0,1});
   
   //assert
-  return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
+  bool a = pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
     && pBuilder.getListeCentre().size() == 1 && pBuilder.getListeCoordOp().size() == 1
     && pBuilder.getListeCoord().size() == 9;
+
+  
+  delete pBuilder.getPieceConcrete();
+  //delete pBuilder.getLastSource();
+
+  return a;
 }
 
 int testAddMutipleDeplacementOnExistentBlock(){
@@ -89,9 +116,14 @@ int testAddMutipleDeplacementOnExistentBlock(){
     . addOperateurDeplacement(EST, 0, Coordonnee{0,2});
 
   //assert
-  return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
+  bool a = pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
     && pBuilder.getListeCentre().size() == 1 && pBuilder.getListeCoordOp().size() == 4
     && pBuilder.getListeCoord().size() == 9;
+  
+  delete pBuilder.getPieceConcrete();
+  //delete pBuilder.getLastSource();
+
+  return a;
 }
 
 int testAddOpDeplacementBesideExistentBlock(){
@@ -110,9 +142,14 @@ int testAddOpDeplacementBesideExistentBlock(){
   cout<< "AAAA " << a ->getCoordinates().size() <<endl;
   
   //assert
-  return pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
+  bool b =  pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
     && pBuilder.getListeCentre().size() == 5 && pBuilder.getListeCoordOp().size() == 4
     && pBuilder.getListeCoord().size() == (9*5);
+
+  
+  delete pBuilder.getPieceConcrete();
+  //delete pBuilder.getLastSource();
+  return b;
 }
 
 int testAllPieceBuilder(){
