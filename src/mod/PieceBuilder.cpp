@@ -128,33 +128,29 @@ PieceBuilder& PieceBuilder::addOperateurRotation(OrientationRotation opRot, int 
 }
 
 bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
-  //Verifie si c'est pas un block qui existe pas deja et si c'est le voisin dun block qui existe
-  Coordonnee north = pos; north.plus(0, 3);
-  Coordonnee east = pos; east.plus(3, 0);
-  Coordonnee west = pos; west.moins(0, 3);
-  Coordonnee south = pos; south.moins(3, 0);
+  //Verifie si c'est pas un block qui existe pas deja et verifiais si c'est le voisin dun block qui existe
+  // Coordonnee north = pos; north.plus(0, 3);
+  // Coordonnee east = pos; east.plus(3, 0);
+  // Coordonnee west = pos; west.moins(0, 3);
+  // Coordonnee south = pos; south.moins(3, 0);
   for(Coordonnee c : listeCentre){
     if (c == pos) {
       return false;
     }
-    if(north == c ||
+    /*if(north == c ||
        east == c ||
        west == c ||
        south == c){
       return true;
-    }
+      }*/
   }
-  return false;
+  return true;
 }
 
 PieceBuilder& PieceBuilder::addBlock(Coordonnee pos){
   //on verifie que pos soit le centre d'un "block"
-  if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
+  if((pos.getX()%3 == 1 && pos.getY()%3 == 1) || !isAGoodNewBlock(listeCentre, pos)){
     //On verifie qu'il y a un "Block" sur l'un des coter de cette pos
-    if (!isAGoodNewBlock(listeCentre, pos) && listeCentre.size() != 0){
-      //std::cerr<<"Addblock err pos n'est pas le voisin d'un block existantx"<<std::endl;
-      return *this;
-    }
     if(pieceConcrete == nullptr){
       pieceConcrete = new PieceConcrete();
       lastSource = pieceConcrete;
@@ -181,12 +177,8 @@ PieceBuilder& PieceBuilder::addBlock(Coordonnee pos){
 
 bool PieceBuilder::_addBlock(Coordonnee pos){
    //on verifie que pos soit le centre d'un "block"
-  if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
+  if((pos.getX()%3 == 1 && pos.getY()%3 == 1)|| !isAGoodNewBlock(listeCentre, pos)){
     //On verifie qu'il y a un "Block" sur l'un des coter de cette pos
-    if (!isAGoodNewBlock(listeCentre, pos) && listeCentre.size() != 0){
-      //std::cerr<<"Addblock err pos n'est pas le voisin d'un block existantx"<<std::endl;
-      return false;
-    }
     if(pieceConcrete == nullptr){
       pieceConcrete = new PieceConcrete();
       lastSource = pieceConcrete;
