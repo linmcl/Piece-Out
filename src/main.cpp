@@ -96,6 +96,7 @@ int main(int argc, char const *argv[])
   {
     std::cout << "action impossible 4" << std::endl;
   };
+  std::cout << *board2 << endl; 
 
   cout << "test4" << endl;
   if (!board2->trigger({7, 1}))
