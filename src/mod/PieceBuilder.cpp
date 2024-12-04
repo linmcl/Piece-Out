@@ -31,7 +31,7 @@ PieceBuilder& PieceBuilder::addOperateurDeplacement(OrientationDeplacement orDep
       //On ajoute un "block"
       int xPos = pos.getX() % 3 == 1 ? pos.getX() : pos.getX()/3 * 3 +1 ;
       int yPos = pos.getY() % 3 == 1 ? pos.getY() : pos.getY()/3 * 3 +1;
-      if(!this->_addBlock(Coordonnee(xPos, yPos))){
+      if(!(pos.getX()%3 == 1 && pos.getY()%3 == 1) || !this->_addBlock(Coordonnee(xPos, yPos))){
 	//std::cerr<<"Erreur le block n'a pas étéajouter"<<std::endl;
 	return *this;
       }
@@ -75,8 +75,7 @@ PieceBuilder& PieceBuilder::addOperateurSymetrie(OrientationSymetrie opSym, int 
       }
       //On peux l'ajouter on met donc dans les listes
       Piece* p = new OperateurSymetrie(lastSource, pos, idX, opSym);
-      lastSource = p;
-      listeCoordOp.push_back(pos);
+      lastSource = p;      listeCoordOp.push_back(pos);
     } else {
       //std::cerr<<"Erreur mise a une pos deja occuper"<<std::endl;
     }
@@ -149,7 +148,7 @@ bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
 
 PieceBuilder& PieceBuilder::addBlock(Coordonnee pos){
   //on verifie que pos soit le centre d'un "block"
-  if((pos.getX()%3 == 1 && pos.getY()%3 == 1) && isAGoodNewBlock(listeCentre, pos)){
+  if(isAGoodNewBlock(listeCentre, pos)){
     //On verifie qu'il y a un "Block" sur l'un des coter de cette pos
     if(pieceConcrete == nullptr){
       pieceConcrete = new PieceConcrete();
