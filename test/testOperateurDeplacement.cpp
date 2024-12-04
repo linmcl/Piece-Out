@@ -104,7 +104,6 @@ int testCopieOperateurDeplacement(){
 
   delete p; 
   delete p2_copy;
-
   return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
     &&
     a02 && a12 && a22 && a32 && a42 && a52 && a62 && a72 && a82;
