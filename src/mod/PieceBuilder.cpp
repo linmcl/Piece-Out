@@ -150,7 +150,7 @@ bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
 
 PieceBuilder& PieceBuilder::addBlock(Coordonnee pos){
   //on verifie que pos soit le centre d'un "block"
-  if(isAGoodNewBlock(listeCentre, pos)){
+  if( (pos.getX()%3 == 1 && pos.getY()%3 == 1)  && isAGoodNewBlock(listeCentre, pos)){
     //On verifie qu'il y a un "Block" sur l'un des coter de cette pos
     if(pieceConcrete == nullptr){
       pieceConcrete = new PieceConcrete();
@@ -178,7 +178,7 @@ PieceBuilder& PieceBuilder::addBlock(Coordonnee pos){
 
 bool PieceBuilder::_addBlock(Coordonnee pos){
    //on verifie que pos soit le centre d'un "block"
-  if((pos.getX()%3 == 1 && pos.getY()%3 == 1)&& isAGoodNewBlock(listeCentre, pos)){
+  if((pos.getX()%3 == 1 && pos.getY()%3 == 1) && isAGoodNewBlock(listeCentre, pos)){
     //On verifie qu'il y a un "Block" sur l'un des coter de cette pos
     if(pieceConcrete == nullptr){
       pieceConcrete = new PieceConcrete();

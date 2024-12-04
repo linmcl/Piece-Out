@@ -25,7 +25,7 @@ int testAddPiece()
 {
 
     PieceBuilder pb{};
-    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.addBlock({1, 1}).addBlock({4, 1});
     pb.setCouleurs(VERT);
     pb.addOperateurDeplacement(EST, {2, 1});
     pb.addOperateurDeplacement(NORD, {1, 0});
@@ -58,7 +58,7 @@ int testGetMapsFromPieces()
 {
 
     PieceBuilder pb{};
-    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.addBlock({1, 1}).addBlock({4, 1});
     pb.setCouleurs(VERT);
     pb.addOperateurDeplacement(EST, {2, 1});
     pb.addOperateurDeplacement(NORD, {1, 0});
@@ -85,7 +85,7 @@ int testPlateauTrigger()
     Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTALE);
 
     PieceBuilder pb{};
-    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.addBlock({1, 1}).addBlock({4, 1});
     pb.setCouleurs(VERT);
     pb.addOperateurDeplacement(EST, {2, 1});
     pb.addOperateurDeplacement(NORD, {1, 0});
@@ -136,7 +136,7 @@ int testisWin()
     Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTALE);
 
     PieceBuilder pb{};
-    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.addBlock({1, 1}).addBlock({4, 1});
     pb.setCouleurs(VERT);
     pb.addOperateurDeplacement(EST, {2, 1});
     pb.addOperateurDeplacement(NORD, {1, 0});
@@ -237,7 +237,7 @@ int testisWin2(){
 int testCopiePlateau(){
 
     PieceBuilder pb{};
-    pb.addBlock({0, 0}).addBlock({4, 1});
+    pb.addBlock({1, 1}).addBlock({4, 1});
     pb.setCouleurs(VERT);
     pb.addOperateurDeplacement(EST, {2, 1});
     pb.addOperateurDeplacement(NORD, {1, 0});

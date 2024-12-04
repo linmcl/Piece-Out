@@ -22,12 +22,14 @@ int main(int argc, char const *argv[])
   Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTALE);
 
   PieceBuilder pb{};
-  pb.addBlock({0, 0}).addBlock({4, 1});
+  pb.addBlock({1, 1}).addBlock({4, 1});
   pb.setCouleurs(VERT);
   pb.addOperateurDeplacement(EST, {2, 1});
   pb.addOperateurDeplacement(NORD, {1, 0});
   pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
   Piece *tetris_2{pb.build()};
+
+  std::cout << *tetris_2 << std::endl; 
 
   Piece *tetris_2_clone{tetris_2->clone()};
   std::cout << *tetris_2 << std::endl;
