@@ -21,6 +21,8 @@ private:
   std::vector<Coordonnee> listeCentre;
   Piece* lastSource;
   PieceConcrete* pieceConcrete;
+  bool _addBlock(Coordonnee pos);
+  
 public:
 
   PieceBuilder ();
@@ -42,6 +44,9 @@ public:
   
   //Function To build the shape
   Piece* build();
+
+  //Destructeur
+  ~PieceBuilder();
   
 };
 

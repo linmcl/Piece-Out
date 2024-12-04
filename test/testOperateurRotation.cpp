@@ -73,7 +73,7 @@ int testtriggerRotation2(){
   
 
   
-  
+  delete p;
 
   return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
     &&
@@ -113,7 +113,8 @@ int testtriggerRotation3(){
   bool a17 = positions[16] == Coordonnee { 7, 0 };
   bool a18 = positions[17] == Coordonnee { 8, 0 };
   
-
+  delete p;
+  
   return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
     &&
     a10 && a11 && a12 && a13 && a14 && a15 && a16 && a17 && a18;

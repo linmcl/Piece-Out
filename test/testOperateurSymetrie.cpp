@@ -73,7 +73,8 @@ int testtriggerSymetrieHorizontalAction(){
   bool a12 = positions[11] == Coordonnee { 3, 0 };
   bool a15 = positions[10] == Coordonnee { 3, 1 };
   bool a18 = positions[9] == Coordonnee { 3, 2 };
-  
+
+  delete p;
 
   return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
     &&
@@ -115,7 +116,8 @@ int testtriggerSymetrieVerticalAction(){
   bool a17 = positions[16] == Coordonnee { 6, 1 };
   bool a18 = positions[17] == Coordonnee { 6, 2 };
   
-
+  delete p;
+  
   return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
     &&
     a10 && a11 && a12 && a13 && a14 && a15 && a16 && a17 && a18;
