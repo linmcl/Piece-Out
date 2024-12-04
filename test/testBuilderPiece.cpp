@@ -16,8 +16,7 @@ int testAddOpSymRotWithoutBlock (){
     && pBuilder.getListeCentre().size() == 1 && pBuilder.getListeCoordOp().size() == 1
     && pBuilder.getListeCoord().size() == 9;
 
-  delete pBuilder.getPieceConcrete();
-  //delete pBuilder.getLastSource();
+  delete pBuilder.getLastSource();
 
   return a;
 }
@@ -35,8 +34,8 @@ int testAddOpSymRotOnExistentBlock(){
     && pBuilder.getListeCentre().size() == 1 && pBuilder.getListeCoordOp().size() == 1
     && pBuilder.getListeCoord().size() == 9;
 
-  delete pBuilder.getPieceConcrete();
-  //delete pBuilder.getLastSource();
+  //delete pBuilder.getPieceConcrete();
+  delete pBuilder.getLastSource();
 
   return a;
 }
@@ -59,8 +58,8 @@ int testAddOpSymRotBesideExistentBlock(){
     && pBuilder.getListeCentre().size() == 5 && pBuilder.getListeCoordOp().size() == 4
     && pBuilder.getListeCoord().size() == (9*5);
 
-  delete pBuilder.getPieceConcrete();
-  //delete pBuilder.getLastSource();
+  //delete pBuilder.getPieceConcrete();
+  delete pBuilder.getLastSource();
   
   return a;
 }
@@ -78,8 +77,8 @@ int testAddDeplacementWithoutBlock(){
     && pBuilder.getListeCoord().size() == 9;
 
   
-  delete pBuilder.getPieceConcrete();
-  //delete pBuilder.getLastSource();
+  //delete pBuilder.getPieceConcrete();
+  delete pBuilder.getLastSource();
 
   return a;
 }
@@ -98,8 +97,8 @@ int testAddDeplacementOnExistentBlock(){
     && pBuilder.getListeCoord().size() == 9;
 
   
-  delete pBuilder.getPieceConcrete();
-  //delete pBuilder.getLastSource();
+  //delete pBuilder.getPieceConcrete();
+  delete pBuilder.getLastSource();
 
   return a;
 }
@@ -120,8 +119,8 @@ int testAddMutipleDeplacementOnExistentBlock(){
     && pBuilder.getListeCentre().size() == 1 && pBuilder.getListeCoordOp().size() == 4
     && pBuilder.getListeCoord().size() == 9;
   
-  delete pBuilder.getPieceConcrete();
-  //delete pBuilder.getLastSource();
+  //delete pBuilder.getPieceConcrete();
+  delete pBuilder.getLastSource();
 
   return a;
 }
@@ -147,8 +146,8 @@ int testAddOpDeplacementBesideExistentBlock(){
     && pBuilder.getListeCoord().size() == (9*5);
 
   
-  delete pBuilder.getPieceConcrete();
-  //delete pBuilder.getLastSource();
+  //delete pBuilder.getPieceConcrete();
+  delete pBuilder.getLastSource();
   return b;
 }
 

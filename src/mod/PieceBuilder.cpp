@@ -31,8 +31,9 @@ PieceBuilder& PieceBuilder::addOperateurDeplacement(OrientationDeplacement orDep
       //On ajoute un "block"
       int xPos = pos.getX() % 3 == 1 ? pos.getX() : pos.getX()/3 * 3 +1 ;
       int yPos = pos.getY() % 3 == 1 ? pos.getY() : pos.getY()/3 * 3 +1;
-      if(!(pos.getX()%3 == 1 && pos.getY()%3 == 1) || !this->_addBlock(Coordonnee(xPos, yPos))){
-	//std::cerr<<"Erreur le block n'a pas étéajouter"<<std::endl;
+      Coordonnee tmpPos {xPos, yPos};
+      if(!(tmpPos.getX()%3 == 1 && tmpPos.getY()%3 == 1) || !this->_addBlock(tmpPos)){
+	std::cerr<<"Erreur le block n'a pas été ajouter"<<std::endl;
 	return *this;
       }
     }

@@ -33,8 +33,9 @@ int testtriggerDeplacement1(){
   bool a6 = positions[6] == Coordonnee { 2,  0 };
   bool a7 = positions[7] == Coordonnee { 2, 1 };
   bool a8 = positions[8] == Coordonnee { 2, 2 };
-
-  delete p; 
+  
+  delete p;
+  
 
   return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7&& a8  ;
 
@@ -102,7 +103,8 @@ int testCopieOperateurDeplacement(){
   bool a82 = positions2[8] == Coordonnee { 2, 2 };
 
   delete p; 
-
+  delete p2_copy;
+  
   return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
     &&
     a02 && a12 && a22 && a32 && a42 && a52 && a62 && a72 && a82;
