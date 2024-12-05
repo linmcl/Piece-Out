@@ -34,6 +34,8 @@ int main(int argc, char const *argv[])
   Piece *tetris_2_clone{tetris_2->clone()};
   std::cout << *tetris_2 << std::endl;
 
+
+//ETAPE 1)  on définie les case libres du plateau 
   std::array<std::array<bool, 24>, 24> arr{};
 
   Plateau::addUnblock(arr, {2, 3});
@@ -48,14 +50,23 @@ int main(int argc, char const *argv[])
   Plateau::addUnblock(arr, {9, 6});
   // Plateau::addUnblock(arr,{3,3});
 
+// ETAPE 2 CREATION D'UN PLATEAU VIDE (SANS PIECE / SOLUCE )
+// AVEC SEULEMENT SES CASES LIBRES POSSIBLE(arr)  (pas utilisé plus tard car sera cloné (copié))
   Plateau *board = new Plateau{arr};
 
+  // ETAPE 3 CREATION DE LA SOLUTION : 
+  //CLONE DE LA PIECES QUI DOIT ETRE DANS SOLUTION
   Piece *psol{tetris_2->clone()};
+
+  //DEPLACER LA SOLUTION A LA POSITION SOUHAITE
+  
   psol->trigger({2, 1});
   psol->trigger({7, 1});
   std::vector<Piece *> sol{psol};
 
+// TEST DE CLONE DE board 
   Plateau *board2 = new Plateau{*board};
+
   std::cout << "addpiece" << std::endl;
   board2->addPiece(psquare4);
   if (board2->addPiece(tetris_2))
