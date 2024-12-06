@@ -20,7 +20,7 @@ private:
     std::array<std::array<Piece *, ROW_SIZE>, COL_SIZE> map;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> mapOperateur;
     const std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked;
-    std::vector<Piece *> soluce;
+    std::vector<Piece * > soluce;
     std::vector<std::vector<Piece *>> history;
 
     // std::vector<std::vector<Piece*>>  history;
@@ -30,7 +30,7 @@ public:
     ~Plateau();
 
     /*modifie unblocked en mettant à jours les coordonée ou c appartient , ne fait rien si impossible */
-    static bool addUnblock(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c);
+    static bool setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c,bool value);
 
     /* renvoie true si le plateau contient deja une piece de meme reference que p */
     bool containPiece(const Piece *const p) const;

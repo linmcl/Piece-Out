@@ -1,0 +1,34 @@
+#ifndef _PLATEAUBUILDER
+#define _PLATEAUBUILDER
+
+#include <iostream>
+#include "Plateau.hpp"
+#include <array>
+
+class PlateauBuilder
+{
+private:
+   std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> unblocked;
+   std::vector<Piece *> soluce; 
+   std::vector<Piece*> pieces; 
+   Plateau* board; 
+
+public:
+
+    /* fonctions d'initialisation */
+
+    /* par default unblocked est initialisé a false */
+    PlateauBuilder();
+    ~PlateauBuilder();
+
+    /* fonctions de PlateauBuilder */
+    PlateauBuilder& setUnblocked(const Coordonnee&c,bool value);
+    PlateauBuilder& setUnblockAllFalse();
+    PlateauBuilder& setUnblockAllTrue();
+    PlateauBuilder& addPiece(Piece* );
+    PlateauBuilder& addSoluce(Piece* );
+
+};
+
+
+#endif 

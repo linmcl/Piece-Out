@@ -83,6 +83,7 @@ bool Plateau::setSoluce(const std::vector<Coordonnee> skey)
 
 bool Plateau::soluceFeatInBoard(std::vector<Piece *> s) const
 {
+    //TODO
     return false;
 }
 
@@ -140,7 +141,7 @@ bool Plateau::is_valid_set_of_pieces(const std::vector<Piece *> &pieces) const
     return true;
 }
 
-bool Plateau::addUnblock(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &blocked, const Coordonnee &c)
+bool Plateau::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c,bool value )
 {
     Coordonnee newc{c.getX() / 3 * 3 + 1, c.getY() / 3 * 3 + 1};
     for (int i = -1; i < 2; i++)
@@ -155,17 +156,17 @@ bool Plateau::addUnblock(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &block
             {
                 return false;
             }
-            if (blocked[newc.getX() + i][newc.getY() + j] == true)
-            {
-                return false;
-            }
+           // if (unblocked[newc.getX() + i][newc.getY() + j] == value)
+           // {
+           //     return false;
+            //}
         }
     }
     for (int i = -1; i < 2; i++)
     {
         for (int j = -1; j < 2; j++)
         {
-            blocked[newc.getX() + i][newc.getY() + j] = true;
+            unblocked[newc.getX() + i][newc.getY() + j] = value;
         }
     }
     return true;

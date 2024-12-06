@@ -38,17 +38,17 @@ int main(int argc, char const *argv[])
 //ETAPE 1)  on définie les case libres du plateau 
   std::array<std::array<bool, 24>, 24> arr{};
 
-  Plateau::addUnblock(arr, {2, 3});
-  Plateau::addUnblock(arr, {4, 0});
-  Plateau::addUnblock(arr, {0, 0});
-  Plateau::addUnblock(arr, {6, 1});
-  Plateau::addUnblock(arr, {6, 4});
-  Plateau::addUnblock(arr, {11, 11});
-  Plateau::addUnblock(arr, {14, 11});
-  Plateau::addUnblock(arr, {8, 11});
-  Plateau::addUnblock(arr, {9, 3});
-  Plateau::addUnblock(arr, {9, 6});
-  // Plateau::addUnblock(arr,{3,3});
+  Plateau::setUnblocked(arr, {2, 3},true);
+  Plateau::setUnblocked(arr, {4, 0},true);
+  Plateau::setUnblocked(arr, {0, 0},true);
+  Plateau::setUnblocked(arr, {6, 1},true);
+  Plateau::setUnblocked(arr, {6, 4},true);
+  Plateau::setUnblocked(arr, {11, 11},true);
+  Plateau::setUnblocked(arr, {14, 11},true);
+  Plateau::setUnblocked(arr, {8, 11},true);
+  Plateau::setUnblocked(arr, {9, 3},true);
+  Plateau::setUnblocked(arr, {9, 6},true);
+  // Plateau::setBlocked(arr,{3,3});
 
 // ETAPE 2 CREATION D'UN PLATEAU VIDE (SANS PIECE / SOLUCE )
 // AVEC SEULEMENT SES CASES LIBRES POSSIBLE(arr)  (pas utilisé plus tard car sera cloné (copié))

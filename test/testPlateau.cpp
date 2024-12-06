@@ -8,8 +8,8 @@ int testAddUnblock()
 {
 
     std::array<std::array<bool, 24>, 24> arr{};
-    Plateau::addUnblock(arr, {2, 3});
-    Plateau::addUnblock(arr, {4, 0});
+    Plateau::setUnblocked(arr, {2, 3}, true);
+    Plateau::setUnblocked(arr, {4, 0}, true);
 
     bool b{true};
     std::vector<Coordonnee> block{{-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {0, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1}};
@@ -34,16 +34,16 @@ int testAddPiece()
 
     std::array<std::array<bool, 24>, 24> arr{};
 
-    Plateau::addUnblock(arr, {2, 3});
-    Plateau::addUnblock(arr, {4, 0});
-    Plateau::addUnblock(arr, {0, 0});
-    Plateau::addUnblock(arr, {6, 1});
-    Plateau::addUnblock(arr, {6, 4});
-    Plateau::addUnblock(arr, {11, 11});
-    Plateau::addUnblock(arr, {14, 11});
-    Plateau::addUnblock(arr, {8, 11});
-    Plateau::addUnblock(arr, {9, 3});
-    Plateau::addUnblock(arr, {9, 6});
+    Plateau::setUnblocked(arr, {2, 3}, true);
+    Plateau::setUnblocked(arr, {4, 0}, true);
+    Plateau::setUnblocked(arr, {0, 0}, true);
+    Plateau::setUnblocked(arr, {6, 1}, true);
+    Plateau::setUnblocked(arr, {6, 4}, true);
+    Plateau::setUnblocked(arr, {11, 11}, true);
+    Plateau::setUnblocked(arr, {14, 11}, true);
+    Plateau::setUnblocked(arr, {8, 11}, true);
+    Plateau::setUnblocked(arr, {9, 3}, true);
+    Plateau::setUnblocked(arr, {9, 6}, true);
 
     Plateau *board = new Plateau{arr};
 
@@ -94,16 +94,16 @@ int testPlateauTrigger()
 
     std::array<std::array<bool, 24>, 24> arr{};
 
-    Plateau::addUnblock(arr, {2, 3});
-    Plateau::addUnblock(arr, {4, 0});
-    Plateau::addUnblock(arr, {0, 0});
-    Plateau::addUnblock(arr, {6, 1});
-    Plateau::addUnblock(arr, {6, 4});
-    Plateau::addUnblock(arr, {11, 11});
-    Plateau::addUnblock(arr, {14, 11});
-    Plateau::addUnblock(arr, {8, 11});
-    Plateau::addUnblock(arr, {9, 3});
-    Plateau::addUnblock(arr, {9, 6});
+    Plateau::setUnblocked(arr, {2, 3}, true);
+    Plateau::setUnblocked(arr, {4, 0}, true);
+    Plateau::setUnblocked(arr, {0, 0}, true);
+    Plateau::setUnblocked(arr, {6, 1}, true);
+    Plateau::setUnblocked(arr, {6, 4}, true);
+    Plateau::setUnblocked(arr, {11, 11}, true);
+    Plateau::setUnblocked(arr, {14, 11}, true);
+    Plateau::setUnblocked(arr, {8, 11}, true);
+    Plateau::setUnblocked(arr, {9, 3}, true);
+    Plateau::setUnblocked(arr, {9, 6}, true);
     Plateau *board = new Plateau{arr};
     Plateau *board2 = new Plateau{*board};
     board2->addPiece(psquare4);
@@ -145,16 +145,16 @@ int testisWin()
 
     std::array<std::array<bool, 24>, 24> arr{};
 
-    Plateau::addUnblock(arr, {2, 3});
-    Plateau::addUnblock(arr, {4, 0});
-    Plateau::addUnblock(arr, {0, 0});
-    Plateau::addUnblock(arr, {6, 1});
-    Plateau::addUnblock(arr, {6, 4});
-    Plateau::addUnblock(arr, {11, 11});
-    Plateau::addUnblock(arr, {14, 11});
-    Plateau::addUnblock(arr, {8, 11});
-    Plateau::addUnblock(arr, {9, 3});
-    Plateau::addUnblock(arr, {9, 6});
+    Plateau::setUnblocked(arr, {2, 3}, true);
+    Plateau::setUnblocked(arr, {4, 0}, true);
+    Plateau::setUnblocked(arr, {0, 0}, true);
+    Plateau::setUnblocked(arr, {6, 1}, true);
+    Plateau::setUnblocked(arr, {6, 4}, true);
+    Plateau::setUnblocked(arr, {11, 11}, true);
+    Plateau::setUnblocked(arr, {14, 11}, true);
+    Plateau::setUnblocked(arr, {8, 11}, true);
+    Plateau::setUnblocked(arr, {9, 3}, true);
+    Plateau::setUnblocked(arr, {9, 6}, true);
 
     Plateau *board = new Plateau{arr};
 
@@ -167,7 +167,6 @@ int testisWin()
     board2->addPiece(psquare4);
     board2->addPiece(tetris_2);
 
-
     board2->setSoluce(sol);
     bool b{true};
     board2->trigger({11, 10});
@@ -177,64 +176,63 @@ int testisWin()
     board2->trigger({10, 7});
     b = b && !board2->is_win();
 
-
     board2->trigger({2, 1});
 
     board2->trigger({7, 1});
     b = b && board2->is_win();
-
 
     delete board2;
     delete board;
 
     return b;
 }
-int testisWin2(){
-    
+int testisWin2()
+{
+
     std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> unblocked{};
-    for (std::array<bool, Plateau::ROW_SIZE>& row : unblocked)
+    for (std::array<bool, Plateau::ROW_SIZE> &row : unblocked)
     {
         row.fill(true);
     }
     Plateau p{unblocked};
 
     PieceBuilder pb{};
-    pb.addBlock({1, 1}).addBlock({4,1}).addBlock({7,1}).addBlock({4,4});
+    pb.addBlock({1, 1}).addBlock({4, 1}).addBlock({7, 1}).addBlock({4, 4});
     pb.setCouleurs(VERT);
     pb.addOperateurDeplacement(OUEST, {0, 1});
     pb.addOperateurDeplacement(SUD, {4, 5});
-    pb.addOperateurSymetrie(HORIZONTALE,{4, 1});
-    pb.addOperateurDeplacement(EST,{8,1});
+    pb.addOperateurSymetrie(HORIZONTALE, {4, 1});
+    pb.addOperateurDeplacement(EST, {8, 1});
     Piece *t1{pb.build()};
     PieceBuilder pb2{};
-    pb2.addBlock({10,10});
+    pb2.addBlock({10, 10});
     pb2.setCouleurs(ROUGE);
-    pb2.addOperateurDeplacement(EST,{11,10});
-    Piece * t2{pb2.build()};
+    pb2.addOperateurDeplacement(EST, {11, 10});
+    Piece *t2{pb2.build()};
     p.addPiece(t1);
     p.addPiece(t2);
-    Piece* solt1{t1->clone()};
-    solt1->trigger({4,5});
-    solt1->trigger({4,4});
-    Piece* solt2{t2->clone()};
-    solt2->trigger({11,10});
-    std::vector<Piece*>sol{solt1,solt2};
+    Piece *solt1{t1->clone()};
+    solt1->trigger({4, 5});
+    solt1->trigger({4, 4});
+    Piece *solt2{t2->clone()};
+    solt2->trigger({11, 10});
+    std::vector<Piece *> sol{solt1, solt2};
     p.setSoluce(sol);
     bool b{true};
 
     b = b && !p.is_win();
-    p.trigger({4,5});
-    p.trigger({4,4});
+    p.trigger({4, 5});
+    p.trigger({4, 4});
     b = b && !p.is_win();
 
-    p.trigger({11,10});
+    p.trigger({11, 10});
     b = b && p.is_win();
 
-
-    return b ;
+    return b;
 }
 
-int testCopiePlateau(){
+int testCopiePlateau()
+{
 
     PieceBuilder pb{};
     pb.addBlock({1, 1}).addBlock({4, 1});
@@ -246,19 +244,18 @@ int testCopiePlateau(){
 
     std::array<std::array<bool, 24>, 24> arr{};
 
-    Plateau::addUnblock(arr, {2, 3});
-    Plateau::addUnblock(arr, {4, 0});
-    Plateau::addUnblock(arr, {0, 0});
-    Plateau::addUnblock(arr, {6, 1});
-    Plateau::addUnblock(arr, {6, 4});
-    Plateau::addUnblock(arr, {11, 11});
-    Plateau::addUnblock(arr, {14, 11});
-    Plateau::addUnblock(arr, {8, 11});
-    Plateau::addUnblock(arr, {9, 3});
-    Plateau::addUnblock(arr, {9, 6});
+    Plateau::setUnblocked(arr, {2, 3}, true);
+    Plateau::setUnblocked(arr, {4, 0}, true);
+    Plateau::setUnblocked(arr, {0, 0}, true);
+    Plateau::setUnblocked(arr, {6, 1}, true);
+    Plateau::setUnblocked(arr, {6, 4}, true);
+    Plateau::setUnblocked(arr, {11, 11}, true);
+    Plateau::setUnblocked(arr, {14, 11}, true);
+    Plateau::setUnblocked(arr, {8, 11}, true);
+    Plateau::setUnblocked(arr, {9, 3}, true);
+    Plateau::setUnblocked(arr, {9, 6}, true);
 
     Plateau *board = new Plateau{arr};
-
 
     Plateau *board2 = new Plateau{*board};
     board2->addPiece(tetris_2);
@@ -267,10 +264,9 @@ int testCopiePlateau(){
 
     b = b && (board2->to_string_map() != board->to_string_map());
 
-    delete board ; 
-    delete board2; 
-    return b ;
-
+    delete board;
+    delete board2;
+    return b;
 }
 
 int testAllPlateau()
@@ -316,7 +312,7 @@ int testAllPlateau()
     {
         std::cout << " Failed" << std::endl;
     }
-     std::cout << "testing : testisWin";
+    std::cout << "testing : testisWin";
     if (testisWin())
     {
         std::cout << " Passed" << std::endl;

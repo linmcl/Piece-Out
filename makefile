@@ -7,8 +7,8 @@ SRC_GUI = $(SRC)/gui
 TEST_DIR = test
 
 
-main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o 
-	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o 
+main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o plateaubuilder.o
+	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o
 
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
@@ -51,6 +51,9 @@ orientationsymetrie.o : $(SRC_MOD)/OrientationSymetrie.hpp $(SRC_MOD)/Orientatio
 
 plateau.o : $(SRC_MOD)/Plateau.hpp $(SRC_MOD)/Plateau.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/Plateau.cpp -o $(OUT_DIR)/Plateau.o
+
+plateaubuilder.o : $(SRC_MOD)/PlateauBuilder.hpp $(SRC_MOD)/PlateauBuilder.cpp $(OUT_DIR)
+	$(CPP) -c $(SRC_MOD)/PlateauBuilder.cpp -o $(OUT_DIR)/PlateauBuilder.o
 
 jeu.o : $(SRC_MOD)/Jeu.hpp $(SRC_MOD)/Jeu.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/Jeu.cpp -o $(OUT_DIR)/Jeu.o 
