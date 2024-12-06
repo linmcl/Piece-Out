@@ -15,7 +15,7 @@ using namespace std;
 int testtriggerDeplacement1(){
   //With
   PieceBuilder pb {};
-  Piece * p = pb.addOperateurDeplacement(EST, 0, {0,0})
+  Piece * p = pb.addOperateurDeplacement(EST, {0,0})
     . build();
   //When
   cout<<"\n"<< pb.getLastSource()<<endl;
@@ -44,7 +44,7 @@ int testtriggerDeplacement1(){
 int testtriggerDeplacement2(){
   //With
   PieceBuilder pb {};
-  Piece * p = pb.addOperateurDeplacement(EST, 0, {0,0})
+  Piece * p = pb.addOperateurDeplacement(EST, {0,0})
     . build();
   //When
   p->trigger(Coordonnee{0,0});
@@ -70,7 +70,7 @@ int testtriggerDeplacement2(){
 int testCopieOperateurDeplacement(){
   
   PieceBuilder pb {};
-  Piece * p = pb.addOperateurDeplacement(EST, 0, {0,0})
+  Piece * p = pb.addOperateurDeplacement(EST, {0,0})
     . build();
   
   //When
@@ -104,7 +104,6 @@ int testCopieOperateurDeplacement(){
 
   delete p; 
   delete p2_copy;
-  
   return a0 && a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8
     &&
     a02 && a12 && a22 && a32 && a42 && a52 && a62 && a72 && a82;

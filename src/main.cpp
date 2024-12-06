@@ -1,85 +1,147 @@
 #include <iostream>
+#include <array>
 #include "mod/PieceConcrete.hpp"
 #include "mod/OperateurDeplacement.hpp"
 #include "mod/Coordonnee.hpp"
 #include "mod/OperateurRotation.hpp"
+#include "mod/Plateau.hpp"
+#include "mod/OperateurSymetrie.hpp"
+#include "mod/PieceBuilder.hpp"
 
-using namespace std ; 
+using namespace std;
 
 int main(int argc, char const *argv[])
 {
-  PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-  Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},0,EST};
-  Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[1]},0,SUD);
-  Piece *p2 = new OperateurRotation(p1,{tetris_L->getCoordinates()[3]},3,ANTIHORAIRE);
-  std::cout << *p2 << std::endl;
-  std::cout << "p2 trigger 0,0 EST"<<std::endl;
-  p2->trigger({0,0});
-  std::cout << *p2 << std::endl;
-  std::cout << std::endl; 
-  std::cout << "p2 trigger 1,1 SUD"<<std::endl;
-  p2->trigger({1,1});
-  std::cout<<*p2<<std::endl;
-  std::cout << "p2 trigger 0,0 ANTIHORAIRE -> ne doit rien changer"<<std::endl;
-  p2->trigger({2,3});
-  std::cout << *p2 << std::endl;
- 
+
+  PieceConcrete *tetris_square = new PieceConcrete({{9, 9}, {10, 9}, {11, 9}, {9, 10}, {10, 10}, {11, 10}, {9, 11}, {10, 11}, {11, 11}});
+  tetris_square->setCouleur(ROSE);
+  Piece *psquare = new OperateurDeplacement(tetris_square, {10, 9}, NORD);
+  Piece *psquare1 = new OperateurDeplacement(psquare, {9, 10}, OUEST);
+  Piece *psquare2 = new OperateurDeplacement(psquare1, {11, 10}, EST);
+  // Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SUD);
+  Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTALE);
+
+  PieceBuilder pb{};
+  pb.addBlock({1, 1}).addBlock({4, 1});
+  pb.setCouleurs(VERT);
+  pb.addOperateurDeplacement(EST, {2, 1});
+  pb.addOperateurDeplacement(NORD, {1, 0});
+  pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
+  Piece *tetris_2{pb.build()};
+
+  std::cout << *tetris_2 << std::endl; 
+
+  Piece *tetris_2_clone{tetris_2->clone()};
+  std::cout << *tetris_2 << std::endl;
 
 
- // Piece* p2_clone = p2->clone(); 
- // p2_clone->trigger({1,0});
- // std::cout << "p2 :" << std::endl ;
- // Coordonnee::pp_coordinates(p2->getCoordinates());
-  //std::cout << "p2_clone :" << std::endl ;
- // Coordonnee::pp_coordinates(p2_clone->getCoordinates());
+//ETAPE 1)  on définie les case libres du plateau 
+  std::array<std::array<bool, 24>, 24> arr{};
 
+  Plateau::addUnblock(arr, {2, 3});
+  Plateau::addUnblock(arr, {4, 0});
+  Plateau::addUnblock(arr, {0, 0});
+  Plateau::addUnblock(arr, {6, 1});
+  Plateau::addUnblock(arr, {6, 4});
+  Plateau::addUnblock(arr, {11, 11});
+  Plateau::addUnblock(arr, {14, 11});
+  Plateau::addUnblock(arr, {8, 11});
+  Plateau::addUnblock(arr, {9, 3});
+  Plateau::addUnblock(arr, {9, 6});
+  // Plateau::addUnblock(arr,{3,3});
 
-/*
-  cout << "p1.trigger({1,2})" << endl ; 
-  p1->trigger({1,2});
-  cout << p->getCoordinates()[0] << std::endl; 
-  cout << "p : " <<((PieceOperateur*)p)->position << std::endl; 
-  cout << p->getCoordinates()[1] << std::endl; 
-  cout << "p1 : "<< dynamic_cast<PieceOperateur*>(p1)->getPosition() << std::endl<< std::endl; 
-  cout << "p2 : " <<((PieceOperateur*)p2)->position << std::endl<<std::endl; 
+// ETAPE 2 CREATION D'UN PLATEAU VIDE (SANS PIECE / SOLUCE )
+// AVEC SEULEMENT SES CASES LIBRES POSSIBLE(arr)  (pas utilisé plus tard car sera cloné (copié))
+  Plateau *board = new Plateau{arr};
 
+  // ETAPE 3 CREATION DE LA SOLUTION : 
+  //CLONE DE LA PIECES QUI DOIT ETRE DANS SOLUTION
+  Piece *psol{tetris_2->clone()};
 
-  cout << "P2.trigger()";
-  p2->trigger({2,3});
-  cout << p->getCoordinates()[0] << std::endl; s
-  cout << "p : " <<((PieceOperateur*)p)->position << std::endl; 
-  cout << p->getCoordinates()[1] << std::endl; 
+  //DEPLACER LA SOLUTION A LA POSITION SOUHAITE
+  
+  psol->trigger({2, 1});
+  psol->trigger({7, 1});
+  std::vector<Piece *> sol{psol};
 
-  cout << "p1 : "<< dynamic_cast<PieceOperateur*>(p1)->getPosition() << std::endl<< std::endl; 
-  cout << "p2 : " <<((PieceOperateur*)p2)->position << std::endl; 
+// TEST DE CLONE DE board 
+  Plateau *board2 = new Plateau{*board};
 
-  delete p2;
-  delete p2_clone;
-  */
+  std::cout << "addpiece" << std::endl;
+  board2->addPiece(psquare4);
+  if (board2->addPiece(tetris_2))
+    std::cout << "ajout de tetris2" << endl;
+  std::cout << "test d'egalité" << std::endl;
+  std::cout << "board:" << std::endl;
+  std::cout << *board << std::endl;
+  std::cout << "board2" << std::endl;
+  std::cout << *board2 << std::endl;
 
-  /*
-  Coordonnee a{0, 0};
-  cout << a<<endl;
-  Coordonnee b{0, 1};
-  cout << b<<endl;
-  Coordonnee c{1,0};
-  cout << (a == c) <<endl;
-  Coordonnee d{0,0};
-  cout << (a == d)<<endl;
-  Coordonnee e = b + b;
-  cout << e <<endl;
-  Coordonnee f = e - c;
-  cout << f <<endl;
-  a.plus(1, 24);
-  cout << a <<endl;
-  a.moins(3, 20);
-  cout << a <<endl;
-  a+=b;
-  cout << a <<endl;
-  a-=b;
-  cout << a <<endl;
-  Coordonnee g = a * e;
-  cout << g <<endl;
-  */
+  board2->setSoluce(sol);
+
+  board2->trigger({11, 10});
+  cout << "test1" << endl;
+  if (!board2->trigger({12, 10}))
+  {
+    std::cout << "action impossible 1" << std::endl;
+  };
+
+  cout << "test2" << endl;
+  if (!board2->trigger({10, 9}))
+  {
+    std::cout << "action impossible 2" << std::endl;
+  };
+  // std::cout << *psquare3<< std::endl;
+  if (!board2->trigger({10, 7}))
+  {
+    std::cout << "action impossible 3" << std::endl;
+  };
+  if (board2->is_win())
+  {
+    std::cout << "gagner !!" << std::endl;
+  }
+  else
+  {
+    std::cout << "pas encore gagner :c" << endl;
+  }
+  cout << "test3" << endl;
+  if (!board2->trigger({2, 1}))
+  {
+    std::cout << "action impossible 4" << std::endl;
+  };
+  std::cout << *board2 << endl; 
+
+  cout << "test4" << endl;
+  if (!board2->trigger({7, 1}))
+  {
+    std::cout << "action impossible 5" << std::endl;
+  };
+  if (board2->is_win())
+  {
+    std::cout << "gagner !!" << std::endl;
+  }
+
+  std::cout << *board2 << std::endl;
+
+  std::cout << tetris_2 << std::endl;
+  //  tetris_2->trigger({6,4});
+  //  std::cout << *tetris_2 << std::endl;
+
+  cout << "test5" << endl;
+  if (!board2->trigger({6, 4}))
+  {
+    std::cout << "action impossible 6" << std::endl;
+  };
+  std::cout << *board2 << std::endl;
+
+  board2->undo();
+  board2->undo();
+  std::cout << *board2 << std::endl;
+
+  delete tetris_2_clone;
+
+  delete board2;
+  delete board;
+
   return 0;
 }

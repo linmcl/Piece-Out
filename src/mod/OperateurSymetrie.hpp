@@ -13,7 +13,7 @@ private:
   
 public:
   /* fonctions Initialisation Destructeur */
-  OperateurSymetrie(Piece * source, Coordonnee position,int idxpos, OrientationSymetrie sens);
+  OperateurSymetrie(Piece * source, Coordonnee position, OrientationSymetrie sens);
   ~OperateurSymetrie() =default;
   OperateurSymetrie(const OperateurSymetrie&);
   
@@ -22,6 +22,9 @@ public:
 
 
   virtual void mapPosition( Coordonnee & pos) const; 
+  void mapOperateur(OperateurDeplacement&) const;
+	void mapOperateur(OperateurRotation&)const ; 
+	void mapOperateur(OperateurSymetrie&)const ; 
 
   virtual void visit(OperateurDeplacement&)const;
 	virtual void visit(OperateurRotation&)const;
@@ -29,6 +32,7 @@ public:
 
   virtual Piece* clone() const; 
 
+  virtual std::string to_string_operator() const;
 
   /*friend*/
   friend class OperateurDeplacement;

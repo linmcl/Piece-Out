@@ -17,7 +17,7 @@ using namespace std;
 int testtriggerSymetrieNonAction(){
   //With
   PieceBuilder pb {};
-  Piece *p = pb.addOperateurSymetrie(VERTICALE, 0, {1,1})
+  Piece *p = pb.addOperateurSymetrie(VERTICALE, {1,1})
     . build();
   
   //When
@@ -44,7 +44,7 @@ int testtriggerSymetrieNonAction(){
 int testtriggerSymetrieHorizontalAction(){
   //With  
   PieceBuilder pb {};
-  Piece *p = pb.addOperateurSymetrie(HORIZONTALE, 0, Coordonnee{4,4})
+  Piece *p = pb.addOperateurSymetrie(HORIZONTALE, Coordonnee{4,4})
     . addBlock(Coordonnee{4,7})
     . build();
 
@@ -86,7 +86,7 @@ int testtriggerSymetrieHorizontalAction(){
 int testtriggerSymetrieVerticalAction(){
   //With  
   PieceBuilder pb {};
-  Piece *p = pb.addOperateurSymetrie(VERTICALE, 0, Coordonnee{4,1})
+  Piece *p = pb.addOperateurSymetrie(VERTICALE, Coordonnee{4,1})
     . addBlock(Coordonnee{1,1})
     . build();
 

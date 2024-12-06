@@ -1,5 +1,3 @@
-#ifndef _COORDONNEE_CPP
-#define _COORDONNEE_CPP
 
 #include "Coordonnee.hpp"
 
@@ -52,6 +50,20 @@ void operator-= (Coordonnee& a, const Coordonnee& b){
   a.setX(a.getX() - b.getX());
   a.setY(a.getY() - b.getY());
 }
+bool Coordonnee::operator<(const Coordonnee&c)const{
+  if(getX()< c.getX() || (getX() == c.getX() && getY()<c.getY()) )return true;
+  return false ;
+}
+bool Coordonnee::operator>(const Coordonnee&c)const{
+  if(getX()> c.getX() || (getX() == c.getX() && getY()>c.getY()) )return true;
+  return false ;
+}
+bool Coordonnee::operator>=(const Coordonnee&c)const {
+  return *this == c || *this > c ;
+}
+bool Coordonnee::operator<=(const Coordonnee&c)const {
+  return *this == c || *this < c ;
+}
 
 
 void Coordonnee::plus(int x, int y){
@@ -73,4 +85,4 @@ void Coordonnee::pp_coordinates(const std::vector<Coordonnee>& coordinates){
         std::cout << c << std::endl; 
     }
 }
-#endif
+
