@@ -39,7 +39,7 @@ coordonnee.o : $(SRC_MOD)/Coordonnee.hpp $(SRC_MOD)/Coordonnee.cpp $(OUT_DIR)
 
 builder.o : $(SRC_MOD)/PieceBuilder.hpp $(SRC_MOD)/PieceBuilder.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/PieceBuilder.cpp -o $(OUT_DIR)/PieceBuilder.o
-	
+
 orientationdeplacement.o : $(SRC_MOD)/OrientationDeplacement.hpp $(SRC_MOD)/OrientationDeplacement.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/OrientationDeplacement.cpp -o $(OUT_DIR)/OrientationDeplacement.o
 
@@ -76,18 +76,18 @@ testPieceConcrete : $(TEST_DIR)/testPieceConcrete.cpp $(OUT_DIR) piece.o pieceop
 	$(CPP) -c $(TEST_DIR)/testPieceConcrete.cpp -o $(OUT_DIR)/testPieceConcrete.o  
 
 
-testOperateurDeplacement : $(TEST_DIR)/testOperateurDeplacement.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o
+testOperateurDeplacement : $(TEST_DIR)/testOperateurDeplacement.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o orientationdeplacement.o
 	$(CPP) -c $(TEST_DIR)/testOperateurDeplacement.cpp -o $(OUT_DIR)/testOperateurDeplacement.o  
 
 
-testOperateurRotation : $(TEST_DIR)/testOperateurRotation.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o
+testOperateurRotation : $(TEST_DIR)/testOperateurRotation.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o orientationrotation.o
 	$(CPP) -c $(TEST_DIR)/testOperateurRotation.cpp -o $(OUT_DIR)/testOperateurRotation.o  
 
-testOperateurSymetrie : $(TEST_DIR)/testOperateurSymetrie.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o operateursymetrie.o
+testOperateurSymetrie : $(TEST_DIR)/testOperateurSymetrie.cpp $(OUT_DIR) piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o operateursymetrie.o orientationsymetrie.o
 	$(CPP) -c $(TEST_DIR)/testOperateurSymetrie.cpp -o $(OUT_DIR)/testOperateurSymetrie.o  
 
-testPieceBuilder : $(TEST_DIR)/testBuilderPiece.cpp $(OUT_DIR) builder.o
+testPieceBuilder : $(TEST_DIR)/testBuilderPiece.cpp $(OUT_DIR) builder.o piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o operateursymetrie.o orientationsymetrie.o orientationrotation.o orientationdeplacement.o
 	$(CPP) -c $(TEST_DIR)/testBuilderPiece.cpp -o $(OUT_DIR)/testBuilderPiece.o  
 
-testPlateau :  $(TEST_DIR)/testPlateau.cpp $(OUT_DIR) plateau.o 
+testPlateau :  $(TEST_DIR)/testPlateau.cpp $(OUT_DIR) plateau.o piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o operateursymetrie.o orientationsymetrie.o orientationrotation.o orientationdeplacement.o
 	$(CPP) -c $(TEST_DIR)/testPlateau.cpp -o $(OUT_DIR)/testPlateau.o  
