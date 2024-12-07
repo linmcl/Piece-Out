@@ -15,25 +15,28 @@ using namespace std;
 int main(int argc, char const *argv[])
 {
 
-  Plateau *board{PlateauFactory::createPlateau(1)};
-  std::cout << board->is_win() << std::endl;
-  board->trigger({2, 10});
-  board->trigger({5, 10});
-  board->trigger({8, 10});
-  board->trigger({11, 10});
-  board->trigger({14,10});
+  Plateau *board{PlateauFactory::createPlateau(2)};
+  board->trigger({2,13});
+  board->trigger({10,10});
+  board->trigger({10,10});
+  board->trigger({10,10});
+  board->trigger({5,13});
+  board->trigger({10,10});
+  board->trigger({8,13});
+  board->trigger({11,13});
+  board->trigger({10,10});
+  board->trigger({13,12});
+  board->trigger({13,9});
+  board->trigger({13,6});
+  board->trigger({10,10});
+  board->trigger({12,7});
+  board->trigger({10,6});
+  board->trigger({10,3});
+  
+  std::cout << *board << std::endl ;
 
-  std::cout << board->is_win() << std::endl;
+  std::cout << board->is_win()<< std::endl;
 
-  std::cout << *board << std::endl;
-
-  Plateau * b_copy = new  Plateau{*board};
-  b_copy->undo();
-  b_copy->undo(); 
-  std::cout <<*b_copy<< std::endl; 
-
-
-  delete b_copy;
   delete board ;
 
   /*

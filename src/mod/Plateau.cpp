@@ -125,7 +125,7 @@ bool Plateau::addSoluceFeatInBoard(const std::vector<Coordonnee>coords) const
 
     for (const Coordonnee &c : coords)
     {
-        if (c.getX() < 0 || c.getX() > ROW_SIZE || c.getY() < 0 || c.getY() > COL_SIZE)
+        if (c.getX() < 0 || c.getX() >= ROW_SIZE || c.getY() < 0 || c.getY() >= COL_SIZE)
         {
             return false;
         }
@@ -145,7 +145,7 @@ bool Plateau::addPiecesfeatInBoard(const std::vector<Coordonnee> coords) const
 {
     for (const Coordonnee &c : coords)
     {
-        if (c.getX() < 0 || c.getX() > ROW_SIZE || c.getY() < 0 || c.getY() > COL_SIZE)
+        if (c.getX() < 0 || c.getX() >= ROW_SIZE || c.getY() < 0 || c.getY() >= COL_SIZE)
         {
             return false;
         }
@@ -202,11 +202,11 @@ bool Plateau::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unb
     {
         for (int j = -1; j < 2; j++)
         {
-            if (newc.getX() + i < 0 || newc.getX() + i > ROW_SIZE)
+            if (newc.getX() + i < 0 || newc.getX() + i >= ROW_SIZE)
             {
                 return false;
             }
-            if (newc.getY() + j < 0 || newc.getY() + j > COL_SIZE)
+            if (newc.getY() + j < 0 || newc.getY() + j >= COL_SIZE)
             {
                 return false;
             }

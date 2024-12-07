@@ -11,6 +11,7 @@ public:
     static Plateau* createPlateau(int);
 
     static Plateau* createPlateau1();
+    static Plateau* createPlateau2();
 
 };
 

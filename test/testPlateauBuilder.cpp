@@ -7,7 +7,6 @@
 
 int testBuild()
 {
-
     bool b{true};
     PlateauBuilder bb{};
     bb.setUnblockAllFalse()
