@@ -17,7 +17,8 @@ int testBuild()
 
     PieceBuilder pb{};
     pb.addOperateurDeplacement(EST, {2, 10})
-        .addOperateurDeplacement(OUEST, {0, 10});
+        .addOperateurDeplacement(OUEST, {0, 10})
+        .setCouleurs(ROUGE);
 
     Piece *p1{pb.build()};
 
