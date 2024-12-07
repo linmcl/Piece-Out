@@ -2,7 +2,7 @@
 #include "../src/mod/Plateau.hpp"
 #include "../src/mod/PieceBuilder.hpp"
 
-#define TEST_PLATEAU 7
+#define TEST_PLATEAU 8
 
 int testAddUnblock()
 {
@@ -231,6 +231,48 @@ int testisWin2()
     return b;
 }
 
+int testUndo(){
+
+    PieceBuilder pb{};
+    pb.addBlock({1, 1}).addBlock({4, 1});
+    pb.setCouleurs(VERT);
+    pb.addOperateurDeplacement(EST, {2, 1});
+    pb.addOperateurDeplacement(NORD, {1, 0});
+    pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
+    Piece *tetris_2{pb.build()};
+
+    std::array<std::array<bool, 24>, 24> arr{};
+
+    Plateau::setUnblocked(arr, {2, 3}, true);
+    Plateau::setUnblocked(arr, {4, 0}, true);
+    Plateau::setUnblocked(arr, {0, 0}, true);
+    Plateau::setUnblocked(arr, {6, 1}, true);
+    Plateau::setUnblocked(arr, {6, 4}, true);
+    Plateau::setUnblocked(arr, {11, 11}, true);
+    Plateau::setUnblocked(arr, {14, 11}, true);
+    Plateau::setUnblocked(arr, {8, 11}, true);
+    Plateau::setUnblocked(arr, {9, 3}, true);
+    Plateau::setUnblocked(arr, {9, 6}, true);
+
+    Plateau *board = new Plateau{arr};
+
+    //Plateau *board2 = new Plateau{*board};
+    board->addPiece(tetris_2);
+
+    std::string str_init_board{board->to_string_map()};
+
+    bool b{true};
+
+    board->trigger({2,1});
+    board->undo(); 
+
+    b = b && (str_init_board == board->to_string_map() );
+
+    delete board;
+    return b;
+
+}
+
 int testCopiePlateau()
 {
 
@@ -263,7 +305,12 @@ int testCopiePlateau()
     bool b{true};
 
     b = b && (board2->to_string_map() != board->to_string_map());
+    board2->trigger({2,1});
+    
+    Plateau * board3 = new Plateau(*board2);
+    b= b && board3->undo();
 
+    delete board3; 
     delete board;
     delete board2;
     return b;
@@ -304,6 +351,16 @@ int testAllPlateau()
     }
     std::cout << "testing : testtrigger";
     if (testPlateauTrigger())
+    {
+        std::cout << " Passed" << std::endl;
+        res += 1;
+    }
+    else
+    {
+        std::cout << " Failed" << std::endl;
+    }
+     std::cout << "testing : testUndo";
+    if (testUndo())
     {
         std::cout << " Passed" << std::endl;
         res += 1;
