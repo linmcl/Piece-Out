@@ -6,9 +6,16 @@
 
 /* fonction d'initialisation */
 
-Plateau::Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : map{}, mapOperateur{}, unblocked{unblocked}, soluce{}, history{} {};
+Plateau::Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : map{}, mapOperateur{}, unblocked{unblocked}, soluce{}, history{} {
+    for(int i =0 ;i<ROW_SIZE;i++){
+        for(int j = 0 ; j<COL_SIZE ; j++){
+            mapOperateur[i][j]= "\0";
+            mapsoluce[i][j]="\0";
+        }
+    }
+};
 
-Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapOperateur{other.mapOperateur}, unblocked{other.unblocked}
+Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapOperateur{other.mapOperateur}, unblocked{other.unblocked}, soluce{}
 {
     pieces.reserve(other.pieces.size());
     // copie profonde de pieces
@@ -17,6 +24,20 @@ Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapOperateur{other.map
         Piece *tmp = p->clone();
         // copie profonde de map
         addPiece(tmp);
+    }
+
+    soluce.reserve(other.soluce.size());
+    for (Piece *p : other.soluce)
+    {
+        Piece *tmp = p->clone();
+        addSoluce(tmp);
+    }
+    
+    history.reserve(other.history.size());
+    for (int i = 0; i < other.history.size(); i++)
+    {
+        std::vector<Piece *> tmp = clone_pieces(other.history[i]);
+        history.push_back(tmp);
     }
 }
 
@@ -47,8 +68,8 @@ bool Plateau::addPiece(Piece *p)
         return false;
     }
     const std::vector<Coordonnee> coords = p->getCoordinates();
-    if (!featInBoard(coords))
-    {
+    if (!addPiecesfeatInBoard(coords))
+    {   
         return false;
     }
     pieces.emplace_back(p);
@@ -58,11 +79,28 @@ bool Plateau::addPiece(Piece *p)
     return true;
 }
 
+bool Plateau::addSoluce(Piece *p)
+{
+    if (p == nullptr)
+    {
+        return false;
+    }
+    const std::vector<Coordonnee> coords = p->getCoordinates();
+    if (!addSoluceFeatInBoard(coords))
+    {
+        std::cout << "errreerur soluce "<<std::endl;
+        return false;
+    }
+    soluce.emplace_back(p);
+    majMapSoluceFromPiece(*p,{});
+    return true;
+}
+
 bool Plateau::setSoluce(std::vector<Piece *> s)
 {
     for (unsigned i = 0; i < s.size(); i++)
     {
-        soluce.emplace_back(s[i]);
+        addSoluce(s[i]);
     }
     s.clear();
     return true;
@@ -81,13 +119,29 @@ bool Plateau::setSoluce(const std::vector<Coordonnee> skey)
     return true;
 }
 
-bool Plateau::soluceFeatInBoard(std::vector<Piece *> s) const
-{
-    //TODO
-    return false;
-}
 
-bool Plateau::featInBoard(const std::vector<Coordonnee> coords) const
+bool Plateau::addSoluceFeatInBoard(const std::vector<Coordonnee>coords) const
+{
+
+    for (const Coordonnee &c : coords)
+    {
+        if (c.getX() < 0 || c.getX() > ROW_SIZE || c.getY() < 0 || c.getY() > COL_SIZE)
+        {
+            return false;
+        }
+        if (mapsoluce[c.getX()][c.getY()]!="\0")
+        {
+            return false;
+        }
+        if (unblocked[c.getX()][c.getY()] == false)
+        {
+            return false;
+        }
+    }
+    return true;
+};
+
+bool Plateau::addPiecesfeatInBoard(const std::vector<Coordonnee> coords) const
 {
     for (const Coordonnee &c : coords)
     {
@@ -141,7 +195,7 @@ bool Plateau::is_valid_set_of_pieces(const std::vector<Piece *> &pieces) const
     return true;
 }
 
-bool Plateau::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c,bool value )
+bool Plateau::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c, bool value)
 {
     Coordonnee newc{c.getX() / 3 * 3 + 1, c.getY() / 3 * 3 + 1};
     for (int i = -1; i < 2; i++)
@@ -156,9 +210,9 @@ bool Plateau::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unb
             {
                 return false;
             }
-           // if (unblocked[newc.getX() + i][newc.getY() + j] == value)
-           // {
-           //     return false;
+            // if (unblocked[newc.getX() + i][newc.getY() + j] == value)
+            // {
+            //     return false;
             //}
         }
     }
@@ -279,6 +333,19 @@ bool Plateau::majAllMapOperator()
     for (Piece *p : pieces)
     {
         majMapOperatorFromPiece(*p, {});
+    }
+    return true;
+}
+
+bool Plateau::majMapSoluceFromPiece(Piece&p,const std::vector<Coordonnee> & deleteCoords){
+     for (const Coordonnee &c : deleteCoords)
+    {
+        mapsoluce[c.getX()][c.getY()] = "\0";
+    }
+    std::string nval{ std::to_string((int)p.getCouleur())};
+    for (const Coordonnee &c : p.getCoordinates())
+    {
+        mapsoluce[c.getX()][c.getY()] = nval;
     }
     return true;
 }
@@ -516,6 +583,9 @@ std::ostream &operator<<(std::ostream &out, const Plateau &b)
             {
 
                 res += std::to_string(int(b.map[i][j]->getCouleur()));
+            }
+            else if(b.mapsoluce[i][j]!="\0"){
+                res+= "$";
             }
             else
             {

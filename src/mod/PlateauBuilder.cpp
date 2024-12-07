@@ -13,7 +13,6 @@ PlateauBuilder::PlateauBuilder() : unblocked{}, soluce{}, pieces{}
 };
 
 PlateauBuilder::~PlateauBuilder() {
-    //TODO
 };
 
 /* fonctions de PlateauBuilder */
@@ -22,6 +21,37 @@ PlateauBuilder& PlateauBuilder::setUnblocked(const Coordonnee &c, bool value) {
     return *this;
 
 };
+
+PlateauBuilder& PlateauBuilder::setRowUnblocked(const Coordonnee &c,bool value){
+    for(int x = 0; x<Plateau::ROW_SIZE;x++){
+        Plateau::setUnblocked(unblocked,{x,c.getY()},value);
+    }
+    return *this;
+}
+PlateauBuilder& PlateauBuilder::setColUnblocked(const Coordonnee&c,bool value){
+    for(int y = 0; y<Plateau::COL_SIZE;y++){
+        Plateau::setUnblocked(unblocked,{c.getX(),y},value);
+    }
+    return *this;
+}
+
+
+
+PlateauBuilder& PlateauBuilder::setUnblockAllFalse(){
+       for (std::array<bool, Plateau::ROW_SIZE> &row : unblocked)
+    {
+        row.fill(false);
+    }
+    return *this;
+};
+PlateauBuilder& PlateauBuilder::setUnblockAllTrue(){
+   for (std::array<bool, Plateau::ROW_SIZE> &row : unblocked)
+    {
+        row.fill(true);
+    }
+    return *this ; 
+};
+
 PlateauBuilder& PlateauBuilder::addPiece(Piece *p) {
     pieces.emplace_back(p);
     return *this; 
@@ -31,15 +61,12 @@ PlateauBuilder& PlateauBuilder::addSoluce(Piece *sol) {
     return *this;
 };
 
-PlateauBuilder& PlateauBuilder::setUnblockAllFalse(){
-       for (std::array<bool, Plateau::ROW_SIZE> &row : unblocked)
-    {
-        row.fill(false);
+Plateau* PlateauBuilder::build(){
+    Plateau * board = new Plateau(unblocked);
+    for(Piece* p : pieces){
+        board->addPiece(p);
     }
-};
-PlateauBuilder& PlateauBuilder::setUnblockAllTrue(){
-   for (std::array<bool, Plateau::ROW_SIZE> &row : unblocked)
-    {
-        row.fill(true);
-    }
-};
+    pieces.clear();
+    board->setSoluce(soluce);
+    return board;
+} 

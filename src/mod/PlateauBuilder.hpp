@@ -11,7 +11,6 @@ private:
    std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> unblocked;
    std::vector<Piece *> soluce; 
    std::vector<Piece*> pieces; 
-   Plateau* board; 
 
 public:
 
@@ -23,10 +22,16 @@ public:
 
     /* fonctions de PlateauBuilder */
     PlateauBuilder& setUnblocked(const Coordonnee&c,bool value);
+    PlateauBuilder& setRowUnblocked(const Coordonnee&c,bool value);
+    PlateauBuilder& setColUnblocked(const Coordonnee&c , bool value);
     PlateauBuilder& setUnblockAllFalse();
     PlateauBuilder& setUnblockAllTrue();
     PlateauBuilder& addPiece(Piece* );
     PlateauBuilder& addSoluce(Piece* );
+
+    Plateau* build(); 
+
+
 
 };
 

@@ -19,6 +19,8 @@ private:
     std::vector<Piece *> pieces;
     std::array<std::array<Piece *, ROW_SIZE>, COL_SIZE> map;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> mapOperateur;
+    std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> mapsoluce;
+
     const std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked;
     std::vector<Piece * > soluce;
     std::vector<std::vector<Piece *>> history;
@@ -38,17 +40,21 @@ public:
     /*ajoute la piece a pieces et modifie map en conséquence si elle est ajouté*/
     bool addPiece(Piece *);
 
+    /*ajoute la piece a soluce et vefifie que celle ci est correcte */
+    bool addSoluce(Piece*);
+
     /*remplace la solution du plateau avec [s] si elle est une solution correcte */
     bool setSoluce(const std::vector<Piece *> s);
 
     /* remplace la solution du plateau avec une solution crée a partir des pieces du plateau et [skey] */
     bool setSoluce(const std::vector<Coordonnee> skey);
 
-    /* renvoie true si la solution [s] rentre dans le plateau */
-    bool soluceFeatInBoard(const std::vector<Piece *> s) const;
 
     /* renvoie true si l'ensemble de coordonée de vector verifie les dimension COL_SIZE , ROW_SIZE et peut rentrer dans map et unblocked */
-    bool featInBoard(const std::vector<Coordonnee>) const;
+    bool addPiecesfeatInBoard(const std::vector<Coordonnee>) const;
+
+    /*renvoie true si les coords de piece rentre bien dans unblocked et verifie les dimension COL_SIZE et ROW_SIZE*/
+    bool addSoluceFeatInBoard(const std::vector<Coordonnee>) const ; 
 
     /*applique l'action au plateau selon la coordonée et met a jours history si il y a eu un changement d'etat*/
     bool trigger(const Coordonnee &);
@@ -59,16 +65,19 @@ public:
     /* renvoie true si pieces ne contient que des pointeurs valide ,qui ne se superpoe pas et qui rentre dans unblocked */
     bool is_valid_set_of_pieces(const std::vector<Piece *> &pieces) const;
 
-    /*met a jour la map en fonctions de pieces (supposé juste) */
-    bool majAllMap();
 
     /*met a jour la map qui correspond a Piece& (supposé juste) */
     bool majMapFromPiece(Piece &, const std::vector<Coordonnee> &);
+    /*met a jour la map en fonctions de pieces (supposé juste) */
+    bool majAllMap();
 
     /*met a jour la mapOperator qui correspond a Piece& (supposé juste)*/
     bool majMapOperatorFromPiece(Piece &, const std::vector<Coordonnee> &);
     /*met a jour la mapOperateur en fonctions de pieces (supposé juste) */
     bool majAllMapOperator();
+
+    bool majMapSoluceFromPiece(Piece&,const std::vector<Coordonnee> &);
+
 
     /* efface complement les données de map a nullptr */
     bool clearMap();
