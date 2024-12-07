@@ -34,7 +34,7 @@ Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapOperateur{other.map
     }
     
     history.reserve(other.history.size());
-    for (int i = 0; i < other.history.size(); i++)
+    for (unsigned i = 0; i < other.history.size(); i++)
     {
         std::vector<Piece *> tmp = clone_pieces(other.history[i]);
         history.push_back(tmp);
