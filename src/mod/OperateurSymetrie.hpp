@@ -33,6 +33,7 @@ public:
   virtual Piece* clone() const; 
 
   virtual std::string to_string_operator() const;
+  OperateurSymetrie& operator=(const OperateurSymetrie&)= delete ; 
 
   /*friend*/
   friend class OperateurDeplacement;

@@ -32,7 +32,6 @@ int main(int argc, char const *argv[])
   board->trigger({12,7});
   board->trigger({10,6});
   board->trigger({10,3});
-  
   std::cout << *board << std::endl ;
 
   std::cout << board->is_win()<< std::endl;

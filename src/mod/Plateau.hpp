@@ -107,6 +107,8 @@ public:
     static std::pair<std::string, std::string> get_maps_from_pieces(std::vector<Piece *> pieces);
 
     friend std::ostream &operator<<(std::ostream &out, const Plateau &b);
+    Plateau& operator=(const Plateau&) =delete; 
+
 };
 /*return true if pieces1 is equivalently include in pieces2 */
 bool is_equivalently_include(std::vector<Piece *> pieces1, std::vector<Piece *> pieces2);
