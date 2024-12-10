@@ -53,6 +53,7 @@ public :
 	void get_all_operator(std::vector<std::pair<Coordonnee,std::string>>&)const ; 
 
 
+	PieceOperateur& operator=(const PieceOperateur&) = delete;
 
 };
 

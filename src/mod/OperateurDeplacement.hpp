@@ -17,7 +17,6 @@ public:
 	OperateurDeplacement(Piece* source, Coordonnee position, OrientationDeplacement sens);
 	~OperateurDeplacement() =default;
 	OperateurDeplacement(const OperateurDeplacement& );
-
 	/* fonctions*/
 
 	virtual void accept(const PieceOperateur &v);
@@ -33,6 +32,7 @@ public:
 	virtual Piece* clone()const;
 
 	virtual std::string to_string_operator() const; 
+	OperateurDeplacement& operator=(OperateurDeplacement&)=delete ;
 
 
 	/*friend*/

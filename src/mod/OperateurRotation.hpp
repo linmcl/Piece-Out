@@ -15,7 +15,7 @@ private:
 public:
 	/* fonctions Initialisation Destructeur */
 	OperateurRotation(Piece * source, Coordonnee position, OrientationRotation sens);
-        ~OperateurRotation() =default;
+    ~OperateurRotation() =default;
 	OperateurRotation(const OperateurRotation&);
 
 	/* fonctions */
@@ -34,6 +34,7 @@ public:
 
 	virtual std::string to_string_operator()const;
 	
+	OperateurDeplacement& operator=(const OperateurDeplacement& ) = delete ; 	
 	/*friend*/
 	friend class OperateurDeplacement;
 	friend class OperateurSymetrie;

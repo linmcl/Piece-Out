@@ -7,8 +7,8 @@ SRC_GUI = $(SRC)/gui
 TEST_DIR = test
 
 
-main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o 
-	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o 
+main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o plateaubuilder.o plateaufactory.o
+	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o
 
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
@@ -52,6 +52,12 @@ orientationsymetrie.o : $(SRC_MOD)/OrientationSymetrie.hpp $(SRC_MOD)/Orientatio
 plateau.o : $(SRC_MOD)/Plateau.hpp $(SRC_MOD)/Plateau.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/Plateau.cpp -o $(OUT_DIR)/Plateau.o
 
+plateaubuilder.o : $(SRC_MOD)/PlateauBuilder.hpp $(SRC_MOD)/PlateauBuilder.cpp $(OUT_DIR)
+	$(CPP) -c $(SRC_MOD)/PlateauBuilder.cpp -o $(OUT_DIR)/PlateauBuilder.o
+
+plateaufactory.o : $(SRC_MOD)/PlateauFactory.hpp $(SRC_MOD)/PlateauFactory.cpp $(OUT_DIR)
+	$(CPP) -c $(SRC_MOD)/PlateauFactory.cpp -o $(OUT_DIR)/PlateauFactory.o
+	
 jeu.o : $(SRC_MOD)/Jeu.hpp $(SRC_MOD)/Jeu.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/Jeu.cpp -o $(OUT_DIR)/Jeu.o 
 
@@ -60,8 +66,8 @@ clean :
 	rm main testFiles
 
 #Pour nouveau test on ajoute le nom de regle apres la dernier puis on ajoute le chemin relatif du .o en question
-testAll : testMain.o testCoordonnee testCoordonnee testPieceConcrete testOperateurDeplacement testOperateurRotation testOperateurSymetrie testPieceBuilder testPlateau 
-	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurSymetrie.o  $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o  $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o 
+testAll : testMain.o testCoordonnee testCoordonnee testPieceConcrete testOperateurDeplacement testOperateurRotation testOperateurSymetrie testPieceBuilder testPlateau testPlateauBuilder
+	$(CPP) -o testFiles $(OUT_DIR)/testMain.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurSymetrie.o  $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o  $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o
 	./testFiles
 
 testMain.o : $(TEST_DIR)/testMain.cpp $(OUT_DIR)
@@ -91,3 +97,6 @@ testPieceBuilder : $(TEST_DIR)/testBuilderPiece.cpp $(OUT_DIR) builder.o piece.o
 
 testPlateau :  $(TEST_DIR)/testPlateau.cpp $(OUT_DIR) plateau.o piece.o pieceoperateur.o piececoncrete.o operateurrotation.o operateurdeplacement.o coordonnee.o operateursymetrie.o orientationsymetrie.o orientationrotation.o orientationdeplacement.o
 	$(CPP) -c $(TEST_DIR)/testPlateau.cpp -o $(OUT_DIR)/testPlateau.o  
+
+testPlateauBuilder : $(TEST_DIR)/testPlateauBuilder.cpp $(OUT_DIR) plateaubuilder.o
+	$(CPP) -c $(TEST_DIR)/testPlateauBuilder.cpp -o $(OUT_DIR)/testPlateauBuilder.o 

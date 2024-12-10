@@ -42,6 +42,7 @@ public:
 
 	/* friends */
 	friend class PieceOperateur; 
+	PieceConcrete& operator=(const PieceConcrete&) = delete ; 
 };
 
 #endif
