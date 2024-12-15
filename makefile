@@ -1,4 +1,4 @@
-CPP=g++ --std=c++11 -Wall
+CPP=g++ --std=c++11 -Wall -lsfml-system -lsfml-graphics -lsfml-window
 OUT_DIR = out
 SRC = src
 SRC_MOD = $(SRC)/mod
@@ -7,8 +7,8 @@ SRC_GUI = $(SRC)/gui
 TEST_DIR = test
 
 
-main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o plateaubuilder.o plateaufactory.o
-	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o
+main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o plateaubuilder.o plateaufactory.o view controlleur
+	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o $(OUT_DIR)/WindowManager.o $(OUT_DIR)/Controller.o
 
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
@@ -16,22 +16,22 @@ $(OUT_DIR) :
 main.o : $(SRC)/main.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC)/main.cpp -o $(OUT_DIR)/main.o
 
-piece.o : $(SRC_MOD)/Piece.hpp $(SRC_MOD)/Piece.cpp $(OUT_DIR)
+piece.o : $(SRC_MOD)/Piece.hpp $(SRC_MOD)/Piece.cpp $(OUT_DIR) coordonnee.o 
 	$(CPP) -c $(SRC_MOD)/Piece.cpp -o $(OUT_DIR)/Piece.o
 
-operateurdeplacement.o : $(SRC_MOD)/OperateurDeplacement.hpp $(SRC_MOD)/OperateurDeplacement.cpp $(OUT_DIR)
+operateurdeplacement.o : $(SRC_MOD)/OperateurDeplacement.hpp $(SRC_MOD)/OperateurDeplacement.cpp $(OUT_DIR) pieceoperateur.o
 	$(CPP) -c $(SRC_MOD)/OperateurDeplacement.cpp -o $(OUT_DIR)/OperateurDeplacement.o
 
-operateurrotation.o : $(SRC_MOD)/OperateurRotation.hpp  $(SRC_MOD)/OperateurRotation.cpp $(OUT_DIR)
+operateurrotation.o : $(SRC_MOD)/OperateurRotation.hpp  $(SRC_MOD)/OperateurRotation.cpp $(OUT_DIR) pieceoperateur.o
 	$(CPP) -c $(SRC_MOD)/OperateurRotation.cpp -o $(OUT_DIR)/OperateurRotation.o
 
-operateursymetrie.o : $(SRC_MOD)/OperateurSymetrie.hpp  $(SRC_MOD)/OperateurSymetrie.cpp $(OUT_DIR)
+operateursymetrie.o : $(SRC_MOD)/OperateurSymetrie.hpp  $(SRC_MOD)/OperateurSymetrie.cpp $(OUT_DIR) pieceoperateur.o
 	$(CPP) -c $(SRC_MOD)/OperateurSymetrie.cpp -o $(OUT_DIR)/OperateurSymetrie.o
 
-piececoncrete.o : $(SRC_MOD)/PieceConcrete.hpp $(SRC_MOD)/PieceConcrete.cpp $(OUT_DIR)
+piececoncrete.o : $(SRC_MOD)/PieceConcrete.hpp $(SRC_MOD)/PieceConcrete.cpp $(OUT_DIR) coordonnee.o
 	$(CPP) -c $(SRC_MOD)/PieceConcrete.cpp -o $(OUT_DIR)/PieceConcrete.o
 
-pieceoperateur.o : $(SRC_MOD)/PieceOperateur.hpp $(SRC_MOD)/PieceOperateur.cpp $(OUT_DIR)
+pieceoperateur.o : $(SRC_MOD)/PieceOperateur.hpp $(SRC_MOD)/PieceOperateur.cpp $(OUT_DIR) piececoncrete.o coordonnee.o
 	$(CPP) -c $(SRC_MOD)/PieceOperateur.cpp -o $(OUT_DIR)/PieceOperateur.o
 
 coordonnee.o : $(SRC_MOD)/Coordonnee.hpp $(SRC_MOD)/Coordonnee.cpp $(OUT_DIR)
@@ -49,17 +49,25 @@ orientationrotation.o : $(SRC_MOD)/OrientationRotation.hpp $(SRC_MOD)/Orientatio
 orientationsymetrie.o : $(SRC_MOD)/OrientationSymetrie.hpp $(SRC_MOD)/OrientationSymetrie.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/OrientationSymetrie.cpp -o $(OUT_DIR)/OrientationSymetrie.o
 
-plateau.o : $(SRC_MOD)/Plateau.hpp $(SRC_MOD)/Plateau.cpp $(OUT_DIR)
+plateau.o : $(SRC_MOD)/Plateau.hpp $(SRC_MOD)/Plateau.cpp $(OUT_DIR) pieceoperateur.o
 	$(CPP) -c $(SRC_MOD)/Plateau.cpp -o $(OUT_DIR)/Plateau.o
 
-plateaubuilder.o : $(SRC_MOD)/PlateauBuilder.hpp $(SRC_MOD)/PlateauBuilder.cpp $(OUT_DIR)
+plateaubuilder.o : $(SRC_MOD)/PlateauBuilder.hpp $(SRC_MOD)/PlateauBuilder.cpp $(OUT_DIR) plateau.o
 	$(CPP) -c $(SRC_MOD)/PlateauBuilder.cpp -o $(OUT_DIR)/PlateauBuilder.o
 
-plateaufactory.o : $(SRC_MOD)/PlateauFactory.hpp $(SRC_MOD)/PlateauFactory.cpp $(OUT_DIR)
+plateaufactory.o : $(SRC_MOD)/PlateauFactory.hpp $(SRC_MOD)/PlateauFactory.cpp $(OUT_DIR) plateau.o builder.o
 	$(CPP) -c $(SRC_MOD)/PlateauFactory.cpp -o $(OUT_DIR)/PlateauFactory.o
-	
-jeu.o : $(SRC_MOD)/Jeu.hpp $(SRC_MOD)/Jeu.cpp $(OUT_DIR)
+
+jeu.o : $(SRC_MOD)/Jeu.hpp $(SRC_MOD)/Jeu.cpp $(OUT_DIR) plateau.o coordonnee.o
 	$(CPP) -c $(SRC_MOD)/Jeu.cpp -o $(OUT_DIR)/Jeu.o 
+
+view : $(SRC_GUI)/WindowManager.cpp  $(SRC_GUI)/WindowManager.hpp
+	$(CPP) -c $(SRC_GUI)/WindowManager.cpp -o $(OUT_DIR)/WindowManager.o 
+
+controlleur : $(SRC_CONT)/Controller.hpp $(SRC_CONT)/Controller.cpp jeu.o view jeu.o plateaufactory.o
+	$(CPP) -c $(SRC_CONT)/Controller.cpp -o $(OUT_DIR)/Controller.o 
+
+
 
 clean : 
 	rm -rd out

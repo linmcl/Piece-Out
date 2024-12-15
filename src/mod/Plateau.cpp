@@ -597,3 +597,21 @@ std::ostream &operator<<(std::ostream &out, const Plateau &b)
     out << res;
     return out;
 }
+
+ //GETTEURS
+
+std::array<std::array<Piece *,  Plateau::ROW_SIZE>,  Plateau::COL_SIZE> Plateau::getMap(){
+  return map;
+}
+std::array<std::array<std::string,  Plateau::ROW_SIZE>,  Plateau::COL_SIZE> Plateau::getMapOperateur() {
+  return mapOperateur;
+}
+
+std::array<std::array<std::string,  Plateau::ROW_SIZE>,  Plateau::COL_SIZE> Plateau::getMapsoluce(){
+  return mapsoluce;
+}
+
+std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::getUnblocked(){
+  return unblocked;
+}
+

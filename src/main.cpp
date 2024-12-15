@@ -1,5 +1,7 @@
 #include <iostream>
 #include <array>
+#include <SFML/Graphics.hpp>
+
 #include "mod/PieceConcrete.hpp"
 #include "mod/OperateurDeplacement.hpp"
 #include "mod/Coordonnee.hpp"
@@ -9,12 +11,15 @@
 #include "mod/PieceBuilder.hpp"
 #include "mod/PlateauBuilder.hpp"
 #include "mod/PlateauFactory.hpp"
+#include "cont/Controller.hpp"
 
 using namespace std;
+using namespace sf;
+
 
 int main(int argc, char const *argv[])
 {
-
+  /*
   Plateau *board{PlateauFactory::createPlateau(2)};
   board->trigger({2,13});
   board->trigger({10,10});
@@ -38,7 +43,6 @@ int main(int argc, char const *argv[])
 
   delete board ;
 
-  /*
     PieceBuilder pib{};
     pib.addBlock({1, 1}).addBlock({4, 1});
     pib.setCouleurs(VERT);
@@ -62,6 +66,12 @@ int main(int argc, char const *argv[])
      board->undo();
     std::cout << *board << std::endl;
   */
+    cout<< "aAA";
+    
+   
+    Controller a{1};
 
-  return 0;
+    a.fef2();
+    
+    return 0;
 }

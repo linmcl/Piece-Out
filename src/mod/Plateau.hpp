@@ -1,7 +1,6 @@
 #ifndef _PLATEAU
 #define _PLATEAU
 
-#include "Plateau.hpp"
 #include "PieceOperateur.hpp"
 #include "Piece.hpp"
 #include <iostream>
@@ -107,8 +106,15 @@ public:
     static std::pair<std::string, std::string> get_maps_from_pieces(std::vector<Piece *> pieces);
 
     friend std::ostream &operator<<(std::ostream &out, const Plateau &b);
-    Plateau& operator=(const Plateau&) =delete; 
+    Plateau& operator=(const Plateau&) =delete;
 
+
+  //GETTEURS
+  std::array<std::array<Piece *, ROW_SIZE>, COL_SIZE> getMap();
+  std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> getMapOperateur();
+  std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> getMapsoluce();
+  std::array<std::array<bool, ROW_SIZE>, COL_SIZE> getUnblocked();
+  
 };
 /*return true if pieces1 is equivalently include in pieces2 */
 bool is_equivalently_include(std::vector<Piece *> pieces1, std::vector<Piece *> pieces2);
