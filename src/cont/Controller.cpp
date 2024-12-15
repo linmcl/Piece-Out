@@ -3,72 +3,81 @@
 
 using namespace std;
 
-Controller::Controller(int i) : pb(PlateauBuilder()) , plateau(PlateauFactory::createPlateau(i)), wm(){
-}
+Controller::Controller(int i) : pb(PlateauBuilder()) , plateau(PlateauFactory::createPlateau(i)),
+				wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
+				   MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
+				   "Piece OUT"){
 
-COLORS couleurToColors(Couleur c){
-  switch (c) {
-  case ROUGE:
-    return RED;  
-  case BLANC:
-    return WHITE;
-  case BLEUE:
-    return BLUE;
-  case NOIRE:
-    return BLACK;
-  case VERT:
-    return GREEN;
-  case ORANGE:
-    return ORANGE_2;
-  case ROSE:
-    return PINK;
-  case MARRON:
-    return BROWN;
-  case JAUNE:
-    return YELLOW;    
-  default:
-    return TRANSPARENT;
   }
-}
 
 bool Controller::trigger(const Coordonnee& c){
-  return false;
+  string oldBoard = getViewString();
+  cout<<"TRIGGER"<<endl;
+  plateau -> trigger(c);
+  string newBoard = getViewString();
+  cout << newBoard << endl;
+  return oldBoard.compare(newBoard);
 }
 
-void Controller::setPlateau() {}
-
-void Controller::fef2(){
-  array<array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> unblocked = plateau -> getUnblocked();
+string  Controller::getViewString() {
+  auto unblocked = plateau -> getUnblocked();
   auto mapOperateur = plateau -> getMapOperateur();
   auto map = plateau -> getMap();
   auto mapSoluce = plateau -> getMapsoluce();
-  for (int j = 0; j < plateau -> COL_SIZE; j++)
+  
+  string plateauSTR = "";
+  for (int j = 0; j < Plateau::COL_SIZE; j++)
     {
-      for (int i = 0; i < plateau -> ROW_SIZE; i++)
+      for (int i = 0; i < Plateau::ROW_SIZE; i++)
         {
 	  if (unblocked[i][j] == false)
             {
-	      //res += "*";
+	      plateauSTR += "*";
             }
 	  else if (mapOperateur[i][j] != "\0")
             {
-	      //res += Plateau::to_string_mapOperator_value(mapOperateur[i][j]);
+	      plateauSTR += Plateau::to_string_mapOperator_value(mapOperateur[i][j]);
             }
 	  else if (map[i][j])
             {
 
-	      //res += std::to_string(int(b.map[i][j]->getCouleur()));
+	      plateauSTR += std::to_string(int(map[i][j]->getCouleur()));
             }
 	  else if(mapSoluce[i][j]!="\0"){
-	    //res+= "$";
+	    plateauSTR += "$";
 	  }
 	  else
             {
-	      //res += "-";
+	      plateauSTR += "-";
             }
         }
-      //res += '\n';
+      plateauSTR += '\n';
     }
-  wm.setPlateau();
-  wm.fef();
+  plateauSTR+='\0';
+  return plateauSTR;
+}
+
+void Controller::runJeu(){
+  // Opérations graphiques générales
+  wm.setPlateau(getViewString());
+  Coordonnee* lastClick = nullptr;
+  while (wm.isWindowOpen()) {
+    if(lastClick != nullptr){
+      if(trigger(*lastClick)){
+	wm.cleanSceanParticuliere();
+	wm.setPlateau(getViewString());
+      }
+    }
+    lastClick = wm.mainLoop();
+  }
+}
+
+void Controller::fef2(){
+  
+  string plateauSTR = getViewString();
+  cout << *plateau << endl;
+  cout << plateauSTR <<endl;
+  
+  //wm.fef(plateauSTR);
+  runJeu();
 }

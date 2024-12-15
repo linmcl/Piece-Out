@@ -41,9 +41,10 @@ int main(int argc, char const *argv[])
 
   std::cout << board->is_win()<< std::endl;
 
-  delete board ;
+  delete board ;*/
 
-    PieceBuilder pib{};
+
+  /*PieceBuilder pib{};
     pib.addBlock({1, 1}).addBlock({4, 1});
     pib.setCouleurs(VERT);
     pib.addOperateurDeplacement(EST, {2, 1});
@@ -64,12 +65,12 @@ int main(int argc, char const *argv[])
      board->trigger({3,4});
      board->undo();
      board->undo();
-    std::cout << *board << std::endl;
-  */
+     std::cout << *board << std::endl;*/
+  
     cout<< "aAA";
     
    
-    Controller a{1};
+    Controller a{2};
 
     a.fef2();
     
