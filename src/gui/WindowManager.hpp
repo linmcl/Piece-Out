@@ -9,13 +9,12 @@
 #include <string>
 #include <vector>
 #include "../mod/Coordonnee.hpp"
-#include "../cont/Colors.hpp"
 
-#define MARGIN_LEFT 10
-#define MARGIN_RIGHT 10
-#define MARGIN_TOP 10
-#define MARGIN_BOTTOM 10
-#define TILE_SIZE 21
+#define MARGIN_LEFT 25
+#define MARGIN_RIGHT 25
+#define MARGIN_TOP 25
+#define MARGIN_BOTTOM 25
+#define TILE_SIZE 28
 #define NB_COL 24
 #define NB_LIGNE 24
 
@@ -78,7 +77,6 @@ private:
 public:
   WindowManager( unsigned int x,unsigned int y, std::string title);
   void fef(std::string view);
-  void setPlateau(const std::array<std::array<COLORS, NB_COL>, NB_LIGNE>& view);
   void setPlateau(std::string view);
 
   sf::Window getWindow();

@@ -18,6 +18,7 @@ WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
   : scene_generale(), scene_particuliere(),
     centralPane(Vector2f(NB_COL * TILE_SIZE, NB_LIGNE * TILE_SIZE)),
     window(VideoMode{x, y}, title) {
+  //Appel pour ajouter creer les differentes textures et images necessaire a l'affichages (une seul fois appeler et creer par objet)
   initTexturesAndImages();
     initCentralPane();
 

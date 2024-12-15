@@ -13,10 +13,7 @@ private :
   Plateau *plateau;
   PlateauBuilder pb;
 
-  COLORS couleurToColors(Couleur);
-
   WindowManager wm;
-  std::array<std::array<COLORS, NB_COL>, NB_LIGNE> view{};
  
 
 public :
