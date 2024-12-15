@@ -70,9 +70,9 @@ int main(int argc, char const *argv[])
     cout<< "aAA";
     
    
-    Controller a{2};
+    Controller a{1};
 
-    a.fef2();
+    a.runJeu();
     
     return 0;
 }

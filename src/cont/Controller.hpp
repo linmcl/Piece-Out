@@ -8,14 +8,16 @@
 #include "./../gui/WindowManager.hpp"
 #include <array>
 
+
 class Controller {
 private :
   Plateau *plateau;
   PlateauBuilder pb;
 
   WindowManager wm;
- 
 
+  char charSolToCharView(char c);
+  
 public :
   Controller(int i);
   
@@ -25,8 +27,6 @@ public :
   bool PlateauBuildercreatePlateau();
 
   bool PlateauBuilderInit();
-
-  void fef2();
   
   std::string getViewString();
 

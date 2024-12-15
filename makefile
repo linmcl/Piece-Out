@@ -1,4 +1,4 @@
-CPP=g++ --std=c++11 -Wall -lsfml-system -lsfml-graphics -lsfml-window
+CPP=g++ --std=c++11 -Wall
 OUT_DIR = out
 SRC = src
 SRC_MOD = $(SRC)/mod
@@ -8,7 +8,7 @@ TEST_DIR = test
 
 
 main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o plateaubuilder.o plateaufactory.o view controlleur
-	$(CPP) -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o $(OUT_DIR)/WindowManager.o $(OUT_DIR)/Controller.o
+	$(CPP) -lsfml-system -lsfml-graphics -lsfml-window -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o $(OUT_DIR)/WindowManager.o $(OUT_DIR)/TextureManager.o $(OUT_DIR)/Controller.o
 
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
@@ -61,11 +61,12 @@ plateaufactory.o : $(SRC_MOD)/PlateauFactory.hpp $(SRC_MOD)/PlateauFactory.cpp $
 jeu.o : $(SRC_MOD)/Jeu.hpp $(SRC_MOD)/Jeu.cpp $(OUT_DIR) plateau.o coordonnee.o
 	$(CPP) -c $(SRC_MOD)/Jeu.cpp -o $(OUT_DIR)/Jeu.o 
 
-view : $(SRC_GUI)/WindowManager.cpp  $(SRC_GUI)/WindowManager.hpp
-	$(CPP) -c $(SRC_GUI)/WindowManager.cpp -o $(OUT_DIR)/WindowManager.o 
+view : $(SRC_GUI)/WindowManager.cpp  $(SRC_GUI)/WindowManager.hpp $(SRC_GUI)/TextureManager.hpp $(SRC_GUI)/TextureManager.cpp
+	$(CPP) -lsfml-system -lsfml-graphics -lsfml-window -c $(SRC_GUI)/TextureManager.cpp -o $(OUT_DIR)/TextureManager.o
+	$(CPP) -lsfml-system -lsfml-graphics -lsfml-window -c $(SRC_GUI)/WindowManager.cpp -o $(OUT_DIR)/WindowManager.o
 
 controlleur : $(SRC_CONT)/Controller.hpp $(SRC_CONT)/Controller.cpp jeu.o view jeu.o plateaufactory.o
-	$(CPP) -c $(SRC_CONT)/Controller.cpp -o $(OUT_DIR)/Controller.o 
+	$(CPP) -lsfml-system -lsfml-graphics -lsfml-window -c $(SRC_CONT)/Controller.cpp -o $(OUT_DIR)/Controller.o 
 
 
 

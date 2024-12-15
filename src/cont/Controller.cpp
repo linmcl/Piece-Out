@@ -7,6 +7,7 @@ Controller::Controller(int i) : pb(PlateauBuilder()) , plateau(PlateauFactory::c
 				wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
 				   MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
 				   "Piece OUT"){
+  WindowManager::initTexturesAndImages();
 
   }
 
@@ -18,6 +19,20 @@ bool Controller::trigger(const Coordonnee& c){
   cout << newBoard << endl;
   return oldBoard.compare(newBoard);
 }
+
+char Controller::charSolToCharView(char c) {
+  switch (c) {
+  case '0' : return 'r';
+  case '1' : return 'b';
+  case '2' : return 'g';
+  case '3' : return 'f';
+  case '4' : return 'p';
+  case '5' : return 'm';
+  case '6' : return 'y';
+  default  : return '?';
+  }
+}
+
 
 string  Controller::getViewString() {
   auto unblocked = plateau -> getUnblocked();
@@ -44,7 +59,7 @@ string  Controller::getViewString() {
 	      plateauSTR += std::to_string(int(map[i][j]->getCouleur()));
             }
 	  else if(mapSoluce[i][j]!="\0"){
-	    plateauSTR += "$";
+	    plateauSTR += charSolToCharView(mapSoluce[i][j][0]);
 	  }
 	  else
             {
@@ -58,7 +73,6 @@ string  Controller::getViewString() {
 }
 
 void Controller::runJeu(){
-  // Opérations graphiques générales
   wm.setPlateau(getViewString());
   Coordonnee* lastClick = nullptr;
   while (wm.isWindowOpen()) {
@@ -72,12 +86,3 @@ void Controller::runJeu(){
   }
 }
 
-void Controller::fef2(){
-  
-  string plateauSTR = getViewString();
-  cout << *plateau << endl;
-  cout << plateauSTR <<endl;
-  
-  //wm.fef(plateauSTR);
-  runJeu();
-}
