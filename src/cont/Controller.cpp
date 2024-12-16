@@ -3,13 +3,14 @@
 
 using namespace std;
 
-Controller::Controller(int i) : pb(PlateauBuilder()) , plateau(PlateauFactory::createPlateau(i)),
-				wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
-				   MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
-				   "Piece OUT"){
+Controller::Controller(int i) :
+  plateau(PlateauFactory::createPlateau(i)),
+  pb(PlateauBuilder()),
+  wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
+     MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
+     "Piece OUT"){
   WindowManager::initTexturesAndImages();
-
-  }
+}
 
 bool Controller::trigger(const Coordonnee& c){
   string oldBoard = getViewString();
@@ -74,15 +75,31 @@ string  Controller::getViewString() {
 
 void Controller::runJeu(){
   wm.setPlateau(getViewString());
-  Coordonnee* lastClick = nullptr;
+  pair<Coordonnee* , ACTIONS> lastAction {nullptr, NONE};
   while (wm.isWindowOpen()) {
-    if(lastClick != nullptr){
-      if(trigger(*lastClick)){
-	wm.cleanSceanParticuliere();
-	wm.setPlateau(getViewString());
+    switch (lastAction.second) {
+    case TRIGGER :
+      if(lastAction.first != nullptr){
+	if(trigger(*lastAction.first)){
+	  wm.cleanSceanParticuliere();
+	  wm.setPlateau(getViewString());
+	}
       }
+      break;
+    case ANNULATION :
+      break;
+    case RETURN_MENU :
+      break;
+    case HELP:
+      break;
+    case NONE:
+      break;
+    default:
+      break;
     }
-    lastClick = wm.mainLoop();
+    
+    
+   lastAction = wm.mainLoop();   
   }
 }
 

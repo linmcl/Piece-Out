@@ -7,9 +7,11 @@
 #include <SFML/Window/Window.hpp>
 #include <iostream>
 #include <string>
+#include <utility>
 #include <vector>
 #include "../mod/Coordonnee.hpp"
 #include "TextureManager.hpp"
+#include "Acion.hpp"
 
 #define MARGIN_LEFT 25
 #define MARGIN_RIGHT 25
@@ -28,9 +30,6 @@ private:
   sf::RectangleShape centralPane{sf::Vector2f(NB_COL*TILE_SIZE,NB_LIGNE*TILE_SIZE)};
   std::vector<sf::Drawable*> scene_generale;
   std::vector<sf::Drawable*> scene_particuliere;
-
-  std::vector<sf::Drawable*> scene_test;
-
   void initCentralPane();
   sf::Texture* charToTexture(char c);
   
@@ -46,7 +45,7 @@ public:
 
   bool isWindowOpen();
 
-  Coordonnee* mainLoop();
+  std::pair<Coordonnee*, ACTIONS> mainLoop();
   void cleanSceanParticuliere();
 
   static void initTexturesAndImages();

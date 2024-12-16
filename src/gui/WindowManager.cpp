@@ -15,9 +15,11 @@ unsigned int nbPix_y = MARGIN_TOP + MARGIN_BOTTOM + NB_LIGNE * TILE_SIZE;
 
 
 WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
-  : scene_generale(), scene_particuliere(), scene_test(),
+  : window(VideoMode{x, y}, title),
+    backPane(Vector2f(MARGIN_LEFT+MARGIN_RIGHT+(NB_COL * TILE_SIZE), MARGIN_TOP+MARGIN_BOTTOM+(NB_LIGNE * TILE_SIZE))),
     centralPane(Vector2f(NB_COL * TILE_SIZE, NB_LIGNE * TILE_SIZE)),
-    window(VideoMode{x, y}, title) {
+    scene_generale(),
+    scene_particuliere(){
   //Appel pour ajouter creer les differentes textures et images necessaire a l'affichages (une seul fois appeler et creer par objet)
   initTexturesAndImages();
   initCentralPane();
@@ -26,7 +28,7 @@ WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
 
 //Ajoute le cadriallage de fond 
 void WindowManager::initCentralPane() {
-  backPane.setFillColor(Color(0,0,0));
+  backPane.setFillColor(Color(242,242,242));
   backPane.setPosition(0,0);
   centralPane.setPosition(MARGIN_LEFT,MARGIN_TOP);
   centralPane.setFillColor(Color(242,242,242));
@@ -46,7 +48,7 @@ void WindowManager::initCentralPane() {
   }
   scene_generale.push_back(&backPane);
   scene_generale.push_back(&centralPane);
-  scene_test.push_back(trame);
+  scene_generale.push_back(trame);
 }
 
 void WindowManager::setPlateau(string view) {
@@ -70,7 +72,6 @@ void WindowManager::setPlateau(string view) {
 	sprite->setScale(static_cast<float>(TILE_SIZE) / textureSize.x, 
 			 static_cast<float>(TILE_SIZE) / textureSize.y);
 	sprite->setPosition(centralPane.getPosition()+Vector2f(i*TILE_SIZE,j*TILE_SIZE));
-	auto t = centralPane.getPosition()+Vector2f(i*TILE_SIZE,j*TILE_SIZE);
 	scene_particuliere.push_back(sprite);
       }
     }
@@ -87,8 +88,8 @@ void WindowManager::cleanSceanParticuliere() {
 
 
 //TODO Change return to pair <enum ACTION,coordonée> with action be rollback ,TRIGGER , RETURN_MENU, HELP etc etc
-Coordonnee* WindowManager::mainLoop(){
-  Coordonnee* click = nullptr;
+pair<Coordonnee*, ACTIONS> WindowManager::mainLoop(){
+  pair<Coordonnee*, ACTIONS> res {nullptr, NONE};
   int trig_x=-1, trig_y=-1;
   Vector2i mousePos = Mouse::getPosition(window);
   Vector2f mouseWorldPos = window.mapPixelToCoords(mousePos);
@@ -110,7 +111,8 @@ Coordonnee* WindowManager::mainLoop(){
     if (event.type == Event::MouseButtonPressed 
 	&& event.mouseButton.button == Mouse::Left 
 	&& centralPane.getGlobalBounds().contains(mouseWorldPos)) {
-      click = new Coordonnee{trig_x, trig_y}; 
+      res.first = new Coordonnee{trig_x, trig_y};
+      res.second = TRIGGER;
     }
   }
         	
@@ -120,10 +122,9 @@ Coordonnee* WindowManager::mainLoop(){
   // les affichages
   for (Drawable * x:scene_generale) window.draw(*x);
   for (Drawable * x:scene_particuliere) window.draw(*x);
-  for (Drawable * x:scene_test) window.draw(*x);
   window.display();
   
-  return click;
+  return res;
 }
 
 //Fonctions qui permette de recupere des textures et de les initialisé
@@ -261,8 +262,5 @@ void WindowManager::initTexturesAndImages(){
   TextureManager& textureManager = TextureManager::getInstance();
 
   // Chargement des textures dans le TextureManager
-
   textureManager.loadTexture("TRANSPARENT", Color::Transparent);
-
-  
 }
