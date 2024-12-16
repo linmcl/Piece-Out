@@ -1,4 +1,5 @@
 #include "./WindowManager.hpp"
+#include "TextureManager.hpp"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Image.hpp>
 #include <SFML/Graphics/Sprite.hpp>
@@ -82,10 +83,14 @@ void WindowManager::setPlateau(string view) {
 
 bool WindowManager::isWindowOpen() { return window.isOpen(); }
 
-void WindowManager::cleanSceanParticuliere() {
+void WindowManager::cleanSceneParticuliere() {
   scene_particuliere.clear();
 }
 
+void WindowManager::cleanSceneGeneral() {
+    for (Drawable * x:scene_generale) delete x;
+    scene_generale.clear();
+}
 
 //TODO Change return to pair <enum ACTION,coordonée> with action be rollback ,TRIGGER , RETURN_MENU, HELP etc etc
 pair<Coordonnee*, ACTIONS> WindowManager::mainLoop(){
@@ -130,126 +135,125 @@ pair<Coordonnee*, ACTIONS> WindowManager::mainLoop(){
 //Fonctions qui permette de recupere des textures et de les initialisé
 
 Texture* WindowManager::charToTexture(char c){
-  TextureManager textureManager = TextureManager::getInstance();
   switch (c) {
   case '0':  {
-    Texture* texture = textureManager.getTexture("RED");
+    Texture* texture = TextureManager::getTexture("RED");
     if(texture == nullptr){
-      textureManager.loadTexture("RED", Color::Red);
-      texture = textureManager.getTexture("RED");
+      TextureManager::loadTexture("RED", Color::Red);
+      texture = TextureManager::getTexture("RED");
     }
     return texture;
   }
   case '1':  {
-    Texture* texture = textureManager.getTexture("BLUE");
+    Texture* texture = TextureManager::getTexture("BLUE");
     if(texture == nullptr){
-      textureManager.loadTexture("BLUE",Color::Blue);
-      texture = textureManager.getTexture("BLUE");
+      TextureManager::loadTexture("BLUE",Color::Blue);
+      texture = TextureManager::getTexture("BLUE");
     }
     return texture;
   }
   case '2':  {
-    Texture* texture = textureManager.getTexture("GREEN");
+    Texture* texture = TextureManager::getTexture("GREEN");
     if(texture == nullptr){
-      textureManager.loadTexture("GREEN",Color::Green);
-      texture = textureManager.getTexture("GREEN");
+      TextureManager::loadTexture("GREEN",Color::Green);
+      texture = TextureManager::getTexture("GREEN");
     }
     return texture;
   }
   case '3':  {
-    Texture* texture = textureManager.getTexture("YELLOW");
+    Texture* texture = TextureManager::getTexture("YELLOW");
     if(texture == nullptr){
-      textureManager.loadTexture("YELLOW", Color::Yellow);
-      texture = textureManager.getTexture("YELLOW");
+      TextureManager::loadTexture("YELLOW", Color::Yellow);
+      texture = TextureManager::getTexture("YELLOW");
     }
     return texture;
   }
   case '4':  {
-    Texture* texture = textureManager.getTexture("ORA");
+    Texture* texture = TextureManager::getTexture("ORA");
     if(texture == nullptr){
-      textureManager.loadTexture("ORA",Color(255, 165, 0));
-      texture = textureManager.getTexture("ORA");
+      TextureManager::loadTexture("ORA",Color(255, 165, 0));
+      texture = TextureManager::getTexture("ORA");
     }
     return texture;
   }
   case '5':  {
-    Texture* texture = textureManager.getTexture("PINK");
+    Texture* texture = TextureManager::getTexture("PINK");
     if(texture == nullptr){
-      textureManager.loadTexture("PINK",Color(255, 192, 203));
-      texture = textureManager.getTexture("PINK");
+      TextureManager::loadTexture("PINK",Color(255, 192, 203));
+      texture = TextureManager::getTexture("PINK");
     }
     return texture;
   }
   case '6':  {
-    Texture* texture = textureManager.getTexture("BRO");
+    Texture* texture = TextureManager::getTexture("BRO");
     if(texture == nullptr){
-      textureManager.loadTexture("BRO", Color(139, 69, 19));
-      texture = textureManager.getTexture("BRO");
+      TextureManager::loadTexture("BRO", Color(139, 69, 19));
+      texture = TextureManager::getTexture("BRO");
     }
     return texture;
   } 
   case 'r':  {
-    Texture* texture = textureManager.getTexture("RED_V");
+    Texture* texture = TextureManager::getTexture("RED_V");
     if(texture == nullptr){
-      textureManager.loadTexture("RED_V", Color(255, 0, 0, V_OPACITY));
-      texture = textureManager.getTexture("RED_V");
+      TextureManager::loadTexture("RED_V", Color(255, 0, 0, V_OPACITY));
+      texture = TextureManager::getTexture("RED_V");
     }
     return texture;
   }
   case 'b':  {
-    Texture* texture = textureManager.getTexture("BLUE_V");
+    Texture* texture = TextureManager::getTexture("BLUE_V");
     if(texture == nullptr){
-      textureManager.loadTexture("BLUE_V", Color(0, 0, 255, V_OPACITY));
-      texture = textureManager.getTexture("BLUE_V");
+      TextureManager::loadTexture("BLUE_V", Color(0, 0, 255, V_OPACITY));
+      texture = TextureManager::getTexture("BLUE_V");
     }
     return texture;
   }
   case 'g':  {
-    Texture* texture = textureManager.getTexture("GREEN_V");
+    Texture* texture = TextureManager::getTexture("GREEN_V");
     if(texture == nullptr){
-      textureManager.loadTexture("GREEN_V", Color(0, 255, 0, V_OPACITY));
-      texture = textureManager.getTexture("GREEN_V");
+      TextureManager::loadTexture("GREEN_V", Color(0, 255, 0, V_OPACITY));
+      texture = TextureManager::getTexture("GREEN_V");
     }
     return texture;
   }
   case 'f':  {
-    Texture* texture = textureManager.getTexture("YELLOW_V");
+    Texture* texture = TextureManager::getTexture("YELLOW_V");
     if(texture == nullptr){
-      textureManager.loadTexture("YELLOW_V", Color(255, 255, 0, V_OPACITY));
-      texture = textureManager.getTexture("YELLOW_V");
+      TextureManager::loadTexture("YELLOW_V", Color(255, 255, 0, V_OPACITY));
+      texture = TextureManager::getTexture("YELLOW_V");
     }
     return texture;
   }
   case 'p':  {
-    Texture* texture = textureManager.getTexture("ORA_V");
+    Texture* texture = TextureManager::getTexture("ORA_V");
     if(texture == nullptr){
-      textureManager.loadTexture("ORA_V", Color(255, 165, 0, V_OPACITY));
-      texture = textureManager.getTexture("ORA_V");
+      TextureManager::loadTexture("ORA_V", Color(255, 165, 0, V_OPACITY));
+      texture = TextureManager::getTexture("ORA_V");
     }
     return texture;
   }
   case 'm':  {
-    Texture* texture = textureManager.getTexture("PINK_V");
+    Texture* texture = TextureManager::getTexture("PINK_V");
     if(texture == nullptr){
-      textureManager.loadTexture("PINK_V",Color(255, 192, 203, V_OPACITY + 25));
-      texture = textureManager.getTexture("PINK_V");
+      TextureManager::loadTexture("PINK_V",Color(255, 192, 203, V_OPACITY + 25));
+      texture = TextureManager::getTexture("PINK_V");
     }
     return texture;
   }
   case 'y':  {
-    Texture* texture = textureManager.getTexture("BRO_V");
+    Texture* texture = TextureManager::getTexture("BRO_V");
     if(texture == nullptr){
-      textureManager.loadTexture("BRO_V", Color(139, 69, 19, V_OPACITY));
-      texture = textureManager.getTexture("BRO_V");
+      TextureManager::loadTexture("BRO_V", Color(139, 69, 19, V_OPACITY));
+      texture = TextureManager::getTexture("BRO_V");
     }
     return texture;
   }
   case '-':  return nullptr;
   case '*':  {
-    Texture* texture = textureManager.getTexture("FOND");
+    Texture* texture = TextureManager::getTexture("FOND");
     if(texture == nullptr){
-      textureManager.loadTexture("FOND", Color(142, 142, 142));
-      texture = textureManager.getTexture("FOND");
+      TextureManager::loadTexture("FOND", Color(142, 142, 142));
+      texture = TextureManager::getTexture("FOND");
     }
     return texture;
   }

@@ -1,18 +1,14 @@
 #ifndef _CONTROLLER
 #define _CONTROLLER
 
-#include "./../mod/Plateau.hpp"
-#include "./../mod/PlateauBuilder.hpp"
-#include "./../mod/PlateauFactory.hpp"
-#include "./../mod/Coordonnee.hpp"
+#include "./../mod/Model.hpp"
 #include "./../gui/WindowManager.hpp"
 #include <array>
 
 
 class Controller {
 private :
-  Plateau *plateau;
-  PlateauBuilder pb;
+  Model model;
 
   WindowManager wm;
 

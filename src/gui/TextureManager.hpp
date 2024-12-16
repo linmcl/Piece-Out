@@ -7,17 +7,18 @@
 
 class TextureManager {
 private:
-    std::map<std::string, sf::Texture*> textures;
-    std::map<std::string, sf::Image> images;
+    static std::map<std::string, sf::Texture*> textures;
 
 public:
   static TextureManager& getInstance();
 
-  sf::Texture* getTexture(const std::string& key);
+  static sf::Texture* getTexture(const std::string& key);
 
-  void loadTexture(const std::string& key, const sf::Color& color, unsigned int width = 28, unsigned int height = 28);
+  static void loadTexture(const std::string& key, const sf::Color& color, unsigned int width = 28, unsigned int height = 28);
 
-  void loadTextureFromFile(const std::string& key, const std::string& filePath);
+  static void loadTextureFromFile(const std::string& key, const std::string& filePath);
+  static void cleanAllLoadedTextures();
+  
 };
 
 #endif

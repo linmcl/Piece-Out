@@ -2,6 +2,10 @@
 #include "WindowManager.hpp"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Texture.hpp>
+#include <string>
+
+std::map<std::string, sf::Texture*> TextureManager::textures;
+
 
 TextureManager& TextureManager::getInstance() {
   static TextureManager instance; // Single instance created on first use
@@ -32,5 +36,11 @@ void TextureManager::loadTextureFromFile(const std::string& key, const std::stri
   sf::Texture texture;
   if (texture.loadFromFile(filePath)) {
     textures[key] = std::move(&texture); // Add the texture to the map
+  }
+}
+
+void TextureManager::cleanAllLoadedTextures(){
+  for (std::pair<std::string, sf::Texture*> t: textures){
+    delete t.second;
   }
 }

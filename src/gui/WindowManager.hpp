@@ -11,7 +11,7 @@
 #include <vector>
 #include "../mod/Coordonnee.hpp"
 #include "TextureManager.hpp"
-#include "Acion.hpp"
+#include "Actions.hpp"
 
 #define MARGIN_LEFT 25
 #define MARGIN_RIGHT 25
@@ -46,10 +46,11 @@ public:
   bool isWindowOpen();
 
   std::pair<Coordonnee*, ACTIONS> mainLoop();
-  void cleanSceanParticuliere();
+  void cleanSceneParticuliere();
 
   static void initTexturesAndImages();
 
+  void cleanSceneGeneral();
 };
 
 #endif

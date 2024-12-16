@@ -4,8 +4,7 @@
 using namespace std;
 
 Controller::Controller(int i) :
-  plateau(PlateauFactory::createPlateau(i)),
-  pb(PlateauBuilder()),
+  model(i),
   wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
      MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
      "Piece OUT"){
@@ -15,7 +14,7 @@ Controller::Controller(int i) :
 bool Controller::trigger(const Coordonnee& c){
   string oldBoard = getViewString();
   cout<<"TRIGGER"<<endl;
-  plateau -> trigger(c);
+  model.triggerBoard(c);
   string newBoard = getViewString();
   cout << newBoard << endl;
   return oldBoard.compare(newBoard);
@@ -36,10 +35,10 @@ char Controller::charSolToCharView(char c) {
 
 
 string  Controller::getViewString() {
-  auto unblocked = plateau -> getUnblocked();
-  auto mapOperateur = plateau -> getMapOperateur();
-  auto map = plateau -> getMap();
-  auto mapSoluce = plateau -> getMapsoluce();
+  auto unblocked = model.getUnblocked();
+  auto mapOperateur = model.getMapOperateur();
+  auto map = model.getMap();
+  auto mapSoluce = model.getMapsoluce();
   
   string plateauSTR = "";
   for (int j = 0; j < Plateau::COL_SIZE; j++)
@@ -81,12 +80,12 @@ void Controller::runJeu(){
     case TRIGGER :
       if(lastAction.first != nullptr){
 	if(trigger(*lastAction.first)){
-	  wm.cleanSceanParticuliere();
+	  wm.cleanSceneParticuliere();
 	  wm.setPlateau(getViewString());
 	}
       }
       break;
-    case ANNULATION :
+    case UNDO:
       break;
     case RETURN_MENU :
       break;
@@ -101,5 +100,6 @@ void Controller::runJeu(){
     
    lastAction = wm.mainLoop();   
   }
+  wm.cleanSceneGeneral();
 }
 
