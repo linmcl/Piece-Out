@@ -2,6 +2,7 @@
 #include "TextureManager.hpp"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Image.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/VertexArray.hpp>
@@ -17,8 +18,8 @@ unsigned int nbPix_y = MARGIN_TOP + MARGIN_BOTTOM + NB_LIGNE * TILE_SIZE;
 
 WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
   : window(VideoMode{x, y}, title),
-    backPane(Vector2f(MARGIN_LEFT+MARGIN_RIGHT+(NB_COL * TILE_SIZE), MARGIN_TOP+MARGIN_BOTTOM+(NB_LIGNE * TILE_SIZE))),
-    centralPane(Vector2f(NB_COL * TILE_SIZE, NB_LIGNE * TILE_SIZE)),
+    backPane(new RectangleShape(Vector2f(MARGIN_LEFT+MARGIN_RIGHT+(NB_COL * TILE_SIZE), MARGIN_TOP+MARGIN_BOTTOM+(NB_LIGNE * TILE_SIZE)))),
+    centralPane(new RectangleShape(Vector2f(NB_COL * TILE_SIZE, NB_LIGNE * TILE_SIZE))),
     scene_generale(),
     scene_particuliere(){
   //Appel pour ajouter creer les differentes textures et images necessaire a l'affichages (une seul fois appeler et creer par objet)
@@ -29,10 +30,10 @@ WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
 
 //Ajoute le cadriallage de fond 
 void WindowManager::initCentralPane() {
-  backPane.setFillColor(Color(242,242,242));
-  backPane.setPosition(0,0);
-  centralPane.setPosition(MARGIN_LEFT,MARGIN_TOP);
-  centralPane.setFillColor(Color(242,242,242));
+  backPane->setFillColor(Color(242,242,242));
+  backPane->setPosition(0,0);
+  centralPane->setPosition(MARGIN_LEFT,MARGIN_TOP);
+  centralPane->setFillColor(Color(242,242,242));
   VertexArray* trame=  new VertexArray(Lines,(NB_COL+1+NB_LIGNE+1)*2); 
   // pour les lignes horizontales
   int n=0;
@@ -47,8 +48,8 @@ void WindowManager::initCentralPane() {
     (*trame)[n].color = Color::Black;
     (*trame)[n++].position = Vector2f(MARGIN_LEFT + i * TILE_SIZE, nbPix_y-MARGIN_BOTTOM);
   }
-  scene_generale.push_back(&backPane);
-  scene_generale.push_back(&centralPane);
+  scene_generale.push_back(backPane);
+  scene_generale.push_back(centralPane);
   scene_generale.push_back(trame);
 }
 
@@ -72,7 +73,7 @@ void WindowManager::setPlateau(string view) {
 	Vector2u textureSize = texture->getSize();
 	sprite->setScale(static_cast<float>(TILE_SIZE) / textureSize.x, 
 			 static_cast<float>(TILE_SIZE) / textureSize.y);
-	sprite->setPosition(centralPane.getPosition()+Vector2f(i*TILE_SIZE,j*TILE_SIZE));
+	sprite->setPosition(centralPane->getPosition()+Vector2f(i*TILE_SIZE,j*TILE_SIZE));
 	scene_particuliere.push_back(sprite);
       }
     }
@@ -100,8 +101,8 @@ pair<Coordonnee*, ACTIONS> WindowManager::mainLoop(){
   Vector2f mouseWorldPos = window.mapPixelToCoords(mousePos);
   string message = "Mouse Position: (" + to_string(int(mouseWorldPos.x)) + ", " +
     to_string(int(mouseWorldPos.y)) + ")";
-  if (centralPane.getGlobalBounds().contains(mouseWorldPos)) {
-    Vector2f topLeft = centralPane.getPosition();
+  if (centralPane->getGlobalBounds().contains(mouseWorldPos)) {
+    Vector2f topLeft = centralPane->getPosition();
     trig_x=(mouseWorldPos.x - topLeft.x)/ TILE_SIZE;
     trig_y=(mouseWorldPos.y - topLeft.y)/ TILE_SIZE;
     message += " case :" + to_string(trig_x) + " ; " + to_string(trig_y);
@@ -115,7 +116,7 @@ pair<Coordonnee*, ACTIONS> WindowManager::mainLoop(){
       window.close();
     if (event.type == Event::MouseButtonPressed 
 	&& event.mouseButton.button == Mouse::Left 
-	&& centralPane.getGlobalBounds().contains(mouseWorldPos)) {
+	&& centralPane->getGlobalBounds().contains(mouseWorldPos)) {
       res.first = new Coordonnee{trig_x, trig_y};
       res.second = TRIGGER;
     }

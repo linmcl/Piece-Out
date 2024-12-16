@@ -26,8 +26,8 @@
 class WindowManager{
 private:
   sf::RenderWindow window;
-  sf::RectangleShape backPane{sf::Vector2f(NB_COL*TILE_SIZE+MARGIN_BOTTOM,NB_LIGNE*TILE_SIZE+MARGIN_BOTTOM)};
-  sf::RectangleShape centralPane{sf::Vector2f(NB_COL*TILE_SIZE,NB_LIGNE*TILE_SIZE)};
+  sf::RectangleShape *backPane;
+  sf::RectangleShape *centralPane;
   std::vector<sf::Drawable*> scene_generale;
   std::vector<sf::Drawable*> scene_particuliere;
   void initCentralPane();

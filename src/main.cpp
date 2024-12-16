@@ -68,13 +68,12 @@ int main(int argc, char const *argv[])
      board->undo();
      std::cout << *board << std::endl;*/
   
-    cout<< "aAA";
     
    
     Controller a{2};
 
     a.runJeu();
-
-    TextureManager::cleanAllLoadedTextures();
+    cout<< "aAA";
+    //TextureManager::cleanAllLoadedTextures();
     return 0;
 }
