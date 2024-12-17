@@ -26,6 +26,8 @@ private:
 public:
 
   PieceBuilder ();
+  //Destructeur
+  ~PieceBuilder();
 
   //Getteurs
   std::vector<Coordonnee> getListeCoord();
@@ -40,13 +42,10 @@ public:
   PieceBuilder& addOperateurRotation(OrientationRotation, Coordonnee pos);
   PieceBuilder& addCoord(Coordonnee pos);
   PieceBuilder& addBlock(Coordonnee pos);
-  PieceBuilder& setCouleurs(Couleur col);
+  PieceBuilder& setCouleur(Couleur col);
   
   //Function To build the shape
   Piece* build();
-
-  //Destructeur
-  ~PieceBuilder();
   
 };
 

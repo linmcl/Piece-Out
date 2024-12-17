@@ -7,13 +7,13 @@ class PlateauFactory
 private:
     /* data */
 public:
+    static Plateau *createPlateau(int);
 
-    static Plateau* createPlateau(int);
-
-    static Plateau* createPlateau1();
-    static Plateau* createPlateau2();
-
+private:
+    static Plateau *createPlateau1();
+    static Plateau *createPlateau2();
+    static Plateau *createPlateau3();
+    static Plateau* createPlateau4();
 };
-
 
 #endif

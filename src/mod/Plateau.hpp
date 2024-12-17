@@ -18,7 +18,7 @@ public:
 private:
     std::vector<Piece *> pieces;
     std::array<std::array<Piece *, ROW_SIZE>, COL_SIZE> map;
-    std::array<std::array<std::string,ROW_SIZE>,COL_SIZE> mapconcrete;
+    std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> mapconcrete;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> mapoperateur;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> mapsoluce;
 
@@ -40,15 +40,16 @@ public:
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_concrete() const;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_soluce() const;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_operateur() const;
-    std::array<std::array<bool,ROW_SIZE>,COL_SIZE> get_unblocked() const; 
+    std::array<std::array<bool, ROW_SIZE>, COL_SIZE> get_unblocked() const;
     /* renvoie un string de map */
     std::string to_string_map() const;
     /* renvoie un string de mapOperator */
     std::string to_string_mapOperator() const;
 
     bool operator==(const Plateau &) const;
+    bool operator<(const Plateau &) const;
 
-public:
+private:
     Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> blocked);
 
     /*modifie unblocked en mettant à jours les coordonée ou c appartient , ne fait rien si impossible */
@@ -84,7 +85,7 @@ public:
     bool majAllMap();
 
     /*met a jour la mapconcrete qui correspond a Piece& (supposé juste) */
-    bool majMapConcreteFromPiece(Piece&  ,const std::vector<Coordonnee>&);
+    bool majMapConcreteFromPiece(Piece &, const std::vector<Coordonnee> &);
     /* met a jour la map en fonctions de pieces (supposé juste) */
     bool majAllMapConcrete();
     /*met a jour la mapOperator qui correspond a Piece& (supposé juste)*/
@@ -108,8 +109,8 @@ public:
 
     /* convertie le string m (supposé un operator) en char correspondant */
     static std::string to_char_mapOperator_value(std::string m);
-
-    static std::string to_char_mapSoluce_value(std::string);
+    /* convertie le string m (supposé un id de piece) en string correpondont (char de type string) */
+    static std::string to_char_mapSoluce_value(std::string m);
 
     /* convertie pieces en un string correspondant a sa mapOperateur */
     static std::string get_mapOperator_from_pieces(std::vector<Piece *> pieces);

@@ -130,20 +130,11 @@ PieceBuilder& PieceBuilder::addOperateurRotation(OrientationRotation opRot ,Coor
 
 bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
   //Verifie si c'est pas un block qui existe pas deja et verifiais si c'est le voisin dun block qui existe
-  // Coordonnee north = pos; north.plus(0, 3);
-  // Coordonnee east = pos; east.plus(3, 0);
-  // Coordonnee west = pos; west.moins(0, 3);
-  // Coordonnee south = pos; south.moins(3, 0);
   for(Coordonnee c : listeCentre){
     if (c == pos) {
       return false;
     }
-    /*if(north == c ||
-       east == c ||
-       west == c ||
-       south == c){
-      return true;
-      }*/
+   
   }
   return true;
 }
@@ -205,7 +196,7 @@ bool PieceBuilder::_addBlock(Coordonnee pos){
   return true;
 }
 
-PieceBuilder& PieceBuilder::setCouleurs(Couleur col){
+PieceBuilder& PieceBuilder::setCouleur(Couleur col){
   if(pieceConcrete == nullptr){
     pieceConcrete = new PieceConcrete();
     lastSource = pieceConcrete;

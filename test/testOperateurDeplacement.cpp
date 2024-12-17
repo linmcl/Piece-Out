@@ -11,8 +11,11 @@
 
 using namespace std;
 
+class testOperateurDeplacement
+{
+public:
 
-int testtriggerDeplacement1(){
+static int testtriggerDeplacement1(){
   //With
   PieceBuilder pb {};
   Piece * p = pb.addOperateurDeplacement(EST, {0,0})
@@ -41,7 +44,7 @@ int testtriggerDeplacement1(){
 
 }
 
-int testtriggerDeplacement2(){
+static int testtriggerDeplacement2(){
   //With
   PieceBuilder pb {};
   Piece * p = pb.addOperateurDeplacement(EST, {0,0})
@@ -67,7 +70,7 @@ int testtriggerDeplacement2(){
 }
 
 
-int testCopieOperateurDeplacement(){
+static int testCopieOperateurDeplacement(){
   
   PieceBuilder pb {};
   Piece * p = pb.addOperateurDeplacement(EST, {0,0})
@@ -110,7 +113,7 @@ int testCopieOperateurDeplacement(){
 }
 
 
-int testAllOperateurDeplacement(){
+static int testAllOperateurDeplacement(){
   int res =0; 
   cout << "testing : testtrigger1";
   if(testtriggerDeplacement1()){
@@ -135,3 +138,5 @@ int testAllOperateurDeplacement(){
   }
   return res; 
 }
+
+};

@@ -11,7 +11,6 @@ PieceOperateur::PieceOperateur(Piece* source,Coordonnee position): source{source
 }
 PieceOperateur::~PieceOperateur() {
 	delete source ; 
-	//std::cout << "Destructeur Operateur" << std::endl;
 };
 
 PieceOperateur::PieceOperateur(const PieceOperateur& x):source{x.source->clone()},position{x.position} {};
@@ -27,7 +26,6 @@ const Coordonnee& PieceOperateur::getPosition() const {
 
 const std::vector<Coordonnee>& PieceOperateur::getCoordinates() const {return source->getCoordinates();}
 bool PieceOperateur::trigger(const Coordonnee & relativePos, Piece &origin) {
-    //std::cout << "PieceOperateur::trigger" << std::endl ; 
 	if (relativePos==position) {
 		origin.accept(*this); 
 		return true ;
@@ -38,7 +36,6 @@ bool PieceOperateur::trigger(const Coordonnee & relativePos, Piece &origin) {
 }
 
 void PieceOperateur::visit(PieceConcrete &p) const { 
-    //std::cout << "PieceOperateur::visit" << std::endl; 
 	for(Coordonnee& x : p.coordinates) mapPosition(x);
 }
 

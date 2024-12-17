@@ -9,7 +9,6 @@
 PieceConcrete::PieceConcrete(std::initializer_list<Coordonnee> liste):coordinates{liste} {};
 PieceConcrete::PieceConcrete(): coordinates({}) {};
 PieceConcrete::~PieceConcrete(){
-    //std::cout << "Destructeur PieceConcrete " << std::endl;
 }
 PieceConcrete::PieceConcrete(const PieceConcrete& x):coordinates{x.coordinates},col{x.col} {}; 
 
@@ -19,12 +18,10 @@ PieceConcrete::PieceConcrete(const PieceConcrete& x):coordinates{x.coordinates},
 const std::vector<Coordonnee>& PieceConcrete::getCoordinates() const { return coordinates; }
 
 bool PieceConcrete::trigger(const Coordonnee & coord, Piece &origin) {
-    //std::cout << "PieceConcrete::trigger" << std::endl; 
     return false; 
 }
 
 void PieceConcrete::accept(const PieceOperateur & v) {
-    //std::cout << "PieceConcrete::accept" << std::endl ; 
     v.visit(*this);
 }
 

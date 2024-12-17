@@ -13,8 +13,11 @@
 
 using namespace std;
 
+class testOperateurSymetrie
+{
+public:
 
-int testtriggerSymetrieNonAction(){
+static int testtriggerSymetrieNonAction(){
   //With
   PieceBuilder pb {};
   Piece *p = pb.addOperateurSymetrie(VERTICALE, {1,1})
@@ -41,7 +44,7 @@ int testtriggerSymetrieNonAction(){
 
 }
 
-int testtriggerSymetrieHorizontalAction(){
+static int testtriggerSymetrieHorizontalAction(){
   //With  
   PieceBuilder pb {};
   Piece *p = pb.addOperateurSymetrie(HORIZONTALE, Coordonnee{4,4})
@@ -83,7 +86,7 @@ int testtriggerSymetrieHorizontalAction(){
 
 
 
-int testtriggerSymetrieVerticalAction(){
+static int testtriggerSymetrieVerticalAction(){
   //With  
   PieceBuilder pb {};
   Piece *p = pb.addOperateurSymetrie(VERTICALE, Coordonnee{4,1})
@@ -124,7 +127,7 @@ int testtriggerSymetrieVerticalAction(){
 }
 
 
-int testAllOperateursymetrie(){
+static int testAllOperateursymetrie(){
   int res =0; 
   cout << "testing : testtriggerSymetrieNonAction";
   if(testtriggerSymetrieNonAction()){
@@ -149,3 +152,6 @@ int testAllOperateursymetrie(){
   }
   return res; 
 }
+
+};
+
