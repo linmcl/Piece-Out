@@ -9,7 +9,11 @@
 
 using namespace std;
 
-int testConstructorPieceOperateur(){
+class testPieceOperateur
+{
+public:
+
+static int testConstructorPieceOperateur(){
     //With
     PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
     Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},EST};
@@ -21,7 +25,7 @@ int testConstructorPieceOperateur(){
     return b  ;
 }
 
-int testTrigger(){
+static int testTrigger(){
     bool b =1;
     PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
     Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},EST};
@@ -48,7 +52,7 @@ int testTrigger(){
     return b ; 
 }
 
-int testAllPieceOperateur(){
+static int testAllPieceOperateur(){
     int res =0; 
     cout << "testing : testGetCoordinates";
     if(testConstructorPieceOperateur()){
@@ -66,3 +70,4 @@ int testAllPieceOperateur(){
     }
     return res; 
 }
+};

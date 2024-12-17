@@ -40,7 +40,7 @@ public:
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_concrete() const;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_soluce() const;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_operateur() const;
-    std::array<std::array<bool,ROW_SIZE>,COL_SIZE> get_unblocked() const; 
+    std::array<std::array<bool,ROW_SIZE>,COL_SIZE> get_unblocked() const ;
     /* renvoie un string de map */
     std::string to_string_map() const;
     /* renvoie un string de mapOperator */
@@ -48,7 +48,7 @@ public:
 
     bool operator==(const Plateau &) const;
 
-public:
+private:
     Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> blocked);
 
     /*modifie unblocked en mettant à jours les coordonée ou c appartient , ne fait rien si impossible */
@@ -108,8 +108,9 @@ public:
 
     /* convertie le string m (supposé un operator) en char correspondant */
     static std::string to_char_mapOperator_value(std::string m);
+    /* convertie le string m (supposé un id de piece) en string correpondont (char de type string) */
+    static std::string to_char_mapSoluce_value(std::string m);
 
-    static std::string to_char_mapSoluce_value(std::string);
 
     /* convertie pieces en un string correspondant a sa mapOperateur */
     static std::string get_mapOperator_from_pieces(std::vector<Piece *> pieces);

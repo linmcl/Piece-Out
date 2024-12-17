@@ -9,7 +9,11 @@
 
 using namespace std;
 
-int testgetCoordinates(){
+class testPieceConcrete
+{
+public:
+
+static int testgetCoordinates(){
     //With
     PieceConcrete * tetris_L = new PieceConcrete({{20, 0}, {0, 1}}) ;
     
@@ -24,7 +28,7 @@ int testgetCoordinates(){
 }
 
 
-int testAllPiece(){
+static int testAllPiece(){
     int res =0; 
     cout << "testing : testGetCoordinates";
     if(testgetCoordinates()){
@@ -35,3 +39,4 @@ int testAllPiece(){
     }
     return res; 
 }
+};

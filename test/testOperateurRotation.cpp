@@ -11,7 +11,11 @@
 
 using namespace std;
 
-int testtriggerRotation1(){
+class testOperateurRotation
+{
+public:
+
+static int testtriggerRotation1(){
   //With
   PieceBuilder pb {};
   Piece *p = pb.addOperateurRotation(HORAIRE, {1,1})
@@ -38,7 +42,7 @@ int testtriggerRotation1(){
 
 }
 
-int testtriggerRotation2(){
+static int testtriggerRotation2(){
   //With  
   PieceBuilder pb {};
   Piece *p = pb.addOperateurRotation(HORAIRE, Coordonnee{4,1})
@@ -81,7 +85,7 @@ int testtriggerRotation2(){
 }
 
 
-int testtriggerRotation3(){
+static int testtriggerRotation3(){
   //With  
   PieceBuilder pb {};
   Piece *p = pb.addOperateurRotation(ANTIHORAIRE, Coordonnee{4,1})
@@ -122,7 +126,7 @@ int testtriggerRotation3(){
 
 
 
-int testAllOperateurRotation(){
+static int testAllOperateurRotation(){
     int res =0; 
     cout << "testing : testtrigger1";
     if(testtriggerRotation1()){
@@ -147,3 +151,5 @@ int testAllOperateurRotation(){
     }
     return res; 
 }
+
+};

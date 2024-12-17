@@ -6,8 +6,11 @@
 
 using namespace std;
 
+class testCoord
+{
+public:
 
-int testGetX() {
+static int testGetX() {
   //With
   Coordonnee a{42, 0};
   
@@ -18,7 +21,7 @@ int testGetX() {
   return b == 42;
 }
 
-int testGetY() {
+static int testGetY() {
   //With
   Coordonnee a{0, 42};
 
@@ -29,7 +32,7 @@ int testGetY() {
   return b == 42;
 }
 
-int testOpPlus() {
+static int testOpPlus() {
   //With
   Coordonnee a{2, 3};
   Coordonnee b{3, 2};
@@ -41,7 +44,7 @@ int testOpPlus() {
   return c.getX() == 5 && c.getY() == 5;
 }
 
-int testOpEq() {
+static int testOpEq() {
   //With
   Coordonnee a{2, 3};
   Coordonnee b{3, 2};
@@ -55,7 +58,7 @@ int testOpEq() {
   return d == 0 && e == 1;
 }
 
-int testOpMoins() {
+static int testOpMoins() {
   //With
   Coordonnee a{2, 3};
   Coordonnee b{3, 2};
@@ -67,7 +70,7 @@ int testOpMoins() {
   return c.getX() == -1 && c.getY() == 1;
 }
 
-int testOpPlusEq() {
+static int testOpPlusEq() {
   //With
   Coordonnee a{2, 3};
   Coordonnee b{3, 2};
@@ -79,7 +82,7 @@ int testOpPlusEq() {
   return a.getX() == 5 && a.getY() == 5;
 }
 
-int testOPMoinsEq() {
+static int testOPMoinsEq() {
   //With
   Coordonnee a{2, 3};
   Coordonnee b{3, 2};
@@ -91,7 +94,7 @@ int testOPMoinsEq() {
   return a.getX() == -1 && a.getY()==1;
 }
 
-int testFoncPlus() {
+static int testFoncPlus() {
   //With
   Coordonnee a{2, 3};
   
@@ -102,7 +105,7 @@ int testFoncPlus() {
   return a.getX() == 5 && a.getY()==5;
 }
 
-int testFoncMoins() {
+static int testFoncMoins() {
   //With
   Coordonnee a{2, 3};
   
@@ -113,7 +116,7 @@ int testFoncMoins() {
   return a.getX() == -1 && a.getY()==1;
 }
 
-int testAllCoord(){
+static int testAllCoord(){
   int res = 0;
   cout << "testing : testGetX";
   if (testGetX()) {
@@ -180,3 +183,5 @@ int testAllCoord(){
   }
   return res;
 }
+
+};

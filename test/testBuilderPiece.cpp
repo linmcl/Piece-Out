@@ -4,7 +4,12 @@
 #define TEST_PIECEBUILDER 7
 using namespace std;
 
-int testAddOpSymRotWithoutBlock (){
+class testBuilderPiece
+{
+
+public:
+
+static int testAddOpSymRotWithoutBlock (){
   //With
   PieceBuilder pBuilder{};
   
@@ -21,7 +26,7 @@ int testAddOpSymRotWithoutBlock (){
   return a;
 }
 
-int testAddOpSymRotOnExistentBlock(){
+static int testAddOpSymRotOnExistentBlock(){
   //With
   PieceBuilder pBuilder{};
   
@@ -40,7 +45,7 @@ int testAddOpSymRotOnExistentBlock(){
   return a;
 }
 
-int testAddOpSymRotBesideExistentBlock(){
+static int testAddOpSymRotBesideExistentBlock(){
   //With
   PieceBuilder pBuilder{};
   
@@ -64,7 +69,7 @@ int testAddOpSymRotBesideExistentBlock(){
   return a;
 }
 
-int testAddDeplacementWithoutBlock(){
+static int testAddDeplacementWithoutBlock(){
   //With
   PieceBuilder pBuilder{};
   
@@ -83,7 +88,7 @@ int testAddDeplacementWithoutBlock(){
   return a;
 }
 
-int testAddDeplacementOnExistentBlock(){
+static int testAddDeplacementOnExistentBlock(){
   //With
   PieceBuilder pBuilder{};
   
@@ -103,7 +108,7 @@ int testAddDeplacementOnExistentBlock(){
   return a;
 }
 
-int testAddMutipleDeplacementOnExistentBlock(){
+static int testAddMutipleDeplacementOnExistentBlock(){
   //With
   PieceBuilder pBuilder{};
   
@@ -125,7 +130,7 @@ int testAddMutipleDeplacementOnExistentBlock(){
   return a;
 }
 
-int testAddOpDeplacementBesideExistentBlock(){
+static int testAddOpDeplacementBesideExistentBlock(){
   //With
   PieceBuilder pBuilder{};
   
@@ -151,7 +156,7 @@ int testAddOpDeplacementBesideExistentBlock(){
   return b;
 }
 
-int testAllPieceBuilder(){
+static int testAllPieceBuilder(){
   int res =0; 
   cout << "testing : testAddOpSymRotWithoutBlock";
   if(testAddOpSymRotWithoutBlock()){
@@ -211,3 +216,7 @@ int testAllPieceBuilder(){
   
   return res;
 }
+
+};
+
+

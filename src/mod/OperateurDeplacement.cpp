@@ -15,13 +15,11 @@ OperateurDeplacement::OperateurDeplacement(const OperateurDeplacement& x):PieceO
 /* fonctions */
 
 void OperateurDeplacement::accept(const PieceOperateur &v) {
-	//std::cout << "OperateurDeplacment::accept(PieceOperateur)" << std::endl ; 
 	v.visit(*this); 
 }
 
 void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
-	//std::cout<< "OperateurDeplacement::mapPosition" << std::endl ;
-  int s = PieceConcrete::size_block;
+  int s = PieceConcrete::BLOCK_SIZE;
   switch (sens) {
   case NORD : pos.plus(0,-s); break;
   case SUD : pos.plus(0,s); break;
@@ -42,19 +40,16 @@ void OperateurDeplacement::mapOperateur(OperateurSymetrie& o)const{
 
 
 void OperateurDeplacement::visit(OperateurDeplacement&x)const{
-    //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
 	  mapPosition(x.position);
 	  mapOperateur(x);
 	  x.source->accept(*this); 
 };
 void OperateurDeplacement::visit(OperateurRotation&x)const{
-    //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
 	  mapPosition(x.position);
 	  mapOperateur(x);
 	  x.source->accept(*this); 
 };
 void OperateurDeplacement::visit(OperateurSymetrie&x )const{
-    //std::cout << "OperateurDeplacement::visite(OperateurDeplacement) " << std::endl;
 	  mapPosition(x.position);
 	  mapOperateur(x);
 	  x.source->accept(*this); 

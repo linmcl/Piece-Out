@@ -22,6 +22,14 @@ PlateauBuilder& PlateauBuilder::setUnblocked(const Coordonnee &c, bool value) {
 
 };
 
+PlateauBuilder &PlateauBuilder::setUnblocked(const std::vector<Coordonnee> coords, bool value){   
+    for(Coordonnee c  : coords ){
+        Plateau::setUnblocked(unblocked,c,value);
+    }
+    return *this;
+}
+
+
 PlateauBuilder& PlateauBuilder::setRowUnblocked(const Coordonnee &c,bool value){
     for(int x = 0; x<Plateau::ROW_SIZE;x++){
         Plateau::setUnblocked(unblocked,{x,c.getY()},value);
