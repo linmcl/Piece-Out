@@ -17,7 +17,7 @@ sf::Texture TextureManager::getTexture(const std::string &key)
   auto it = textures.find(key);
   if (it != textures.end())
   {
-    return it->second; // Return pointer to the texture
+    return it->second; 
   }
   else
   {
@@ -34,7 +34,6 @@ sf::Texture TextureManager::getTexture(const std::string &key)
 void TextureManager::loadTexture(const std::string &key, unsigned int width, unsigned int height)
 {
   // Create a texture and load it from the given image
-
   // TODO
 }
 
@@ -50,8 +49,5 @@ void TextureManager::loadTextureFromFile(const std::string &key, const std::stri
 
 void TextureManager::cleanAllLoadedTextures()
 {
-  //  for (std::pair<std::string, sf::Texture > t : textures)
-  //{
-  // delete t.second;
-  // }
+
 }

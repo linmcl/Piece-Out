@@ -59,8 +59,6 @@ plateaubuilder.o : $(SRC_MOD)/PlateauBuilder.hpp $(SRC_MOD)/PlateauBuilder.cpp $
 plateaufactory.o : $(SRC_MOD)/PlateauFactory.hpp $(SRC_MOD)/PlateauFactory.cpp $(OUT_DIR) plateau.o builder.o
 	$(CPP) -c $(SRC_MOD)/PlateauFactory.cpp -o $(OUT_DIR)/PlateauFactory.o
 
-jeu.o : $(SRC_MOD)/Jeu.hpp $(SRC_MOD)/Jeu.cpp $(OUT_DIR) plateau.o coordonnee.o
-	$(CPP) -c $(SRC_MOD)/Jeu.cpp -o $(OUT_DIR)/Jeu.o 
 
 model : $(SRC_MOD)/Model.hpp $(SRC_MOD)/Model.cpp $(OUT_DIR) plateau.o coordonnee.o
 	$(CPP) -c $(SRC_MOD)/Model.cpp -o $(OUT_DIR)/Model.o 
@@ -69,7 +67,7 @@ view : $(SRC_GUI)/WindowManager.cpp  $(SRC_GUI)/WindowManager.hpp $(SRC_GUI)/Tex
 	$(CPP) -c $(SRC_GUI)/TextureManager.cpp -o $(OUT_DIR)/TextureManager.o
 	$(CPP) -c $(SRC_GUI)/WindowManager.cpp -o $(OUT_DIR)/WindowManager.o
 
-controlleur : $(SRC_CONT)/Controller.hpp $(SRC_CONT)/Controller.cpp jeu.o view jeu.o plateaufactory.o model
+controlleur : $(SRC_CONT)/Controller.hpp $(SRC_CONT)/Controller.cpp view plateaufactory.o model
 	$(CPP) -c $(SRC_CONT)/Controller.cpp -o $(OUT_DIR)/Controller.o 
 
 macos :
