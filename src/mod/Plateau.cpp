@@ -6,16 +6,20 @@
 
 /* fonction d'initialisation */
 
-Plateau::Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : map{}, mapOperateur{}, unblocked{unblocked}, soluce{}, history{} {
-    for(int i =0 ;i<ROW_SIZE;i++){
-        for(int j = 0 ; j<COL_SIZE ; j++){
-            mapOperateur[i][j]= "\0";
-            mapsoluce[i][j]="\0";
+Plateau::Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : map{}, mapconcrete{}, mapoperateur{}, unblocked{unblocked}, soluce{}, history{}
+{
+    for (int i = 0; i < ROW_SIZE; i++)
+    {
+        for (int j = 0; j < COL_SIZE; j++)
+        {
+            mapoperateur[i][j] = "\0";
+            mapsoluce[i][j] = "\0";
+            mapconcrete[i][j] = "\0";
         }
     }
 };
 
-Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapOperateur{other.mapOperateur}, unblocked{other.unblocked}, soluce{}
+Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapconcrete{other.mapconcrete}, mapoperateur{other.mapoperateur}, unblocked{other.unblocked}, soluce{}
 {
     pieces.reserve(other.pieces.size());
     // copie profonde de pieces
@@ -32,7 +36,7 @@ Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapOperateur{other.map
         Piece *tmp = p->clone();
         addSoluce(tmp);
     }
-    
+
     history.reserve(other.history.size());
     for (unsigned i = 0; i < other.history.size(); i++)
     {
@@ -55,6 +59,27 @@ Plateau::~Plateau()
     history.clear();
 }
 
+/*getter*/
+
+std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::get_map_concrete() const
+{
+    return mapconcrete;
+}
+
+std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::get_map_soluce() const
+{
+    return mapsoluce;
+}
+
+std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::get_map_operateur() const
+{
+    return mapoperateur;
+}
+std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::get_unblocked() const
+{
+    return unblocked;
+}
+
 /* fonctions */
 
 bool Plateau::addPiece(Piece *p)
@@ -69,12 +94,13 @@ bool Plateau::addPiece(Piece *p)
     }
     const std::vector<Coordonnee> coords = p->getCoordinates();
     if (!addPiecesfeatInBoard(coords))
-    {   
+    {
         return false;
     }
     pieces.emplace_back(p);
     majMapFromPiece(*p, {});
     majMapOperatorFromPiece(*p, {});
+    majMapConcreteFromPiece(*p, {});
 
     return true;
 }
@@ -88,11 +114,11 @@ bool Plateau::addSoluce(Piece *p)
     const std::vector<Coordonnee> coords = p->getCoordinates();
     if (!addSoluceFeatInBoard(coords))
     {
-        std::cout << "errreerur soluce "<<std::endl;
+        std::cout << "errreerur soluce " << std::endl;
         return false;
     }
     soluce.emplace_back(p);
-    majMapSoluceFromPiece(*p,{});
+    majMapSoluceFromPiece(*p, {});
     return true;
 }
 
@@ -119,8 +145,7 @@ bool Plateau::setSoluce(const std::vector<Coordonnee> skey)
     return true;
 }
 
-
-bool Plateau::addSoluceFeatInBoard(const std::vector<Coordonnee>coords) const
+bool Plateau::addSoluceFeatInBoard(const std::vector<Coordonnee> coords) const
 {
 
     for (const Coordonnee &c : coords)
@@ -129,7 +154,7 @@ bool Plateau::addSoluceFeatInBoard(const std::vector<Coordonnee>coords) const
         {
             return false;
         }
-        if (mapsoluce[c.getX()][c.getY()]!="\0")
+        if (mapsoluce[c.getX()][c.getY()] != "\0")
         {
             return false;
         }
@@ -184,7 +209,10 @@ bool Plateau::is_valid_set_of_pieces(const std::vector<Piece *> &pieces) const
         std::vector<Coordonnee> coords{pieces[i]->getCoordinates()};
         for (const Coordonnee &c : coords)
         {
-            //   std::cout<<c<<std::endl;
+            if (c.getX() < 0 || c.getX() >= ROW_SIZE || c.getY() < 0 || c.getY() >= COL_SIZE)
+            {
+                return false;
+            }
             if (unblocked[c.getX()][c.getY()] == false)
                 return false;
             if (newmap[c.getX()][c.getY()] == true)
@@ -210,10 +238,6 @@ bool Plateau::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unb
             {
                 return false;
             }
-            // if (unblocked[newc.getX() + i][newc.getY() + j] == value)
-            // {
-            //     return false;
-            //}
         }
     }
     for (int i = -1; i < 2; i++)
@@ -243,6 +267,7 @@ bool Plateau::trigger(const Coordonnee &c)
         {
             majMapFromPiece(*p_ptr, previous_coords);
             majMapOperatorFromPiece(*p_ptr, previous_coords);
+            majMapConcreteFromPiece(*p_ptr,previous_coords);
             history.push_back(ptmp);
             return true;
         }
@@ -296,7 +321,6 @@ bool Plateau::majAllMap()
     }
     return true;
 }
-
 bool Plateau::majMapFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoords)
 {
     for (const Coordonnee &c : deleteCoords)
@@ -309,11 +333,35 @@ bool Plateau::majMapFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoo
     }
     return true;
 }
+
+bool Plateau::majAllMapConcrete()
+{
+    clearMapConcrete();
+    for (Piece *p : pieces)
+    {
+        majMapConcreteFromPiece(*p, {});
+    }
+    return true;
+}
+bool Plateau::majMapConcreteFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoords)
+{
+    for (const Coordonnee &c : deleteCoords)
+    {
+        mapconcrete[c.getX()][c.getY()] = "\0";
+    }
+    std::string nval{std::to_string((int)p.getCouleur())};
+    for (const Coordonnee &c : p.getCoordinates())
+    {
+        mapconcrete[c.getX()][c.getY()] = nval;
+    }
+    return true;
+}
+
 bool Plateau::majMapOperatorFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoords)
 {
     for (const Coordonnee &c : deleteCoords)
     {
-        mapOperateur[c.getX()][c.getY()] = "\0";
+        mapoperateur[c.getX()][c.getY()] = "\0";
     }
     PieceOperateur *ptr = dynamic_cast<PieceOperateur *>(&p);
     std::vector<std::pair<Coordonnee, std::string>> vect_ope{};
@@ -322,7 +370,7 @@ bool Plateau::majMapOperatorFromPiece(Piece &p, const std::vector<Coordonnee> &d
         ptr->get_all_operator(vect_ope);
         for (std::pair<Coordonnee, std::string> &p : vect_ope)
         {
-            mapOperateur[p.first.getX()][p.first.getY()] = p.second;
+            mapoperateur[p.first.getX()][p.first.getY()] = to_char_mapOperator_value(p.second);
         }
     }
     return true;
@@ -337,12 +385,13 @@ bool Plateau::majAllMapOperator()
     return true;
 }
 
-bool Plateau::majMapSoluceFromPiece(Piece&p,const std::vector<Coordonnee> & deleteCoords){
-     for (const Coordonnee &c : deleteCoords)
+bool Plateau::majMapSoluceFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoords)
+{
+    for (const Coordonnee &c : deleteCoords)
     {
         mapsoluce[c.getX()][c.getY()] = "\0";
     }
-    std::string nval{ std::to_string((int)p.getCouleur())};
+    std::string nval{to_char_mapSoluce_value(std::to_string((int)p.getCouleur()))};
     for (const Coordonnee &c : p.getCoordinates())
     {
         mapsoluce[c.getX()][c.getY()] = nval;
@@ -358,9 +407,17 @@ bool Plateau::clearMap()
     }
     return true;
 }
+bool Plateau::clearMapConcrete()
+{
+    for (std::array<std::string, COL_SIZE> &row : mapconcrete)
+    {
+        row.fill("\0");
+    }
+    return true;
+}
 bool Plateau::clearMapOperator()
 {
-    for (std::array<std::string, COL_SIZE> &row : mapOperateur)
+    for (std::array<std::string, COL_SIZE> &row : mapoperateur)
     {
         row.fill("\0");
     }
@@ -452,9 +509,9 @@ std::string Plateau::to_string_mapOperator() const
     {
         for (int i = 0; i < ROW_SIZE; i++)
         {
-            if (map[i][j])
+            if (mapoperateur[i][j] != "\0")
             {
-                res += Plateau::to_string_mapOperator_value(mapOperateur[i][j]);
+                res += mapoperateur[i][j];
             }
             else
             {
@@ -465,7 +522,7 @@ std::string Plateau::to_string_mapOperator() const
     }
     return res;
 };
-std::string Plateau::to_string_mapOperator_value(std::string m)
+std::string Plateau::to_char_mapOperator_value(std::string m)
 {
     if (m == "verticale")
     {
@@ -505,6 +562,25 @@ std::string Plateau::to_string_mapOperator_value(std::string m)
     }
 }
 
+std::string Plateau::to_char_mapSoluce_value(std::string c)
+{
+    if (c == "0")
+        return "r";
+    if (c == "1")
+        return "b";
+    if (c == "2")
+        return "g";
+    if (c == "3")
+        return "f";
+    if (c == "4")
+        return "p";
+    if (c == "5")
+        return "m";
+    if (c == "6")
+        return "y";
+    return "?";
+}
+
 std::vector<Piece *> clone_pieces(std::vector<Piece *> pieces)
 {
     std::vector<Piece *> pieces_copy{};
@@ -529,7 +605,7 @@ void delete_pieces(std::vector<Piece *> &pieces)
 bool Plateau::are_pieces_equals(std::vector<Piece *> pieces1, std::vector<Piece *> pieces2)
 {
     std::pair<std::string, std::string> p1{get_maps_from_pieces(pieces1)};
-    std::pair<std::string, std::string> p2{get_maps_from_pieces(pieces1)};
+    std::pair<std::string, std::string> p2{get_maps_from_pieces(pieces2)};
     return (p1.first == p2.first) && (p1.second == p2.second);
 }
 
@@ -575,17 +651,18 @@ std::ostream &operator<<(std::ostream &out, const Plateau &b)
             {
                 res += "*";
             }
-            else if (b.mapOperateur[i][j] != "\0")
+            else if (b.mapoperateur[i][j] != "\0")
             {
-                res += Plateau::to_string_mapOperator_value(b.mapOperateur[i][j]);
+                res += b.mapoperateur[i][j];
             }
-            else if (b.map[i][j])
+            else if (b.mapconcrete[i][j] != "\0")
             {
 
-                res += std::to_string(int(b.map[i][j]->getCouleur()));
+                res += b.mapconcrete[i][j];
             }
-            else if(b.mapsoluce[i][j]!="\0"){
-                res+= "$";
+            else if (b.mapsoluce[i][j] != "\0")
+            {
+                res += b.mapsoluce[i][j];
             }
             else
             {
@@ -597,3 +674,7 @@ std::ostream &operator<<(std::ostream &out, const Plateau &b)
     out << res;
     return out;
 }
+bool Plateau::operator==(const Plateau &p) const
+{
+    return are_pieces_equals(this->pieces, p.pieces);
+};
