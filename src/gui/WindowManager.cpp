@@ -123,7 +123,7 @@ void WindowManager::cleanSceneGeneral()
 // TODO Change return to pair <enum ACTION,coordonée> with action be rollback ,TRIGGER , RETURN_MENU, HELP etc etc
 const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
 {
-  ACTIONS action;
+  ACTIONS action=NONE;
 
   int trig_x = -1, trig_y = -1;
   Vector2i mousePos = Mouse::getPosition(window);
