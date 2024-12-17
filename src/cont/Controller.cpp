@@ -21,12 +21,12 @@ void Controller::runJeu()
   wm.setBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
   while (wm.isWindowOpen())
   {
-    pair<Coordonnee,ACTIONS> lastAction = wm.getUserAction();
+    pair<Coordonnee, ACTIONS> lastAction = wm.getUserAction();
 
     switch (lastAction.second)
     {
     case TRIGGER:
-      if (!(lastAction.first == Coordonnee{-1,-1}))
+      if (!(lastAction.first == Coordonnee{-1, -1}))
       {
         if (trigger(lastAction.first))
         {

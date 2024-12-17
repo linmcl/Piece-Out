@@ -19,7 +19,6 @@ WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
       board_scene(),
       pieces_scene(),
       operators_scene()
-
 {
   // Appel pour ajouter creer les differentes textures et images necessaire a l'affichages (une seul fois appeler et creer par objet)
   // initTexturesAndImages();
@@ -32,7 +31,7 @@ void WindowManager::initGeneralScene()
   centralPane.setPosition(MARGIN_LEFT, MARGIN_TOP);
   centralPane.setFillColor(Color(255, 255, 255));
   sf::RectangleShape backPane(Vector2f(nbPix_x, nbPix_y));
-  backPane.setFillColor(Color(213, 239, 250));
+  backPane.setFillColor(Color(180, 180, 180));
   backPane.setPosition(0, 0);
   sf::RectangleShape toolBar(Vector2f(nbPix_x, MARGIN_TOP / 2));
   toolBar.setFillColor(Color(0, 0, 0));
@@ -224,7 +223,7 @@ sf::Color WindowManager::charToColor(const std::string c)
   case '-':
     return sf::Color::White;
   case '*':
-    return sf::Color(213, 239, 250);
+    return sf::Color(180, 180, 180);
   default:
   {
     return sf::Color(200, 200, 200);

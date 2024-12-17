@@ -5,26 +5,25 @@
 #include "./../gui/WindowManager.hpp"
 #include <array>
 
-
-class Controller {
-private :
+class Controller
+{
+private:
   Model model;
   WindowManager wm;
 
-public :
+public:
   Controller(int i);
-  
-  bool trigger (const Coordonnee& c);
 
-  //Fonctions pour le builder de plateau pas encore implementer (pour la creation de niveau)
+  bool trigger(const Coordonnee &c);
+
+  // Fonctions pour le builder de plateau pas encore implementer (pour la creation de niveau)
   bool PlateauBuildercreatePlateau();
 
   bool PlateauBuilderInit();
-  
+
   // std::string getViewString();
 
   void runJeu();
 };
-
 
 #endif
