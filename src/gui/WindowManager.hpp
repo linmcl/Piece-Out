@@ -13,11 +13,11 @@
 #include "TextureManager.hpp"
 #include "Actions.hpp"
 
-#define MARGIN_LEFT 25
-#define MARGIN_RIGHT 25
-#define MARGIN_TOP 25
-#define MARGIN_BOTTOM 25
-#define TILE_SIZE 28
+#define MARGIN_LEFT 50
+#define MARGIN_RIGHT 50
+#define MARGIN_TOP 150
+#define MARGIN_BOTTOM 100
+#define TILE_SIZE 24
 #define NB_COL 24
 #define NB_LIGNE 24
 
@@ -26,29 +26,31 @@
 class WindowManager{
 private:
   sf::RenderWindow window;
-  sf::RectangleShape backPane{sf::Vector2f(NB_COL*TILE_SIZE+MARGIN_BOTTOM,NB_LIGNE*TILE_SIZE+MARGIN_BOTTOM)};
-  sf::RectangleShape centralPane{sf::Vector2f(NB_COL*TILE_SIZE,NB_LIGNE*TILE_SIZE)};
-  std::vector<sf::Drawable*> scene_generale;
-  std::vector<sf::Drawable*> scene_particuliere;
-  void initCentralPane();
-  sf::Texture* charToTexture(char c);
+  sf::RectangleShape centralPane;
+  std::vector<sf::RectangleShape> general_scene;
+  std::vector<sf::RectangleShape> board_scene;
+  std::vector<sf::RectangleShape> pieces_scene;
+  std::vector<sf::Sprite> operators_scene;
+
+  void initGeneralScene();
+  //sf::Texture* charToTexture(char c);
+  sf::Color charToColor(const std::string c);
+
   
   // Differentes texture initialisé une seul fois pour les reutiliser
   bool textureInit = false;
   
 public:
   WindowManager( unsigned int x,unsigned int y, std::string title);
-  void setPlateau(std::string view);
+void setBoardView(const std::array<std::array<bool, NB_LIGNE>, NB_COL> &unblocked,const std::array<std::array<std::string, NB_LIGNE>, NB_COL>& mapconcrete,const std::array<std::array<std::string, NB_LIGNE>, NB_COL>& operators,const std::array<std::array<std::string, NB_LIGNE>, NB_COL>& soluce);
 
   sf::Window getWindow();
   void setWindowTitle(std::string title);
 
   bool isWindowOpen();
 
-  std::pair<Coordonnee*, ACTIONS> mainLoop();
-  void cleanSceneParticuliere();
-
-  static void initTexturesAndImages();
+  const std::pair<Coordonnee, ACTIONS> getUserAction();
+  void cleanScene();
 
   void cleanSceneGeneral();
 };

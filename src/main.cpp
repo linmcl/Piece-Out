@@ -75,6 +75,6 @@ int main(int argc, char const *argv[])
 
     a.runJeu();
 
-    TextureManager::cleanAllLoadedTextures();
+   // TextureManager::cleanAllLoadedTextures();
     return 0;
 }

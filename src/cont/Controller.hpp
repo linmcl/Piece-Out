@@ -9,11 +9,8 @@
 class Controller {
 private :
   Model model;
-
   WindowManager wm;
 
-  char charSolToCharView(char c);
-  
 public :
   Controller(int i);
   
@@ -24,7 +21,7 @@ public :
 
   bool PlateauBuilderInit();
   
-  std::string getViewString();
+  // std::string getViewString();
 
   void runJeu();
 };

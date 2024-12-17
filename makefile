@@ -7,9 +7,10 @@ SRC_GUI = $(SRC)/gui
 TEST_DIR = test
 
 
+
 main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o plateaubuilder.o plateaufactory.o view model controlleur
 	$(CPP) -lsfml-system -lsfml-graphics -lsfml-window -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o $(OUT_DIR)/WindowManager.o $(OUT_DIR)/TextureManager.o $(OUT_DIR)/Controller.o $(OUT_DIR)/Model.o
-
+	
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
 
@@ -70,6 +71,9 @@ view : $(SRC_GUI)/WindowManager.cpp  $(SRC_GUI)/WindowManager.hpp $(SRC_GUI)/Tex
 
 controlleur : $(SRC_CONT)/Controller.hpp $(SRC_CONT)/Controller.cpp jeu.o view jeu.o plateaufactory.o model
 	$(CPP) -c $(SRC_CONT)/Controller.cpp -o $(OUT_DIR)/Controller.o 
+
+macos :
+	install_name_tool -add_rpath /usr/local/lib main
 
 
 clean : 

@@ -12,13 +12,14 @@ private:
 public:
   Model(int i);
   Model();
+  ~Model();
   Plateau* getPlateau();
   void useFactory(int i);
-  void triggerBoard(const Coordonnee& c);
-  std::array<std::array<Piece *, Plateau::ROW_SIZE>, Plateau::COL_SIZE> getMap();
-  std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> getMapOperateur();
-  std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> getMapsoluce();
-  std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> getUnblocked();
+  bool triggerBoard(const Coordonnee& c);
+  std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> get_map_concrete();
+  std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> get_map_operateur();
+  std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> get_map_soluce();
+  std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> get_unblocked();
   
   
 };
