@@ -9,6 +9,7 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <array>
 #include "../mod/Coordonnee.hpp"
 #include "TextureManager.hpp"
 #include "Actions.hpp"
@@ -29,7 +30,7 @@ private:
   sf::RectangleShape centralPane;
   std::vector<sf::RectangleShape> general_scene;
   std::vector<sf::RectangleShape> board_scene;
-  std::vector<sf::RectangleShape> pieces_scene;
+
   std::vector<sf::Sprite> operators_scene;
 
   void initGeneralScene();

@@ -17,7 +17,6 @@ WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
       centralPane(Vector2f(NB_COL * TILE_SIZE, NB_LIGNE * TILE_SIZE)),
       general_scene(),
       board_scene(),
-      pieces_scene(),
       operators_scene()
 {
   // Appel pour ajouter creer les differentes textures et images necessaire a l'affichages (une seul fois appeler et creer par objet)
@@ -31,7 +30,7 @@ void WindowManager::initGeneralScene()
   centralPane.setPosition(MARGIN_LEFT, MARGIN_TOP);
   centralPane.setFillColor(Color(255, 255, 255));
   sf::RectangleShape backPane(Vector2f(nbPix_x, nbPix_y));
-  backPane.setFillColor(Color(180, 180, 180));
+  backPane.setFillColor(Color(183, 216, 248));
   backPane.setPosition(0, 0);
   sf::RectangleShape toolBar(Vector2f(nbPix_x, MARGIN_TOP / 2));
   toolBar.setFillColor(Color(0, 0, 0));
@@ -49,7 +48,6 @@ void WindowManager::setBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unb
   window.setView(window.getDefaultView());
   board_scene.clear();
   operators_scene.clear();
-  pieces_scene.clear();
 
   for (int j = 0; j < NB_COL; j++)
   {
@@ -71,13 +69,13 @@ void WindowManager::setBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unb
         RectangleShape boardcase(Vector2f(TILE_SIZE, TILE_SIZE));
         boardcase.setPosition(MARGIN_LEFT + i * TILE_SIZE, MARGIN_TOP + j * TILE_SIZE);
         boardcase.setFillColor(charToColor(mapconcrete[i][j]));
-        pieces_scene.push_back(boardcase);
+        board_scene.push_back(boardcase);
         if (operators[i][j] != "\0")
         {
           RectangleShape boardcase(Vector2f(TILE_SIZE, TILE_SIZE));
           boardcase.setPosition(MARGIN_LEFT + i * TILE_SIZE, MARGIN_TOP + j * TILE_SIZE);
           boardcase.setFillColor(charToColor(operators[i][j]));
-          pieces_scene.push_back(boardcase);
+          board_scene.push_back(boardcase);
         }
         continue;
       }
@@ -86,7 +84,7 @@ void WindowManager::setBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unb
         RectangleShape boardcase(Vector2f(TILE_SIZE, TILE_SIZE));
         boardcase.setPosition(MARGIN_LEFT + i * TILE_SIZE, MARGIN_TOP + j * TILE_SIZE);
         boardcase.setFillColor(charToColor(soluce[i][j]));
-        pieces_scene.push_back(boardcase);
+        board_scene.push_back(boardcase);
         continue;
       }
       else
@@ -94,7 +92,7 @@ void WindowManager::setBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unb
         RectangleShape boardcase(Vector2f(TILE_SIZE, TILE_SIZE));
         boardcase.setPosition(MARGIN_LEFT + i * TILE_SIZE, MARGIN_TOP + j * TILE_SIZE);
         boardcase.setFillColor(charToColor("-"));
-        pieces_scene.push_back(boardcase);
+        board_scene.push_back(boardcase);
       }
     }
   }
@@ -102,8 +100,6 @@ void WindowManager::setBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unb
   for (Drawable &x : general_scene)
     window.draw(x);
   for (Drawable &x : board_scene)
-    window.draw(x);
-    for (Drawable &x : pieces_scene)
     window.draw(x);
   for (Drawable &x : operators_scene)
     window.draw(x);
@@ -153,7 +149,6 @@ const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
       action = TRIGGER;
     }
   }
-
   return std::make_pair(Coordonnee{trig_x, trig_y}, action);
 }
 
@@ -223,10 +218,10 @@ sf::Color WindowManager::charToColor(const std::string c)
   case '-':
     return sf::Color::White;
   case '*':
-    return sf::Color(180, 180, 180);
+    return sf::Color(183, 216, 248);
   default:
   {
-    return sf::Color(200, 200, 200);
+    return sf::Color(230, 230, 230);
   }
   }
 }
