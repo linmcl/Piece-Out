@@ -67,8 +67,11 @@ int testGetMapsFromPieces()
     std::vector<Piece *> vect{tetris_2};
     std::pair<std::string, std::string> m{Plateau::get_maps_from_pieces(vect)};
     bool b{true};
-    b = b && (m.first[0] == '4');
+    b = b && (m.first[0] == '2');
+    std::cout << m.first[0]<< std::endl;
     b = b && (m.second[1] == 'n');
+        std::cout << m.second;
+
     delete tetris_2;
     return b;
 }

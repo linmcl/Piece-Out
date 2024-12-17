@@ -509,7 +509,7 @@ std::string Plateau::to_string_mapOperator() const
     {
         for (int i = 0; i < ROW_SIZE; i++)
         {
-            if (map[i][j])
+            if (mapoperateur[i][j] != "\0")
             {
                 res += mapoperateur[i][j];
             }
