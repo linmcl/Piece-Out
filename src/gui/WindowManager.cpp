@@ -144,7 +144,7 @@ const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
     if (event.type == Event::Closed ||
         (event.type == Event::KeyPressed && event.key.code == Keyboard::Escape))
       window.close();
-    if (event.type == Event::MouseButtonPressed && event.mouseButton.button == Mouse::Left && centralPane.getGlobalBounds().contains(mouseWorldPos))
+    if (event.type == Event::MouseButtonReleased && event.mouseButton.button == Mouse::Left && centralPane.getGlobalBounds().contains(mouseWorldPos))
     {
       action = TRIGGER;
     }
