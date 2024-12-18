@@ -2,7 +2,6 @@
 #include <array>
 #include <SFML/Graphics.hpp>
 
-#include "gui/TextureManager.hpp"
 #include "mod/PieceConcrete.hpp"
 #include "mod/OperateurDeplacement.hpp"
 #include "mod/Coordonnee.hpp"
@@ -20,7 +19,7 @@ using namespace sf;
 
 int main(int argc, char const *argv[])
 {
-    Controller a{2};
+    Controller a{4};
     a.runJeu();
     return 0;
 }

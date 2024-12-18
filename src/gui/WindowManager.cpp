@@ -1,10 +1,10 @@
 #include "./WindowManager.hpp"
-#include "TextureManager.hpp"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Image.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/VertexArray.hpp>
+#include <string>
 
 using namespace sf;
 using namespace std;
@@ -72,10 +72,9 @@ void WindowManager::setBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unb
         board_scene.push_back(boardcase);
         if (operators[i][j] != "\0")
         {
-          RectangleShape boardcase(Vector2f(TILE_SIZE, TILE_SIZE));
-          boardcase.setPosition(MARGIN_LEFT + i * TILE_SIZE, MARGIN_TOP + j * TILE_SIZE);
-          boardcase.setFillColor(charToColor(operators[i][j]));
-          board_scene.push_back(boardcase);
+	  Sprite s{};
+	  s = getOperatorSprite(s, getTextureOperator(operators[i][j]), operators[i][j],  i,  j);
+	  operators_scene.push_back(s);
         }
         continue;
       }
@@ -120,7 +119,6 @@ void WindowManager::cleanSceneGeneral()
   general_scene.clear();
 }
 
-// TODO Change return to pair <enum ACTION,coordonée> with action be rollback ,TRIGGER , RETURN_MENU, HELP etc etc
 const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
 {
   ACTIONS action=NONE;
@@ -225,3 +223,79 @@ sf::Color WindowManager::charToColor(const std::string c)
   }
   }
 }
+
+Texture& WindowManager::getTextureOperator(string s){
+  int c = toascii(s[0]);
+  switch (c)
+    {
+    case 'v':
+    case 'h':
+      {
+	return TextureFlyweight::getInstance().getTexture("symetrie");
+      }
+    case 'd':
+    case 'a':
+      {
+	return  TextureFlyweight::getInstance().getTexture("rotation");
+      }
+    case 'n':
+    case 's':
+    case 'e':
+    case 'o':
+      {
+	return  TextureFlyweight::getInstance().getTexture("deplacement");
+      }
+    default:
+      {
+	throw "Operator unkown";
+      }
+    }
+}
+
+	 
+
+Sprite& WindowManager::getOperatorSprite(sf::Sprite& sp, sf::Texture& texture_operator, std::string s, int i, int j){
+  sp.setTexture(texture_operator);
+  Vector2u textureSize = texture_operator.getSize();
+  sp.setScale(static_cast<float>(TILE_SIZE) / textureSize.x, 
+	      static_cast<float>(TILE_SIZE) / textureSize.y);
+  sp.setPosition(Vector2f(MARGIN_LEFT + i * TILE_SIZE
+			  , MARGIN_TOP + j * TILE_SIZE));
+  switch (s[0])
+    {
+    case 'a':
+      {	
+	sp.setScale(- static_cast<float>(TILE_SIZE*1.2) / textureSize.x, 
+		    static_cast<float>(TILE_SIZE*1.2) / textureSize.y);
+	sp.setPosition(Vector2f(MARGIN_LEFT + (i+1) * TILE_SIZE,
+				MARGIN_TOP + (j) * TILE_SIZE));
+	return sp;
+      }
+    case 'n':
+      {
+	sp.setRotation(270);
+	sp.setPosition(Vector2f(MARGIN_LEFT + i * TILE_SIZE
+				, MARGIN_TOP + (j+1) * TILE_SIZE));
+        return sp;
+      }
+    case 'h':
+    case 's':
+      {
+	sp.setRotation(90);
+	sp.setPosition(Vector2f(MARGIN_LEFT + (i+1) * TILE_SIZE
+				, MARGIN_TOP + j * TILE_SIZE));
+	return sp;
+      }
+    case 'o':
+      {	
+	sp.setRotation(180);
+	sp.setPosition(Vector2f(MARGIN_LEFT + (i+1) * TILE_SIZE
+				, MARGIN_TOP + (j+1) * TILE_SIZE));
+	return sp;
+      }
+    default:
+      {
+	return sp;
+      }
+    }
+}          

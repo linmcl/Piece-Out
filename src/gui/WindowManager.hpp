@@ -3,6 +3,7 @@
 
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/Drawable.hpp>
+#include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Window/Window.hpp>
 #include <iostream>
@@ -11,7 +12,7 @@
 #include <vector>
 #include <array>
 #include "../mod/Coordonnee.hpp"
-#include "TextureManager.hpp"
+#include "TextureFlyweight.hpp"
 #include "Actions.hpp"
 
 #define MARGIN_LEFT 50
@@ -34,9 +35,9 @@ private:
   std::vector<sf::Sprite> operators_scene;
 
   void initGeneralScene();
-  //sf::Texture* charToTexture(char c);
   sf::Color charToColor(const std::string c);
-
+  sf::Texture& getTextureOperator( std::string s);
+  sf::Sprite& getOperatorSprite(sf::Sprite& sp, sf::Texture& texture_operator, std::string s, int i, int j);
   
   // Differentes texture initialisé une seul fois pour les reutiliser
   bool textureInit = false;
