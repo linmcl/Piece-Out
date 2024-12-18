@@ -24,26 +24,32 @@
 
 #define V_OPACITY 128
 
-class WindowManager{
+class WindowManager
+{
 private:
   sf::RenderWindow window;
   sf::RectangleShape centralPane;
+  sf::RectangleShape undoButton;
+  sf::RectangleShape helpButton;
+  sf::RectangleShape helpIndicator;
+  sf::Text winText;
+  sf::Text undoText;
+  sf::Text helpText;
   std::vector<sf::RectangleShape> general_scene;
   std::vector<sf::RectangleShape> board_scene;
-
   std::vector<sf::Sprite> operators_scene;
 
   void initGeneralScene();
-  //sf::Texture* charToTexture(char c);
+  void initViewText();
   sf::Color charToColor(const std::string c);
 
-  
-  // Differentes texture initialisé une seul fois pour les reutiliser
-  bool textureInit = false;
-  
 public:
-  WindowManager( unsigned int x,unsigned int y, std::string title);
-void setBoardView(const std::array<std::array<bool, NB_LIGNE>, NB_COL> &unblocked,const std::array<std::array<std::string, NB_LIGNE>, NB_COL>& mapconcrete,const std::array<std::array<std::string, NB_LIGNE>, NB_COL>& operators,const std::array<std::array<std::string, NB_LIGNE>, NB_COL>& soluce);
+  WindowManager(unsigned int x, unsigned int y, std::string title);
+  void drawBoardView(const std::array<std::array<bool, NB_LIGNE>, NB_COL> &unblocked, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &mapconcrete, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &operators, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &soluce);
+  void drawWintext();
+  void drawHelpIndicator(const Coordonnee &c);
+  void clearView();
+  void display();
 
   sf::Window getWindow();
   void setWindowTitle(std::string title);

@@ -36,7 +36,7 @@ public:
     bool trigger(const Coordonnee &);
     /* renvoi true et remet le plateau precedent si celui existe dans history sinon fait rien et renvoi false*/
     bool undo();
-
+    bool historyIsEmpty()const; 
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_concrete() const;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_soluce() const;
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_operateur() const;

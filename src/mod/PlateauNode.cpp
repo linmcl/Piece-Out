@@ -1,6 +1,7 @@
 #include "PlateauNode.hpp"
 #include <iostream>
 #include <tuple>
+#include <vector>
 
 PlateauNode::PlateauNode(const Plateau &value, Node<Plateau> *parentNode) : Node<Plateau>(value, parentNode) {};
 
@@ -167,9 +168,14 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::probabilitySearchSoluce(co
 
 std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plateau &rootValue, const int maxDepth, const bool withUndo)
 {
+    if (rootValue.is_win())
+    {
+            return std::make_pair(true, std::vector<Coordonnee>{});
+    }
+
     PlateauNode *root = new PlateauNode{rootValue}; // Crée la racine
     std::queue<std::tuple<PlateauNode *, int, std::vector<Coordonnee>>> queue{};
-    std::set<Plateau>visited{};
+    std::set<Plateau> visited{};
     queue.push({root, 0, {}});
 
     while (!queue.empty())
@@ -181,13 +187,15 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
             return std::make_pair(false, std::vector<Coordonnee>{});
         }
         queue.pop();
-        if(visited.find(std::get<0>(currentNode)->data)==visited.end() ){
+        if (visited.find(std::get<0>(currentNode)->data) == visited.end())
+        {
             visited.insert(std::get<0>(currentNode)->data);
-        }else{
-            continue ;
+        }
+        else
+        {
+            continue;
         }
         // Obtenir les enfants pour la donnée actuelle
-
 
         std::vector<std::pair<Plateau, Coordonnee>> children{}; //
         for (const Piece *p : std::get<0>(currentNode)->data.pieces)

@@ -1,5 +1,6 @@
-#include "./WindowManager.hpp"
+#include "WindowManager.hpp"
 #include "TextureManager.hpp"
+#include "FontFlyweight.hpp"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Image.hpp>
 #include <SFML/Graphics/Sprite.hpp>
@@ -15,6 +16,12 @@ unsigned int nbPix_y = MARGIN_TOP + MARGIN_BOTTOM + NB_LIGNE * TILE_SIZE;
 WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
     : window(VideoMode{x, y}, title),
       centralPane(Vector2f(NB_COL * TILE_SIZE, NB_LIGNE * TILE_SIZE)),
+      undoButton(Vector2f(75, 75)),
+      helpButton(Vector2f(75, 75)),
+      helpIndicator{},
+      winText{"WIN", FontFlyweight::getInstance().getFont("src/resources/fonts/Minecraft.ttf")},
+      undoText{"<<", FontFlyweight::getInstance().getFont("src/resources/fonts/Minecraft.ttf")},
+      helpText{"?", FontFlyweight::getInstance().getFont("src/resources/fonts/Minecraft.ttf")},
       general_scene(),
       board_scene(),
       operators_scene()
@@ -22,6 +29,7 @@ WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
   // Appel pour ajouter creer les differentes textures et images necessaire a l'affichages (une seul fois appeler et creer par objet)
   // initTexturesAndImages();
   initGeneralScene();
+  initViewText();
 }
 
 // Ajoute le cadriallage de fond
@@ -29,6 +37,11 @@ void WindowManager::initGeneralScene()
 {
   centralPane.setPosition(MARGIN_LEFT, MARGIN_TOP);
   centralPane.setFillColor(Color(255, 255, 255));
+  undoButton.setPosition(nbPix_x * 69 / 100, 0);
+  undoButton.setFillColor(Color::Black);
+  helpButton.setPosition(nbPix_x * 69 / 100 + 120, 0);
+  helpButton.setFillColor(Color::Black);
+
   sf::RectangleShape backPane(Vector2f(nbPix_x, nbPix_y));
   backPane.setFillColor(Color(183, 216, 248));
   backPane.setPosition(0, 0);
@@ -39,16 +52,37 @@ void WindowManager::initGeneralScene()
   general_scene.push_back(backPane);
   general_scene.push_back(centralPane);
   general_scene.push_back(toolBar);
+  general_scene.push_back(undoButton);
+  general_scene.push_back(helpButton);
+}
+void WindowManager::initViewText()
+{
+  winText.setPosition(nbPix_x / 2 - 100, nbPix_y / 2 - 100);
+  winText.setFillColor(Color::Black);
+  winText.setCharacterSize(100);
+  winText.setOutlineThickness(2);
+
+  undoText.setPosition(undoButton.getPosition().x + 10, undoButton.getPosition().y);
+  undoText.setFillColor(Color::White);
+  undoText.setCharacterSize(65);
+  undoText.setOutlineThickness(2);
+
+  helpText.setPosition(helpButton.getPosition().x + 20, helpButton.getPosition().y);
+  helpText.setFillColor(Color::White);
+  helpText.setCharacterSize(63);
+  helpText.setOutlineThickness(2);
 }
 
-void WindowManager::setBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unblocked, const array<array<string, NB_LIGNE>, NB_COL> &mapconcrete, const array<array<string, NB_LIGNE>, NB_COL> &operators, const array<array<string, NB_LIGNE>, NB_COL> &soluce)
+void WindowManager::clearView()
 {
-
   window.clear();
   window.setView(window.getDefaultView());
   board_scene.clear();
   operators_scene.clear();
+}
 
+void WindowManager::drawBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unblocked, const array<array<string, NB_LIGNE>, NB_COL> &mapconcrete, const array<array<string, NB_LIGNE>, NB_COL> &operators, const array<array<string, NB_LIGNE>, NB_COL> &soluce)
+{
   for (int j = 0; j < NB_COL; j++)
   {
     for (int i = 0; i < NB_LIGNE; i++)
@@ -99,11 +133,46 @@ void WindowManager::setBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &unb
   // les affichages
   for (Drawable &x : general_scene)
     window.draw(x);
+  window.draw(undoText);
+  window.draw(helpText);
   for (Drawable &x : board_scene)
     window.draw(x);
   for (Drawable &x : operators_scene)
     window.draw(x);
+}
 
+void WindowManager::drawHelpIndicator(const Coordonnee &c)
+{
+  std::cout << c.to_string() << std::endl;
+  if (c.getX() == -2 && c.getY() == -2)
+    return;
+  if (c.getX() == -1 && c.getY() == -1)
+  {
+    helpIndicator.setSize(Vector2f(undoButton.getSize().x, undoButton.getSize().y-20));
+    helpIndicator.setFillColor(Color::Transparent);
+    helpIndicator.setOutlineThickness(10);
+    helpIndicator.setOutlineColor(Color::Green);
+    helpIndicator.setPosition(undoButton.getPosition().x, undoButton.getPosition().y+10);
+  }
+  else
+  {
+    helpIndicator.setSize(Vector2f(TILE_SIZE, TILE_SIZE));
+    helpIndicator.setFillColor(Color::Green);
+    helpIndicator.setFillColor(Color::Transparent);
+    helpIndicator.setOutlineThickness(3);
+    helpIndicator.setOutlineColor(Color::Black);
+    helpIndicator.setPosition(MARGIN_LEFT + c.getX() * TILE_SIZE, MARGIN_TOP + c.getY() * TILE_SIZE);
+  }
+  window.draw(helpIndicator);
+}
+
+void WindowManager::drawWintext()
+{
+  window.draw(winText);
+}
+
+void WindowManager::display()
+{
   window.display();
 }
 
@@ -123,7 +192,7 @@ void WindowManager::cleanSceneGeneral()
 // TODO Change return to pair <enum ACTION,coordonée> with action be rollback ,TRIGGER , RETURN_MENU, HELP etc etc
 const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
 {
-  ACTIONS action=NONE;
+  ACTIONS action = NONE;
 
   int trig_x = -1, trig_y = -1;
   Vector2i mousePos = Mouse::getPosition(window);
@@ -144,9 +213,20 @@ const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
     if (event.type == Event::Closed ||
         (event.type == Event::KeyPressed && event.key.code == Keyboard::Escape))
       window.close();
-    if (event.type == Event::MouseButtonReleased && event.mouseButton.button == Mouse::Left && centralPane.getGlobalBounds().contains(mouseWorldPos))
+    if (event.type == Event::MouseButtonReleased && event.mouseButton.button == Mouse::Left)
     {
-      action = TRIGGER;
+      if (centralPane.getGlobalBounds().contains(mouseWorldPos))
+      {
+        action = TRIGGER;
+      }
+      else if (undoButton.getGlobalBounds().contains(mouseWorldPos))
+      {
+        action = UNDO;
+      }
+      else if (helpButton.getGlobalBounds().contains(mouseWorldPos))
+      {
+        action = HELP;
+      }
     }
   }
   return std::make_pair(Coordonnee{trig_x, trig_y}, action);

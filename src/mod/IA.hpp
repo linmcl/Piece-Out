@@ -9,15 +9,14 @@
 class IA
 {
 private:
-    std::map<int,std::vector<Coordonnee>> database; 
+    std::map<Plateau,std::vector<Coordonnee>> database; 
     std::vector<Coordonnee> tmp_data; 
 public:
-    ~IA();
+    static IA& getInstance();
+    std::vector<Coordonnee> query_solution(Plateau& board);
 
 private :
     IA();
     IA(const IA&)= delete ;
-    static IA& getInstance();
-    std::pair<bool,std::vector<Coordonnee>> query_solution(const int board_id,Plateau board);
 };
 #endif

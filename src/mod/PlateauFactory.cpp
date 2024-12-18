@@ -168,15 +168,15 @@ Plateau *PlateauFactory::createPlateau4()
         .setCouleur(ROUGE);
     Piece *p1{pb1.build()};
 
-    /* PieceBuilder pb2{};
-     pb2.addBlock({4, 13})
+    PieceBuilder pb2{};
+    pb2.addBlock({4, 13})
 
-         .addOperateurDeplacement(NORD, {7, 10})
-         .addOperateurDeplacement(SUD, {7, 16})
-         .addOperateurRotation(HORAIRE, {7, 13})
-         .setCouleur(VERT);
-     Piece *p2{pb2.build()};
-    */
+        .addOperateurDeplacement(NORD, {7, 10})
+        .addOperateurDeplacement(SUD, {7, 16})
+        .addOperateurRotation(HORAIRE, {7, 13})
+        .setCouleur(VERT);
+    Piece *p2{pb2.build()};
+
     PieceBuilder pb3{};
     pb3.addBlock({13, 16})
         .addBlock({16, 16})
@@ -193,7 +193,7 @@ Plateau *PlateauFactory::createPlateau4()
     p1sol->trigger({10, 7});
 
     bb.addPiece(p1);
-    // bb.addPiece(p2);
+    bb.addPiece(p2);
     bb.addPiece(p3);
     bb.addSoluce(p1sol);
     Plateau *res{bb.build()};

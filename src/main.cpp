@@ -17,10 +17,11 @@
 using namespace std;
 using namespace sf;
 
-
 int main(int argc, char const *argv[])
 {
-    Controller a{2};
+
+   
+    Controller a{3};
     a.runJeu();
     return 0;
 }

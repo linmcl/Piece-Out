@@ -1,4 +1,5 @@
 #include "IA.hpp"
+#include "PlateauNode.hpp"
 
 IA::IA() : database{}, tmp_data{} {};
 
@@ -8,14 +9,11 @@ IA &IA::getInstance()
     return instance;
 }
 
-std::pair<bool, std::vector<Coordonnee>> IA::query_solution(const int board_id, Plateau board)
+std::vector<Coordonnee> IA::query_solution(Plateau& board)
 {
-    if (database.find(board_id) == database.end())
+    if (database.find(board) == database.end())
     {
-        //TODO chercher la solution
+        database[board] = PlateauNode::DijkstraSoluce(board,-1,true).second;
     }
-    else
-    {
-        //sinon retourner la solution si elle existe 
-    }
+    return database[board];
 }

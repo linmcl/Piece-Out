@@ -2,6 +2,8 @@
 #define _PLATEAUNODE
 #include "Node.hpp"
 #include "Plateau.hpp"
+#include <iostream>
+#include <vector>
 class PlateauNode : public Node<Plateau>
 {
 private:

@@ -299,6 +299,7 @@ bool Plateau::undo()
     delete_pieces(pieces);
     clearMap();
     clearMapOperator();
+    clearMapConcrete();
     for (Piece *p : restored)
     {
         addPiece(p);
@@ -306,7 +307,9 @@ bool Plateau::undo()
 
     return true;
 }
-
+bool Plateau::historyIsEmpty() const{
+    return history.empty();
+}
 bool Plateau::is_win() const
 {
     return is_equivalently_include(soluce, pieces);
@@ -676,12 +679,12 @@ std::ostream &operator<<(std::ostream &out, const Plateau &b)
 }
 bool Plateau::operator==(const Plateau &p) const
 {
-    return are_pieces_equals(this->pieces, p.pieces);
+    return are_pieces_equals(this->pieces, p.pieces) && p.unblocked == unblocked;
 };
 
 bool Plateau::operator<(const Plateau &p) const
 {
     std::pair<std::string, std::string> maps1{get_maps_from_pieces(pieces)};
     std::pair<std::string, std::string> maps2{get_maps_from_pieces(p.pieces)};
-    return maps1 < maps2;
+    return std::make_pair(maps1, unblocked) < std::make_pair(maps2, p.unblocked);
 };

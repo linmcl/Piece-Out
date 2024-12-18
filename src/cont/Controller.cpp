@@ -1,4 +1,5 @@
 #include "Controller.hpp"
+#include "../mod/Coordonnee.hpp"
 #include <vector>
 
 using namespace std;
@@ -18,11 +19,11 @@ bool Controller::trigger(const Coordonnee &c)
 
 void Controller::runJeu()
 {
-  wm.setBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
+  wm.drawBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
+  wm.display();
   while (wm.isWindowOpen())
   {
     pair<Coordonnee, ACTIONS> lastAction = wm.getUserAction();
-
     switch (lastAction.second)
     {
     case TRIGGER:
@@ -30,15 +31,44 @@ void Controller::runJeu()
       {
         if (trigger(lastAction.first))
         {
-          wm.setBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
+          wm.clearView();
+          wm.drawBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
+          if (model.isHelpOn())
+          {
+            wm.drawHelpIndicator(model.query_solution());
+          }
+          if (model.isWin())
+          {
+            wm.drawWintext();
+            std::cout << "win " << std::endl;
+          }
+          wm.display();
         }
       }
       break;
     case UNDO:
+      model.undoBoard();
+      wm.clearView();
+      wm.drawBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
+      if (model.isHelpOn())
+      {
+        wm.drawHelpIndicator(model.query_solution());
+      }
+      wm.display();
       break;
     case RETURN_MENU:
       break;
     case HELP:
+      wm.clearView();
+      wm.drawBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
+      if (model.isWin())
+        wm.drawWintext();
+      if (model.switchHelp())
+      {
+        wm.drawHelpIndicator(model.query_solution());
+      };
+      wm.display();
+
       break;
     case NONE:
       break;
@@ -46,5 +76,4 @@ void Controller::runJeu()
       break;
     }
   }
-  wm.cleanSceneGeneral();
 }
