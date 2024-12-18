@@ -13,8 +13,9 @@ private:
     std::vector<Coordonnee> tmp_data; 
 public:
     static IA& getInstance();
-    std::vector<Coordonnee> query_solution(Plateau& board);
+    std::vector<Coordonnee> query_solution(const Plateau& board);
 
+    void load_solution(const Plateau& board,std::vector<Coordonnee> soluce);
 private :
     IA();
     IA(const IA&)= delete ;

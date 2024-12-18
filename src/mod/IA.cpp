@@ -9,11 +9,19 @@ IA &IA::getInstance()
     return instance;
 }
 
-std::vector<Coordonnee> IA::query_solution(Plateau& board)
+std::vector<Coordonnee> IA::query_solution(const Plateau &board)
 {
     if (database.find(board) == database.end())
     {
-        database[board] = PlateauNode::DijkstraSoluce(board,-1,true).second;
+        database[board] = PlateauNode::DijkstraSoluce(board, -1, true).second;
     }
     return database[board];
+}
+
+void IA::load_solution(const Plateau &board, std::vector<Coordonnee> soluce)
+{
+    if (database.find(board) == database.end())
+    {
+        database[board] = soluce;
+    }
 }

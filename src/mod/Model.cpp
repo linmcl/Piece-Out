@@ -25,6 +25,7 @@ bool Model::triggerBoard(const Coordonnee &c)
     if (c == tmp_soluce[0])
     {
       tmp_soluce.erase(tmp_soluce.begin());
+      ia.load_solution(*plateau , tmp_soluce);
     }
     else
     {
