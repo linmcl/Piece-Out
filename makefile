@@ -7,9 +7,8 @@ SRC_GUI = $(SRC)/gui
 TEST_DIR = test
 
 
-
 main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o plateaubuilder.o plateaufactory.o view model controlleur ia.o plateaunode.o node.o
-	$(CPP) -lsfml-system -lsfml-graphics -lsfml-window -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o $(OUT_DIR)/WindowManager.o $(OUT_DIR)/TextureManager.o $(OUT_DIR)/Controller.o $(OUT_DIR)/Model.o $(OUT_DIR)/IA.o $(OUT_DIR)/PlateauNode.o $(OUT_DIR)/FontFlyweight.o
+	$(CPP) -lsfml-system -lsfml-graphics -lsfml-window -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o $(OUT_DIR)/WindowManager.o $(OUT_DIR)/TextureFlyweight.o $(OUT_DIR)/Controller.o $(OUT_DIR)/Model.o $(OUT_DIR)/IA.o $(OUT_DIR)/PlateauNode.o $(OUT_DIR)/FontFlyweight.o
 	
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
@@ -63,8 +62,8 @@ plateaufactory.o : $(SRC_MOD)/PlateauFactory.hpp $(SRC_MOD)/PlateauFactory.cpp $
 model : $(SRC_MOD)/Model.hpp $(SRC_MOD)/Model.cpp $(OUT_DIR) plateau.o coordonnee.o ia.o
 	$(CPP) -c $(SRC_MOD)/Model.cpp -o $(OUT_DIR)/Model.o 
 
-view : $(SRC_GUI)/WindowManager.cpp  $(SRC_GUI)/WindowManager.hpp $(SRC_GUI)/TextureManager.hpp $(SRC_GUI)/TextureManager.cpp $(SRC_GUI)/FontFlyweight.hpp $(SRC_GUI)/FontFlyweight.cpp 
-	$(CPP) -c $(SRC_GUI)/TextureManager.cpp -o $(OUT_DIR)/TextureManager.o
+view : $(SRC_GUI)/WindowManager.cpp  $(SRC_GUI)/WindowManager.hpp $(SRC_GUI)/TextureFlyweight.hpp $(SRC_GUI)/TextureFlyweight.cpp $(SRC_GUI)/FontFlyweight.hpp $(SRC_GUI)/FontFlyweight.cpp 
+	$(CPP) -c $(SRC_GUI)/TextureFlyweight.cpp -o $(OUT_DIR)/TextureFlyweight.o
 	$(CPP) -c $(SRC_GUI)/WindowManager.cpp -o $(OUT_DIR)/WindowManager.o
 	$(CPP) -c $(SRC_GUI)/FontFlyweight.cpp -o $(OUT_DIR)/FontFlyweight.o
 

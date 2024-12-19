@@ -13,7 +13,7 @@ sf::Font &FontFlyweight::getFont(const std::string &filepath)
         textures[filepath] = sf::Font{};
         if (!textures[filepath].loadFromFile(filepath))
         {
-            throw "Erreur Font inexistante dans src/ressources/fonts/";
+            throw "Erreur Font inexistante dans src/gui/ressources/fonts/";
         }
     }
     return textures[filepath];

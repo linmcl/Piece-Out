@@ -11,7 +11,7 @@
 #include <vector>
 #include <array>
 #include "../mod/Coordonnee.hpp"
-#include "TextureManager.hpp"
+#include "TextureFlyweight.hpp"
 #include "Actions.hpp"
 
 #define MARGIN_LEFT 50
@@ -42,6 +42,8 @@ private:
   void initGeneralScene();
   void initViewText();
   sf::Color charToColor(const std::string c);
+  sf::Texture &getTextureOperator(std::string s);
+  sf::Sprite &getOperatorSprite(sf::Sprite &sp, sf::Texture &texture_operator, std::string s, int i, int j);
 
 public:
   WindowManager(unsigned int x, unsigned int y, std::string title);
@@ -50,15 +52,9 @@ public:
   void drawHelpIndicator(const Coordonnee &c);
   void clearView();
   void display();
-
-  sf::Window getWindow();
-  void setWindowTitle(std::string title);
-
   bool isWindowOpen();
-
   const std::pair<Coordonnee, ACTIONS> getUserAction();
   void cleanScene();
-
   void cleanSceneGeneral();
 };
 

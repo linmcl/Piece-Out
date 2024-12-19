@@ -1,5 +1,5 @@
 #include "WindowManager.hpp"
-#include "TextureManager.hpp"
+#include "TextureFlyweight.hpp"
 #include "FontFlyweight.hpp"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Image.hpp>
@@ -19,9 +19,9 @@ WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
       undoButton(Vector2f(75, 75)),
       helpButton(Vector2f(75, 75)),
       helpIndicator{},
-      winText{"WIN", FontFlyweight::getInstance().getFont("src/resources/fonts/Minecraft.ttf")},
-      undoText{"<<", FontFlyweight::getInstance().getFont("src/resources/fonts/Minecraft.ttf")},
-      helpText{"?", FontFlyweight::getInstance().getFont("src/resources/fonts/Minecraft.ttf")},
+      winText{"WIN", FontFlyweight::getInstance().getFont("src/gui/resources/fonts/Minecraft.ttf")},
+      undoText{"<<", FontFlyweight::getInstance().getFont("src/gui/resources/fonts/Minecraft.ttf")},
+      helpText{"?", FontFlyweight::getInstance().getFont("src/gui/resources/fonts/Minecraft.ttf")},
       general_scene(),
       board_scene(),
       operators_scene()
@@ -106,10 +106,12 @@ void WindowManager::drawBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &un
         board_scene.push_back(boardcase);
         if (operators[i][j] != "\0")
         {
-          RectangleShape boardcase(Vector2f(TILE_SIZE, TILE_SIZE));
-          boardcase.setPosition(MARGIN_LEFT + i * TILE_SIZE, MARGIN_TOP + j * TILE_SIZE);
-          boardcase.setFillColor(charToColor(operators[i][j]));
-          board_scene.push_back(boardcase);
+          if (operators[i][j] != "\0")
+          {
+            Sprite s{};
+            s = getOperatorSprite(s, getTextureOperator(operators[i][j]), operators[i][j], i, j);
+            operators_scene.push_back(s);
+          }
         }
         continue;
       }
@@ -143,16 +145,16 @@ void WindowManager::drawBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &un
 
 void WindowManager::drawHelpIndicator(const Coordonnee &c)
 {
-  std::cout << "soluce pos " <<c.to_string() << std::endl;
+  std::cout << "soluce pos " << c.to_string() << std::endl;
   if (c.getX() == -2 && c.getY() == -2)
     return;
   if (c.getX() == -1 && c.getY() == -1)
   {
-    helpIndicator.setSize(Vector2f(undoButton.getSize().x, undoButton.getSize().y-20));
+    helpIndicator.setSize(Vector2f(undoButton.getSize().x, undoButton.getSize().y - 20));
     helpIndicator.setFillColor(Color::Transparent);
     helpIndicator.setOutlineThickness(10);
     helpIndicator.setOutlineColor(Color::Green);
-    helpIndicator.setPosition(undoButton.getPosition().x, undoButton.getPosition().y+10);
+    helpIndicator.setPosition(undoButton.getPosition().x, undoButton.getPosition().y + 10);
   }
   else
   {
@@ -305,3 +307,79 @@ sf::Color WindowManager::charToColor(const std::string c)
   }
   }
 }
+
+Texture& WindowManager::getTextureOperator(string s){
+  int c = toascii(s[0]);
+  switch (c)
+    {
+    case 'v':
+    case 'h':
+      {
+	return TextureFlyweight::getInstance().getTexture("symetrie");
+      }
+    case 'd':
+    case 'a':
+      {
+	return  TextureFlyweight::getInstance().getTexture("rotation");
+      }
+    case 'n':
+    case 's':
+    case 'e':
+    case 'o':
+      {
+	return  TextureFlyweight::getInstance().getTexture("deplacement");
+      }
+    default:
+      {
+	throw "Operator unkown";
+      }
+    }
+}
+
+	 
+
+Sprite& WindowManager::getOperatorSprite(sf::Sprite& sp, sf::Texture& texture_operator, std::string s, int i, int j){
+  sp.setTexture(texture_operator);
+  Vector2u textureSize = texture_operator.getSize();
+  sp.setScale(static_cast<float>(TILE_SIZE) / textureSize.x, 
+	      static_cast<float>(TILE_SIZE) / textureSize.y);
+  sp.setPosition(Vector2f(MARGIN_LEFT + i * TILE_SIZE
+			  , MARGIN_TOP + j * TILE_SIZE));
+  switch (s[0])
+    {
+    case 'a':
+      {	
+	sp.setScale(- static_cast<float>(TILE_SIZE*1.2) / textureSize.x, 
+		    static_cast<float>(TILE_SIZE*1.2) / textureSize.y);
+	sp.setPosition(Vector2f(MARGIN_LEFT + (i+1) * TILE_SIZE,
+				MARGIN_TOP + (j) * TILE_SIZE));
+	return sp;
+      }
+    case 'n':
+      {
+	sp.setRotation(270);
+	sp.setPosition(Vector2f(MARGIN_LEFT + i * TILE_SIZE
+				, MARGIN_TOP + (j+1) * TILE_SIZE));
+        return sp;
+      }
+    case 'h':
+    case 's':
+      {
+	sp.setRotation(90);
+	sp.setPosition(Vector2f(MARGIN_LEFT + (i+1) * TILE_SIZE
+				, MARGIN_TOP + j * TILE_SIZE));
+	return sp;
+      }
+    case 'o':
+      {	
+	sp.setRotation(180);
+	sp.setPosition(Vector2f(MARGIN_LEFT + (i+1) * TILE_SIZE
+				, MARGIN_TOP + (j+1) * TILE_SIZE));
+	return sp;
+      }
+    default:
+      {
+	return sp;
+      }
+    }
+}      
