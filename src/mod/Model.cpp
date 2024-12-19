@@ -25,7 +25,7 @@ bool Model::triggerBoard(const Coordonnee &c)
     if (c == tmp_soluce[0])
     {
       tmp_soluce.erase(tmp_soluce.begin());
-      ia.load_solution(*plateau , tmp_soluce);
+      ia.load_solution(*plateau, tmp_soluce);
     }
     else
     {
@@ -38,8 +38,9 @@ bool Model::triggerBoard(const Coordonnee &c)
 
 bool Model::undoBoard()
 {
+  bool b{plateau->undo()};
   tmp_soluce.clear();
-  return plateau->undo();
+  return b;
 }
 
 bool Model::isWin() const
@@ -82,6 +83,7 @@ Coordonnee Model::query_solution()
   if (tmp_soluce.empty())
   {
     tmp_soluce = ia.query_solution(*plateau);
+    std::cout << "??" << std::endl;
   }
   if (tmp_soluce.empty())
   {

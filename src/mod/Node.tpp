@@ -25,9 +25,10 @@ void Node<T>::addChild(const T &value)
 }
 
 template <typename T>
-void Node<T>::addChild( Node<T> *value)
+bool Node<T>::addChild( Node<T> *value)
 {
     children.emplace_back(value);
+    return true; 
 }
 
 

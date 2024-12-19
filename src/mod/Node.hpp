@@ -23,7 +23,7 @@ struct Node
     // Ajout d'un enfant
     void addChild(const T &value);
 
-    void addChild(Node<T> *value);
+    bool addChild(Node<T> *value);
 
     // Parcours préfixe (Pre-order)
     void preOrderTraversal() const;

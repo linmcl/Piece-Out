@@ -170,7 +170,7 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
 {
     if (rootValue.is_win())
     {
-            return std::make_pair(true, std::vector<Coordonnee>{});
+        return std::make_pair(true, std::vector<Coordonnee>{});
     }
 
     PlateauNode *root = new PlateauNode{rootValue}; // Crée la racine
@@ -187,8 +187,11 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
             return std::make_pair(false, std::vector<Coordonnee>{});
         }
         queue.pop();
-        if (visited.find(std::get<0>(currentNode)->data) == visited.end())
+        if (visited.find(std::get<0>(currentNode)->data) == visited.end() || ((std::get<2>(currentNode).size() > 0 && std::get<2>(currentNode).back() == Coordonnee{-1, -1})))
         {
+            if (std::get<2>(currentNode).size() > 0 && std::get<2>(currentNode)[std::get<2>(currentNode).size() - 1] == Coordonnee{-1, -1})
+            {
+            }
             visited.insert(std::get<0>(currentNode)->data);
         }
         else
@@ -227,6 +230,7 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
         {
             Plateau tmp(std::get<0>(currentNode)->data);
             tmp.undo();
+
             children.push_back({tmp, {-1, -1}});
         }
 
@@ -234,7 +238,7 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
         for (std::pair<Plateau, Coordonnee> &childValue : children)
         {
             PlateauNode *childNode = new PlateauNode{childValue.first, std::get<0>(currentNode)};
-            if (std::get<0>(currentNode)->addChildIfNoAncestorEqual(childNode))
+            if (std::get<0>(currentNode)->addChild(childNode))
             {
                 std::vector<Coordonnee> cp{std::get<2>(currentNode)};
                 cp.push_back(childValue.second);

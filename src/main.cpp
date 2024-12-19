@@ -21,7 +21,7 @@ int main(int argc, char const *argv[])
 {
 
    
-    Controller a{4};
+    Controller a{3};
     a.runJeu();
     return 0;
 }
