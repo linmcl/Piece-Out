@@ -7,9 +7,7 @@ using namespace std;
 Controller::Controller(int i) : model(i),
                                 wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
                                    MARGIN_TOP + MARGIN_LEFT + NB_COL * TILE_SIZE,
-                                   "Piece OUT")
-{
-}
+                                   "Piece OUT") {}
 
 bool Controller::trigger(const Coordonnee &c)
 {
@@ -40,7 +38,6 @@ void Controller::runJeu()
           if (model.isWin())
           {
             wm.drawWintext();
-            std::cout << "win " << std::endl;
           }
           wm.display();
         }
