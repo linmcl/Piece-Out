@@ -78,8 +78,6 @@ node.o : $(SRC_MOD)/Node.hpp $(OUT_DIR)
 	
 plateaunode.o : $(SRC_MOD)/PlateauNode.hpp $(SRC_MOD)/PlateauNode.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/PlateauNode.cpp -o $(OUT_DIR)/PlateauNode.o
-	
-
 
 
 macos :

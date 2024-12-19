@@ -19,7 +19,7 @@ sf::Texture& TextureFlyweight::getTexture(const std::string& key) {
     return it->second; // Return reference to the texture
   } else {
     //the texture what not find will try to load with an image
-    loadTextureFromFile(key, PATH + key + EXSTENSION);
+    loadTextureFromFile(key, TEXTURE_PATH + key + TEXTURE_EXTENSION);
     auto it = TextureFlyweight::textures.find(key);
     if (it != textures.end()) {
       return it->second; // Return reference to the texture

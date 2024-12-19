@@ -26,11 +26,8 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
             return std::make_pair(false, std::vector<Coordonnee>{});
         }
         queue.pop();
-        if (visited.find(std::get<0>(currentNode)->data) == visited.end() || ((std::get<2>(currentNode).size() > 0 && std::get<2>(currentNode).back() == Coordonnee{-1, -1})))
+        if (visited.find(std::get<0>(currentNode)->data) == visited.end() )
         {
-            if (std::get<2>(currentNode).size() > 0 && std::get<2>(currentNode)[std::get<2>(currentNode).size() - 1] == Coordonnee{-1, -1})
-            {
-            }
             visited.insert(std::get<0>(currentNode)->data);
         }
         else

@@ -6,15 +6,15 @@ FontFlyweight &FontFlyweight::getInstance()
     return instance;
 }
 
-sf::Font &FontFlyweight::getFont(const std::string &filepath)
+sf::Font &FontFlyweight::getFont(const std::string &filename)
 {
-    if (textures.find(filepath) == textures.end())
+    if (textures.find(filename) == textures.end())
     {
-        textures[filepath] = sf::Font{};
-        if (!textures[filepath].loadFromFile(filepath))
+        textures[filename] = sf::Font{};
+        if (!textures[filename].loadFromFile(FONT_PATH+filename))
         {
             throw "Erreur Font inexistante dans src/gui/ressources/fonts/";
         }
     }
-    return textures[filepath];
+    return textures[filename];
 }

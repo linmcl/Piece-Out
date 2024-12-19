@@ -3,6 +3,9 @@
 
 #include <SFML/Graphics.hpp>
 #include <iostream>
+
+#define FONT_PATH "src/gui/resources/fonts/"
+
 class FontFlyweight
 {
 private:
@@ -11,7 +14,6 @@ private:
 
 public:
     static FontFlyweight &getInstance();
-
     sf::Font &getFont(const std::string &filepath);
 };
 
