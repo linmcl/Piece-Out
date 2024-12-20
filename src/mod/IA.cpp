@@ -14,8 +14,6 @@ std::vector<Coordonnee> IA::query_solution(const Plateau &board)
     if (database.find(board) == database.end())
     {
         database[board] = PlateauNode::DijkstraSoluce(board, -1, true).second;
-        std::cout << board ;
-        std::cout << " "<<database[board].size();
     }
     return database[board];
 }

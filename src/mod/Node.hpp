@@ -21,7 +21,7 @@ struct Node
     virtual ~Node();
 
     // Ajout d'un enfant
-    void addChild(const T &value);
+    bool addChild(const T &value);
 
     bool addChild(Node<T> *value);
 
@@ -47,7 +47,6 @@ struct Node
 
     // recherche BFS
     const Node<T> *breadthFirstSearch(std::function<bool(const T &)> predicate) const;
-
 
     // Affichage pour débogage
     void print() const;

@@ -20,7 +20,7 @@ int main(int argc, char const *argv[])
 {
 
    
-    Controller a{4};
+    Controller a{2};
     a.runJeu();
     return 0;
 }

@@ -114,7 +114,6 @@ bool Plateau::addSoluce(Piece *p)
     const std::vector<Coordonnee> coords = p->getCoordinates();
     if (!addSoluceFeatInBoard(coords))
     {
-        std::cout << "errreerur soluce " << std::endl;
         return false;
     }
     soluce.emplace_back(p);
@@ -459,7 +458,7 @@ std::string Plateau::get_map_from_pieces(std::vector<Piece *> pieces)
     for (Piece *piece : pieces_copy)
     {
         if (!tmp_p.addPiece(piece))
-            std::cout << "echec d'ajout" << std::endl; // bizarre si ca affiche et cela remettrait toute mon existence en question
+            std::cout << "echec d'ajout" << std::endl; // bizarre si affiche, cela remettrait toute mon existence en question
     }
     std::string map{tmp_p.to_string_map()};
     return map;

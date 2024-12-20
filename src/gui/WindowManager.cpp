@@ -145,7 +145,6 @@ void WindowManager::drawBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &un
 
 void WindowManager::drawHelpIndicator(const Coordonnee &c)
 {
-  std::cout << "soluce pos " << c.to_string() << std::endl;
   if (c.getX() == -2 && c.getY() == -2)
     return;
   if (c.getX() == -1 && c.getY() == -1)

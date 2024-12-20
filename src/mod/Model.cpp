@@ -83,7 +83,6 @@ Coordonnee Model::query_solution()
   if (tmp_soluce.empty())
   {
     tmp_soluce = ia.query_solution(*plateau);
-    std::cout << "??" << std::endl;
   }
   if (tmp_soluce.empty())
   {

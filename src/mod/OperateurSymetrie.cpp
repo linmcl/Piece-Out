@@ -18,7 +18,6 @@ OperateurSymetrie::OperateurSymetrie(const OperateurSymetrie &x)
 /* fonctions */
 
 void OperateurSymetrie::accept(const PieceOperateur &v) {
-//	std::cout << "OperateurSymetrie::accept(PieceOperateur)" << std::endl ; 
 	v.visit(*this); 
 }
 
@@ -41,7 +40,6 @@ void OperateurSymetrie::mapOperateur(OperateurSymetrie& o)const{
 }
 
 void OperateurSymetrie::mapPosition(Coordonnee & pos) const {
-	//std::cout<< "OperateurRotation::mapPosition" << std::endl ; 
     Coordonnee centre{position}; 
     Coordonnee pivot{position};
     int distX = pos.getX() - pivot.getX();

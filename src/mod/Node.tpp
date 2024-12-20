@@ -19,16 +19,17 @@ Node<T>::~Node()
 
 // Ajout d'un enfant au nœud
 template <typename T>
-void Node<T>::addChild(const T &value)
+bool Node<T>::addChild(const T &value)
 {
     children.emplace_back(new Node<T>{value, this});
+    return true ;
 }
 
 template <typename T>
 bool Node<T>::addChild( Node<T> *value)
 {
     children.emplace_back(value);
-    return true; 
+    return true;
 }
 
 
@@ -129,7 +130,6 @@ bool Node<T>::hasAncestorEqual(const T &value) const
     const Node<T> *current = this;
     while (current)
     {
-  //      std::cout << current->data << " "<< value<< " "<< (current->data==value) << std::endl;
         if (current->data == value)
         {   
             return true; // Un ancêtre égal a été trouvé
@@ -209,7 +209,6 @@ Node<T>* createTree(
             }
             else{
                 delete childNode; 
-            //    std::cout << "wow delete ??? "<<std::endl; 
             }
         }
     }

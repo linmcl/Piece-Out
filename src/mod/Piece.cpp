@@ -12,7 +12,6 @@ Piece::~Piece() {
 /* fonctions */
 
 bool Piece::trigger(const Coordonnee & coord ) { 
-    //std::cout <<"Piece::trigger" << std::endl; 
     return trigger(coord, *this);
 }
 
