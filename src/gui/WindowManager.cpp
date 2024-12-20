@@ -190,7 +190,6 @@ void WindowManager::cleanSceneGeneral()
   general_scene.clear();
 }
 
-// TODO Change return to pair <enum ACTION,coordonée> with action be rollback ,TRIGGER , RETURN_MENU, HELP etc etc
 const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
 {
   ACTIONS action = NONE;
