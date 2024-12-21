@@ -17,6 +17,7 @@ bool Controller::trigger(const Coordonnee &c)
 
 void Controller::runJeu()
 {
+  IA::getInstance().clear_tmp_data();
   wm.drawBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
   wm.display();
   while (wm.isWindowOpen())

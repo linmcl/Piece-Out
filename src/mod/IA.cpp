@@ -18,10 +18,15 @@ std::vector<Coordonnee> IA::query_solution(const Plateau &board)
     return database[board];
 }
 
-void IA::load_solution(const Plateau &board,const std::vector<Coordonnee>& soluce)
+void IA::load_solution(const Plateau &board, const std::vector<Coordonnee> &soluce)
 {
     if (database.find(board) == database.end())
     {
-        database[board] = std::vector<Coordonnee> {soluce};
+        database[board] = std::vector<Coordonnee>{soluce};
     }
+}
+
+void IA::clear_tmp_data()
+{
+    tmp_data.clear();
 }
