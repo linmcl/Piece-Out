@@ -28,21 +28,21 @@ public:
   PieceBuilder ();
   //Destructeur
   ~PieceBuilder();
+  PieceBuilder(const PieceBuilder& ) = delete ; 
 
   //Getteurs
-  std::vector<Coordonnee> getListeCoord();
-  std::vector<Coordonnee> getListeCoordOp();
-  std::vector<Coordonnee> getListeCentre();
-  Piece* getLastSource();
-  PieceConcrete* getPieceConcrete();
+  const std::vector<Coordonnee> getListeCoord();
+  const std::vector<Coordonnee> getListeCoordOp();
+  const std::vector<Coordonnee> getListeCentre();
+  const Piece* getLastSource();
+  const PieceConcrete* getPieceConcrete();
 
   //Function to add "Blocks" to the shape
-  PieceBuilder& addOperateurDeplacement(OrientationDeplacement, Coordonnee pos);
-  PieceBuilder& addOperateurSymetrie(OrientationSymetrie, Coordonnee pos);
-  PieceBuilder& addOperateurRotation(OrientationRotation, Coordonnee pos);
-  PieceBuilder& addCoord(Coordonnee pos);
-  PieceBuilder& addBlock(Coordonnee pos);
-  PieceBuilder& setCouleur(Couleur col);
+  PieceBuilder& addOperateurDeplacement(const OrientationDeplacement&,const Coordonnee& pos);
+  PieceBuilder& addOperateurSymetrie(const OrientationSymetrie&,const Coordonnee& pos);
+  PieceBuilder& addOperateurRotation(const OrientationRotation&,const Coordonnee& pos);
+  PieceBuilder& addBlock(const Coordonnee& pos);
+  PieceBuilder& setCouleur(const Couleur col);
   
   //Function To build the shape
   Piece* build();

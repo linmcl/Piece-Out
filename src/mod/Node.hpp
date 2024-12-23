@@ -11,6 +11,7 @@
 template <typename T>
 struct Node
 {
+public :
     T data;                          // Donnée contenue dans le nœud
     std::vector<Node<T> *> children; // Liste des enfants
     Node<T> *parent = nullptr;       // Pointeur vers le parent

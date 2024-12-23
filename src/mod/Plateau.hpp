@@ -53,7 +53,7 @@ private:
     Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> blocked);
 
     /*modifie unblocked en mettant à jours les coordonée ou c appartient , ne fait rien si impossible */
-    static bool setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c, bool value);
+    static bool setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c,const bool value);
 
     /*ajoute la piece a soluce et vefifie que celle ci est correcte */
     bool addSoluce(Piece *);
@@ -85,15 +85,15 @@ private:
     bool majAllMap();
 
     /*met a jour la mapconcrete qui correspond a Piece& (supposé juste) */
-    bool majMapConcreteFromPiece(Piece &, const std::vector<Coordonnee> &);
+    bool majMapConcreteFromPiece(const Piece &, const std::vector<Coordonnee> &);
     /* met a jour la map en fonctions de pieces (supposé juste) */
     bool majAllMapConcrete();
     /*met a jour la mapOperator qui correspond a Piece& (supposé juste)*/
-    bool majMapOperatorFromPiece(Piece &, const std::vector<Coordonnee> &);
+    bool majMapOperatorFromPiece( Piece &, const std::vector<Coordonnee> &);
     /*met a jour la mapOperateur en fonctions de pieces (supposé juste) */
     bool majAllMapOperator();
 
-    bool majMapSoluceFromPiece(Piece &, const std::vector<Coordonnee> &);
+    bool majMapSoluceFromPiece(const Piece &, const std::vector<Coordonnee> &);
 
     /* efface complement les données de map a nullptr */
     bool clearMap();
@@ -103,19 +103,19 @@ private:
     bool clearMapConcrete();
 
     /* renvoie true si l'ensemble des pieces1 est equivalent a l'ensemble de pieces2 (equivalent == possède les meme pieces concrete avec permutation pres de leurs coords) */
-    static bool are_pieces_equivalent(std::vector<Piece *> pieces1, std::vector<Piece *> piece2);
+    static bool are_pieces_equivalent(const std::vector<Piece *>& pieces1,const  std::vector<Piece *>& piece2);
     /* renvoie true si l'ensemble des pieces1 est egaux a l'ensemble de pieces2 (egale == possède les meme pieces concrete avec permutation pres et les meme operateur au meme coordonée)*/
-    static bool are_pieces_equals(std::vector<Piece *> pieces1, std::vector<Piece *> piece2);
+    static bool are_pieces_equals(const std::vector<Piece *>& pieces1,const std::vector<Piece *>& piece2);
 
     /* convertie le string m (supposé un operator) en char correspondant */
-    static std::string to_char_mapOperator_value(std::string m);
+    static std::string to_char_mapOperator_value(const std::string m);
     /* convertie le string m (supposé un id de piece) en string correpondont (char de type string) */
-    static std::string to_char_mapSoluce_value(std::string m);
+    static std::string to_char_mapSoluce_value(const std::string m);
 
     /* convertie pieces en un string correspondant a sa mapOperateur */
-    static std::string get_mapOperator_from_pieces(std::vector<Piece *> pieces);
+    static std::string get_mapOperator_from_pieces(const std::vector<Piece *>& pieces);
     /* convertie pieces en un string correspondant a sa map*/
-    static std::string get_map_from_pieces(std::vector<Piece *> pieces);
+    static std::string get_map_from_pieces(const std::vector<Piece *>& pieces);
     /* return une pair de string contenant le string map et mapOperateur de pieces */
     static std::pair<std::string, std::string> get_maps_from_pieces(std::vector<Piece *> pieces);
 

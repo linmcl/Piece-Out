@@ -1,7 +1,7 @@
 #include "IA.hpp"
 #include "PlateauNode.hpp"
 
-IA::IA() : database{}, tmp_data{} {};
+IA::IA() : database{} {};
 
 IA &IA::getInstance()
 {
@@ -26,7 +26,3 @@ void IA::load_solution(const Plateau &board, const std::vector<Coordonnee> &solu
     }
 }
 
-void IA::clear_tmp_data()
-{
-    tmp_data.clear();
-}

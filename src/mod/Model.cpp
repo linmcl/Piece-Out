@@ -5,14 +5,13 @@
 
 using namespace std;
 
-Model::Model(int i) : plateau(PlateauFactory::createPlateau(i)), ia{IA::getInstance()}, helpOn{false} {}
+Model::Model(int i) : plateau(PlateauFactory::createPlateau(i)), ia{IA::getInstance()},tmp_soluce{}, helpOn{false} {}
 
 Model::~Model()
 {
   delete plateau;
 }
 
-Plateau *Model::getPlateau() { return plateau; }
 
 void Model::useFactory(int i) { plateau = PlateauFactory::createPlateau(i); }
 
@@ -80,7 +79,7 @@ array<array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Model::get_unblocked()
 
 Coordonnee Model::query_solution()
 {
-  if (tmp_soluce.empty())
+  if (tmp_soluce.empty() && plateau!= nullptr)
   {
     tmp_soluce = ia.query_solution(*plateau);
   }
