@@ -14,6 +14,7 @@ private:
   std::vector<Coordonnee> tmp_soluce; 
   bool helpOn;
 public:
+  Model();
   Model(int i);
   ~Model();
   Model(const Model& ) =delete ; 
@@ -30,6 +31,8 @@ public:
   std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> get_unblocked();  
 
   Coordonnee query_solution();
+
+  void setLevel(int i);
 
 
 };

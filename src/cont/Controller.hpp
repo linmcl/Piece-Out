@@ -12,7 +12,7 @@ private:
   WindowManager wm;
 
 public:
-  Controller(int i);
+  Controller();
   // Fonctions pour le builder de plateau pas encore implementer (pour la creation de niveau)
   bool PlateauBuildercreatePlateau();
   bool PlateauBuilderInit();
