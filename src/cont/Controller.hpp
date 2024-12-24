@@ -19,8 +19,11 @@ public:
 
   void runJeu();
 
+  void mainMenu();
+  
 private : 
   bool trigger(const Coordonnee &c);
+
 
 };
 

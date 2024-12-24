@@ -1,5 +1,7 @@
 #include "Controller.hpp"
 #include "../mod/Coordonnee.hpp"
+#include <iostream>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -13,6 +15,16 @@ bool Controller::trigger(const Coordonnee &c)
 {
   cout << "TRIGGER" << endl;
   return model.triggerBoard(c);
+}
+
+void Controller::mainMenu(){
+  string cmdIn = "";
+  while (true) {
+    cout << "Quelle cmd : ";
+    cin >> cmdIn;
+    cout<< "we hade ;" << cmdIn << endl;
+    
+  }
 }
 
 void Controller::runJeu()
