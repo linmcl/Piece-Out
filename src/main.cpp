@@ -21,8 +21,8 @@ int main(int argc, char const *argv[])
   cout << "Piece out" <<endl;
   cout << "menu terminal" << endl;
    
-    Controller a{};
-    a.mainMenu();
-    //a.runJeu();
+    Controller a{5};
+    //a.mainMenu();
+    a.runJeu();
     return 0;
 }

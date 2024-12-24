@@ -178,7 +178,6 @@ void WindowManager::drawWintext()
 
 void WindowManager::display()
 {
-  window.create()
   window.display();
 }
 

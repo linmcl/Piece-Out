@@ -9,14 +9,17 @@
 
 using namespace std;
 
-Controller::Controller() : model(),
-                                wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
-                                   MARGIN_TOP + MARGIN_LEFT + NB_COL * TILE_SIZE,
-                                   "Piece OUT") {}
+Controller::Controller()
+    : model(), wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
+                  MARGIN_TOP + MARGIN_LEFT + NB_COL * TILE_SIZE, "Piece OUT") {}
+
+Controller::Controller(int i)
+  : model(i), wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
+		MARGIN_TOP + MARGIN_LEFT + NB_COL * TILE_SIZE, "Piece OUT") {}
 
 bool Controller::trigger(const Coordonnee &c)
 {
-  //cout << "TRIGGER" << endl;
+  cout << "TRIGGER at "<< c << endl;
   return model.triggerBoard(c);
 }
 
