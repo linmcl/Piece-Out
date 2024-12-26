@@ -345,7 +345,7 @@ bool Plateau::majAllMapConcrete()
     }
     return true;
 }
-bool Plateau::majMapConcreteFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoords)
+bool Plateau::majMapConcreteFromPiece(const Piece &p, const std::vector<Coordonnee> &deleteCoords)
 {
     for (const Coordonnee &c : deleteCoords)
     {
@@ -387,7 +387,7 @@ bool Plateau::majAllMapOperator()
     return true;
 }
 
-bool Plateau::majMapSoluceFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoords)
+bool Plateau::majMapSoluceFromPiece(const Piece &p, const std::vector<Coordonnee> &deleteCoords)
 {
     for (const Coordonnee &c : deleteCoords)
     {
@@ -426,7 +426,7 @@ bool Plateau::clearMapOperator()
     return true;
 }
 
-std::string Plateau::get_mapOperator_from_pieces(std::vector<Piece *> pieces)
+std::string Plateau::get_mapOperator_from_pieces(const std::vector<Piece *>& pieces)
 {
     // copie profonde de pieces
     std::vector<Piece *> pieces_copy{clone_pieces(pieces)};
@@ -444,7 +444,7 @@ std::string Plateau::get_mapOperator_from_pieces(std::vector<Piece *> pieces)
     std::string map{tmp_p.to_string_mapOperator()};
     return map;
 }
-std::string Plateau::get_map_from_pieces(std::vector<Piece *> pieces)
+std::string Plateau::get_map_from_pieces(const std::vector<Piece *>& pieces)
 {
     // copie profonde de pieces
     std::vector<Piece *> pieces_copy{clone_pieces(pieces)};
@@ -604,14 +604,14 @@ void delete_pieces(std::vector<Piece *> &pieces)
     pieces.clear();
 }
 
-bool Plateau::are_pieces_equals(std::vector<Piece *> pieces1, std::vector<Piece *> pieces2)
+bool Plateau::are_pieces_equals(const std::vector<Piece *>& pieces1,const  std::vector<Piece *>& pieces2)
 {
     std::pair<std::string, std::string> p1{get_maps_from_pieces(pieces1)};
     std::pair<std::string, std::string> p2{get_maps_from_pieces(pieces2)};
     return (p1.first == p2.first) && (p1.second == p2.second);
 }
 
-bool Plateau::are_pieces_equivalent(std::vector<Piece *> pieces1, std::vector<Piece *> pieces2)
+bool Plateau::are_pieces_equivalent(const std::vector<Piece *>& pieces1,const std::vector<Piece *>& pieces2)
 {
     const std::string p1{get_map_from_pieces(pieces1)};
     const std::string p2{get_map_from_pieces(pieces2)};

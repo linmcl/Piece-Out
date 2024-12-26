@@ -16,7 +16,7 @@ private:
 public:
   Model(int i);
   ~Model();
-  Plateau* getPlateau();
+  Model(const Model& ) =delete ; 
   void useFactory(int i);
   bool triggerBoard(const Coordonnee& c);
   bool undoBoard();

@@ -25,7 +25,7 @@ void PieceConcrete::accept(const PieceOperateur & v) {
     v.visit(*this);
 }
 
-void PieceConcrete::addCoord(Coordonnee coord) { coordinates.push_back(coord); }
+void PieceConcrete::addCoord(const Coordonnee& coord) { coordinates.push_back(coord); }
 
 void PieceConcrete::addCoords(std::initializer_list<Coordonnee> liste){
   for(Coordonnee c: liste){
@@ -33,7 +33,7 @@ void PieceConcrete::addCoords(std::initializer_list<Coordonnee> liste){
   }
 }
 
-void PieceConcrete::setCouleur(Couleur c) { this->col = c; }
+void PieceConcrete::setCouleur(const Couleur& c) { this->col = c; }
 
 Couleur PieceConcrete::getCouleur() const { return col; }
 

@@ -7,7 +7,7 @@ class PlateauFactory
 private:
     /* data */
 public:
-    static Plateau *createPlateau(int);
+    static Plateau *createPlateau(const int);
 
 private:
     static Plateau *createPlateau1();

@@ -40,7 +40,12 @@ private :
 
 	/*apply an action on Coordonnee */
 	virtual void mapPosition(Coordonnee &) const =0; 
-	
+
+	virtual void mapOperateur(OperateurDeplacement &) const = 0;
+	virtual void mapOperateur(OperateurRotation &) const = 0;
+	virtual void mapOperateur(OperateurSymetrie &) const = 0 ;
+
+
 	virtual void visit(PieceConcrete &p) const;
 	virtual void visit(OperateurDeplacement&)const=0;
 	virtual void visit(OperateurRotation&)const=0;

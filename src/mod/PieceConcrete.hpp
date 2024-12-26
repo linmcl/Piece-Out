@@ -32,9 +32,9 @@ private:
 	PieceConcrete();
 	PieceConcrete(const PieceConcrete &);
 
-	void addCoord(Coordonnee coord);
+	void addCoord(const Coordonnee& coord);
 	void addCoords(std::initializer_list<Coordonnee> liste);
-	void setCouleur(Couleur c);
+	void setCouleur(const Couleur& c);
 	virtual Couleur getCouleur() const;
 
 	bool trigger(const Coordonnee &coord, Piece &origin);
