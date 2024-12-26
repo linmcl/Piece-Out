@@ -168,10 +168,6 @@ void WindowManager::drawHelpIndicator(const Coordonnee &c)
   window.draw(helpIndicator);
 }
 
-void WindowManager::closeWindow(){
-  window.close();
-}
-
 void WindowManager::drawWintext()
 {
   isWin = true;

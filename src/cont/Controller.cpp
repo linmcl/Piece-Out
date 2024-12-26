@@ -58,8 +58,7 @@ void Controller::runJeu()
       wm.display();
       break;
     case RETURN_MENU:
-      wm.closeWindow();
-      break;
+      return;
     case HELP:
       wm.clearView();
       wm.drawBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());

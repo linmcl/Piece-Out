@@ -59,7 +59,6 @@ public:
   const std::pair<Coordonnee, ACTIONS> getUserAction();
   void cleanScene();
   void cleanSceneGeneral();
-  void closeWindow();
 };
 
 #endif
