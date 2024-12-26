@@ -3,6 +3,7 @@
 #include "Couleurs.hpp"
 #include "OrientationDeplacement.hpp"
 #include "OrientationRotation.hpp"
+#include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
 #include "PlateauBuilder.hpp"
 #include "PieceBuilder.hpp"
@@ -23,6 +24,8 @@ Plateau *PlateauFactory::createPlateau(int id)
         return createPlateau4();
     case 5 :
       return createPlateau5();
+    case 6 :
+      return createPlateau6();
     default:
         throw "Invalid ID of board";
         break;
@@ -260,6 +263,50 @@ Plateau *PlateauFactory::createPlateau5()
     bb.addPiece(p1);
     bb.addPiece(p2);
     bb.addPiece(p3);
+    bb.addSoluce(p1sol);
+    Plateau *res{bb.build()};
+
+    return res;
+}
+
+Plateau *PlateauFactory::createPlateau6()
+{
+  
+   PlateauBuilder bb{};
+   bb.setUnblockAllFalse()
+       .setUnblocked({22, 10}, true)
+       .setUnblocked({19, 10}, true)
+       .setUnblocked({16, 10}, true)
+     
+       .setUnblocked({10, 10}, true)
+       .setUnblocked({13, 10 }, true)
+     
+       .setUnblocked({13, 7}, true)
+       .setUnblocked({13, 13}, true)
+       .setUnblocked({13, 19}, true)
+
+     
+       .setUnblocked({10, 16}, true)
+       .setUnblocked({16, 16}, true)
+     .setUnblocked({13, 16}, true)
+     ;
+   
+    PieceBuilder pb{};
+    pb.addOperateurSymetrie(HORIZONTALE,{22,10}).
+      addOperateurRotation(ANTIHORAIRE, {19, 10})
+      .addOperateurSymetrie(VERTICALE, {16,10})
+      .setCouleur(VERT);
+
+    Piece *p1{pb.build()};
+    
+    Piece *p1sol{p1->clone()};
+    p1sol->trigger({16, 10});
+    p1sol->trigger({13, 10});
+    p1sol->trigger({13, 13});
+    p1sol->trigger({13, 16});
+    p1sol->trigger({10, 22});
+    
+    bb.addPiece(p1);
     bb.addSoluce(p1sol);
     Plateau *res{bb.build()};
 

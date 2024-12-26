@@ -20,9 +20,56 @@ int main(int argc, char const *argv[])
 {
   cout << "Piece out" <<endl;
   cout << "menu terminal" << endl;
-   
-    Controller a{5};
-    //a.mainMenu();
-    a.runJeu();
+
+  string cmdIn = "";
+  while (true) {
+    cout << "Choisir un niveau [1 -> 6] quitter [exit/quit/e/q] :";
+    cin >> cmdIn;
+    transform(cmdIn.begin(), cmdIn.end(), cmdIn.begin(),
+              ::tolower);
+    
+    if(cmdIn.compare("exit") == 0||
+       cmdIn.compare("e") == 0||
+       cmdIn.compare("quit") == 0||
+       cmdIn.compare("q") == 0){
+      cout << "Au revoir"<<endl;
+      exit(0);
+    }
+    if(cmdIn.length() == 1){
+      switch (cmdIn[0]) {
+      case ('1') : {
+	Controller a{1};
+	a.runJeu();
+	break;
+      }
+      case ('2') : {	
+	Controller a{2};
+        a.runJeu();
+        break;
+      }
+      case ('3') : {
+	Controller a{3};
+	a.runJeu();
+	break;
+      }
+      case ('4') : {
+	Controller a{4};
+	a.runJeu();
+	break;
+      }
+      case ('5') : {
+	Controller a{5};
+	a.runJeu();
+	break;
+      }
+      case ('6') : {
+	Controller a{6};
+	a.runJeu();
+	break;
+      }
+      }
+    }
+  }
+    
     return 0;
 }

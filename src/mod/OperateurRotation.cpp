@@ -43,7 +43,7 @@ void OperateurRotation::mapOperateur(OperateurRotation& o)const{
     //do nothing
 };
 void OperateurRotation::mapOperateur(OperateurSymetrie& o)const{
-    o.sens = (OrientationSymetrie) ((((o.sens+2)%4)+4)%4);
+    o.sens = (OrientationSymetrie) ((((o.sens+1)%2)+4)%2);
 }
 
 void OperateurRotation::visit(OperateurDeplacement&x)const{

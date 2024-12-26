@@ -9,10 +9,6 @@
 
 using namespace std;
 
-Controller::Controller()
-    : model(), wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
-                  MARGIN_TOP + MARGIN_LEFT + NB_COL * TILE_SIZE, "Piece OUT") {}
-
 Controller::Controller(int i)
   : model(i), wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
 		MARGIN_TOP + MARGIN_LEFT + NB_COL * TILE_SIZE, "Piece OUT") {}
@@ -21,69 +17,6 @@ bool Controller::trigger(const Coordonnee &c)
 {
   cout << "TRIGGER at "<< c << endl;
   return model.triggerBoard(c);
-}
-
-void Controller::mainMenu(){
-  string cmdIn = "";
-  while (true) {
-    cout << "Choisir un niveau [1 -> 4] quitter [exit/quit/e/q] :";
-    cin >> cmdIn;
-    transform(cmdIn.begin(), cmdIn.end(), cmdIn.begin(),
-              ::tolower);
-    
-    if(cmdIn.compare("exit") == 0||
-       cmdIn.compare("e") == 0||
-       cmdIn.compare("quit") == 0||
-       cmdIn.compare("q") == 0){
-      cout << "Au revoir"<<endl;
-      exit(0);
-    }
-    if(cmdIn.length() == 1){
-      switch (cmdIn[0]) {
-      case ('1') : {
-	model.setLevel(1);
-	break;
-      }
-      case ('2') : {
-	model.setLevel(2);
-	break;
-      }
-      case ('3') : {
-	model.setLevel(3);
-	break;
-      }
-      case ('4') : {
-	model.setLevel(4);
-	break;
-      }
-      case ('5') : {
-	model.setLevel(5);
-	break;
-      }
-      case ('6') : {
-	model.setLevel(6);
-	break;
-      }
-      case ('7') : {
-	model.setLevel(7);
-	break;
-	
-      }
-      case ('8') : {
-	model.setLevel(8);
-	break;
-	
-      }
-      case ('9') : {
-	model.setLevel(9);
-	break;
-      }
-      }
-      cout << "before level" << endl;
-      runJeu();
-      cout << "after "<<endl;
-    }
-  }
 }
 
 void Controller::runJeu()
