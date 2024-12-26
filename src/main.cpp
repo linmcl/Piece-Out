@@ -39,44 +39,11 @@ int main(int argc, char const *argv[])
       exit(0);
     }
     if(cmdIn.length() == 1) {
+      
       int i = atoi(cmdIn.c_str());
-      switch (i) {
-      case (1) : {
-	Controller a{1};
-	a.runJeu();
-	break;
-      }
-      case (2) : {	
-	Controller a{2};
-        a.runJeu();
-        break;
-      }
-      case (3) : {
-	Controller a{3};
-	a.runJeu();
-	break;
-      }
-      case (4) : {
-	Controller a{4};
-	a.runJeu();
-	break;
-      }
-      case (5) : {
-	Controller a{5};
-	a.runJeu();
-	break;
-      }
-      case (6) : {
-	Controller a{6};
-	a.runJeu();
-	break;
-      }
-      default: {
-	throw "Niveau inconnue";
-      }
-      }
+      Controller a{i};
+      a.runJeu();}
     }
-  }
     
     return 0;
 }
