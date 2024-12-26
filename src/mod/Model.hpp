@@ -14,7 +14,6 @@ private:
   std::vector<Coordonnee> tmp_soluce; 
   bool helpOn;
 public:
-  Model();
   Model(int i);
   ~Model();
   Model(const Model& ) =delete ; 

@@ -7,10 +7,6 @@ using namespace std;
 
 Model::Model(int i) : plateau(PlateauFactory::createPlateau(i)), ia{IA::getInstance()},tmp_soluce{}, helpOn{false} {}
 
-
-Model::Model()
-    : plateau(), ia{IA::getInstance()}, tmp_soluce{}, helpOn{false} {}
-
 Model::~Model()
 {
   delete plateau;
