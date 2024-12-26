@@ -46,6 +46,8 @@ private:
   sf::Texture &getTextureOperator(std::string s);
   sf::Sprite &getOperatorSprite(sf::Sprite &sp, sf::Texture &texture_operator, std::string s, int i, int j);
 
+
+  bool isWin;
 public:
   WindowManager(unsigned int x, unsigned int y, std::string title);
   void drawBoardView(const std::array<std::array<bool, NB_LIGNE>, NB_COL> &unblocked, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &mapconcrete, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &operators, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &soluce);

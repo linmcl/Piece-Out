@@ -32,9 +32,6 @@ public:
 
   Coordonnee query_solution();
 
-  void setLevel(int i);
-
-
 };
 
 #endif

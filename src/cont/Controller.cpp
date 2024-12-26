@@ -42,8 +42,6 @@ void Controller::runJeu()
           if (model.isWin())
           {
             wm.drawWintext();
-	    sf::sleep(sf::seconds(3));
-	    wm.closeWindow();
 	  }
           wm.display();
         }
@@ -60,14 +58,13 @@ void Controller::runJeu()
       wm.display();
       break;
     case RETURN_MENU:
-      return;
+      wm.closeWindow();
+      break;
     case HELP:
       wm.clearView();
       wm.drawBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
       if (model.isWin()){
         wm.drawWintext();
-	sf::sleep(sf::seconds(3));
-	wm.closeWindow();
 	return;
       }
       if (model.switchHelp())

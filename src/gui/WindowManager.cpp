@@ -24,7 +24,8 @@ WindowManager::WindowManager(unsigned int x, unsigned int y, std::string title)
       helpText{"?", FontFlyweight::getInstance().getFont("Minecraft.ttf")},
       general_scene(),
       board_scene(),
-      operators_scene()
+      operators_scene(),
+      isWin(false)
 {
   // Appel pour ajouter creer les differentes textures et images necessaire a l'affichages (une seul fois appeler et creer par objet)
   // initTexturesAndImages();
@@ -173,6 +174,7 @@ void WindowManager::closeWindow(){
 
 void WindowManager::drawWintext()
 {
+  isWin = true;
   window.draw(winText);
 }
 
@@ -219,19 +221,29 @@ const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
       window.close();
     if (event.type == Event::MouseButtonReleased && event.mouseButton.button == Mouse::Left)
     {
-      if (centralPane.getGlobalBounds().contains(mouseWorldPos))
-      {
-        action = TRIGGER;
+      if(!isWin){
+	if (centralPane.getGlobalBounds().contains(mouseWorldPos))
+	  {
+	    action = TRIGGER;
+	  }
+	else if (undoButton.getGlobalBounds().contains(mouseWorldPos))
+	  {
+	    action = UNDO;
+	  }
+	else if (helpButton.getGlobalBounds().contains(mouseWorldPos))
+	  {
+	    action = HELP;
+	  }
+      } else {
+	 action = RETURN_MENU;
       }
-      else if (undoButton.getGlobalBounds().contains(mouseWorldPos))
+    } else if (event.type == Event::KeyPressed)
       {
-        action = UNDO;
+	if (event.key.code == Keyboard::Q) // Vérifie si la touche Q est pressée
+	  {
+	    action = RETURN_MENU;
+	  }
       }
-      else if (helpButton.getGlobalBounds().contains(mouseWorldPos))
-      {
-        action = HELP;
-      }
-    }
   }
   return std::make_pair(Coordonnee{trig_x, trig_y}, action);
 }

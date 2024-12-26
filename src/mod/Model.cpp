@@ -39,12 +39,6 @@ bool Model::triggerBoard(const Coordonnee &c)
   return b;
 }
 
-void Model::setLevel(int i){
-  plateau = PlateauFactory::createPlateau(i);
-  helpOn = false;
-  tmp_soluce.clear();
-}
-
 bool Model::undoBoard()
 {
   bool b{plateau->undo()};
