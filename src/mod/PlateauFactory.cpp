@@ -27,8 +27,8 @@ Plateau *PlateauFactory::createPlateau(int id)
     case 6 :
       return createPlateau6();
     default:
-        throw "Invalid ID of board";
-        break;
+      throw std::invalid_argument("Invalid ID of board");
+      break;
     }
 };
 

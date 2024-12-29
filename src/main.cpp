@@ -38,12 +38,18 @@ int main(int argc, char const *argv[])
       cout << "Au revoir"<<endl;
       exit(0);
     }
-    if(cmdIn.length() == 1) {
-      
-      int i = atoi(cmdIn.c_str());
+    int i = atoi(cmdIn.c_str());
+
+    try
+    {
       Controller a{i};
-      a.runJeu();}
+      a.runJeu();  
     }
+    catch (invalid_argument const& ex)
+    {
+      cout << "Ce niveau n'existe pas désolé (niveau entre 1 et 6)"<<endl;
+    }
+  }
     
-    return 0;
+  return 0;
 }

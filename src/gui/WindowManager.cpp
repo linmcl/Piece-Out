@@ -342,7 +342,7 @@ Texture &WindowManager::getTextureOperator(string s)
   }
   default:
   {
-    throw "Operator unkown";
+    throw std::invalid_argument("Operator unkown");
   }
   }
 }

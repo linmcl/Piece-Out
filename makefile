@@ -9,7 +9,8 @@ TEST_DIR = test
 
 main : $(OUT_DIR) main.o piece.o operateurdeplacement.o operateurrotation.o operateursymetrie.o piececoncrete.o pieceoperateur.o coordonnee.o orientationdeplacement.o orientationrotation.o orientationsymetrie.o builder.o plateau.o plateaubuilder.o plateaufactory.o view model controlleur ia.o plateaunode.o node.o
 	$(CPP) -lsfml-system -lsfml-graphics -lsfml-window -o main $(OUT_DIR)/main.o $(OUT_DIR)/Piece.o $(OUT_DIR)/OperateurDeplacement.o $(OUT_DIR)/OperateurRotation.o $(OUT_DIR)/PieceConcrete.o $(OUT_DIR)/PieceOperateur.o $(OUT_DIR)/OperateurSymetrie.o $(OUT_DIR)/Coordonnee.o $(OUT_DIR)/OrientationDeplacement.o $(OUT_DIR)/OrientationRotation.o $(OUT_DIR)/OrientationSymetrie.o $(OUT_DIR)/PieceBuilder.o $(OUT_DIR)/Plateau.o $(OUT_DIR)/PlateauBuilder.o $(OUT_DIR)/PlateauFactory.o $(OUT_DIR)/WindowManager.o $(OUT_DIR)/TextureFlyweight.o $(OUT_DIR)/Controller.o $(OUT_DIR)/Model.o $(OUT_DIR)/IA.o $(OUT_DIR)/PlateauNode.o $(OUT_DIR)/FontFlyweight.o
-	
+	./main
+
 $(OUT_DIR) :
 	@mkdir -p $(OUT_DIR)
 
@@ -75,7 +76,7 @@ ia.o : $(SRC_MOD)/IA.hpp $(SRC_MOD)/IA.cpp
 	$(CPP) -c $(SRC_MOD)/IA.cpp -o $(OUT_DIR)/IA.o
 
 node.o : $(SRC_MOD)/Node.hpp $(OUT_DIR)
-	
+
 plateaunode.o : $(SRC_MOD)/PlateauNode.hpp $(SRC_MOD)/PlateauNode.cpp $(OUT_DIR)
 	$(CPP) -c $(SRC_MOD)/PlateauNode.cpp -o $(OUT_DIR)/PlateauNode.o
 
