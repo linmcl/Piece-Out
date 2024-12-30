@@ -18,9 +18,10 @@ public:
   bool PlateauBuilderInit();
 
   void runJeu();
-
+  
 private : 
   bool trigger(const Coordonnee &c);
+
 
 };
 

@@ -24,7 +24,7 @@ sf::Texture& TextureFlyweight::getTexture(const std::string& key) {
     if (it != textures.end()) {
       return it->second; // Return reference to the texture
     }else {
-      throw "Error loading the new texture";
+      throw std::invalid_argument("Error loading the new texture");
     }
   }
 }

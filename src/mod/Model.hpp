@@ -31,7 +31,6 @@ public:
 
   Coordonnee query_solution();
 
-
 };
 
 #endif
