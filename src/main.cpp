@@ -21,8 +21,7 @@ using namespace sf;
 
 int main(int argc, char const *argv[])
 {
-  cout << "Piece out" <<endl;
-  cout << "menu terminal" << endl;
+  cout << "PIECE OUT" <<endl;
 
   string cmdIn = "";
   while (true) {
