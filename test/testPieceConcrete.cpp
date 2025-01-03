@@ -19,7 +19,7 @@ static int testgetCoordinates(){
     
     //When
     bool b=1;
-    vector<Coordonnee> positions= tetris_L->getCoordinates();
+    vector<Coordinate> positions= tetris_L->getCoordinates();
     b= b && positions[0].getX()==20 && positions[0].getY() == 0 ;
     b= b && positions[1].getX()==0 && positions[1].getY() == 1 ;
 

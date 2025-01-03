@@ -19,13 +19,13 @@ public:
 
 private:
 	/* fonctions Initialisation Destructeur */
-	OperateurRotation(Piece *source, Coordonnee position, OrientationRotation sens);
+	OperateurRotation(Piece *source, Coordinate position, OrientationRotation sens);
 	OperateurRotation(const OperateurRotation &);
 
 	/* fonctions */
 	virtual void accept(const PieceOperateur &v);
 
-	virtual void mapPosition(Coordonnee &pos) const;
+	virtual void mapPosition(Coordinate &pos) const;
 	void mapOperateur(OperateurDeplacement &) const;
 	void mapOperateur(OperateurRotation &) const;
 	void mapOperateur(OperateurSymetrie &) const;
@@ -41,7 +41,7 @@ private:
 	friend class PieceBuilder;
 
 	friend class testPieceOperateur;
-	friend class testPlateau;
+	friend class testBoard;
 };
 
 #endif

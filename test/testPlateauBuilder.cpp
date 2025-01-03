@@ -1,26 +1,26 @@
 #include <iostream>
-#include "../src/mod/Plateau.hpp"
+#include "../src/mod/Board.hpp"
 #include "../src/mod/PieceBuilder.hpp"
-#include "../src/mod/PlateauBuilder.hpp"
+#include "../src/mod/BoardBuilder.hpp"
 
 #define TEST_PLATEAUBUILDER 1
 
-class testPlateauBuilder
+class testBoardBuilder
 {
 public:
     static int testBuild()
     {
         bool b{true};
-        PlateauBuilder bb{};
+        BoardBuilder bb{};
         bb.setUnblockAllFalse()
             .setRowUnblocked({0, 11}, true)
             .setUnblocked({19, 11}, false)
             .setUnblocked({22, 11}, false);
 
         PieceBuilder pb{};
-        pb.addOperateurDeplacement(EST, {2, 10})
-            .addOperateurDeplacement(OUEST, {0, 10})
-            .setCouleur(ROUGE);
+        pb.addOperateurDeplacement(EAST, {2, 10})
+            .addOperateurDeplacement(WEST, {0, 10})
+            .setColor(RED);
 
         Piece *p1{pb.build()};
 
@@ -33,7 +33,7 @@ public:
 
         bb.addPiece(p1);
         bb.addSoluce(p1sol);
-        Plateau *board{bb.build()};
+        Board *board{bb.build()};
 
         b = b && !board->is_win();
         b = b && board->trigger({2, 10});
@@ -44,7 +44,7 @@ public:
 
         b = b && board->is_win();
 
-        Plateau *b_copy = new Plateau{*board};
+        Board *b_copy = new Board{*board};
         b = b && b_copy->undo();
         b = b && b_copy->undo();
         std::cout << *b_copy << std::endl;
@@ -54,7 +54,7 @@ public:
         return b;
     }
 
-    static int testAllPlateauBuilder()
+    static int testAllBoardBuilder()
     {
         int res = 0;
         std::cout << "testing : testBuild";

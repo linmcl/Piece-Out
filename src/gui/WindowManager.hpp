@@ -11,7 +11,7 @@
 #include <utility>
 #include <vector>
 #include <array>
-#include "../mod/Coordonnee.hpp"
+#include "../mod/Coordinate.hpp"
 #include "TextureFlyweight.hpp"
 #include "Actions.hpp"
 
@@ -52,11 +52,11 @@ public:
   WindowManager(unsigned int x, unsigned int y, std::string title);
   void drawBoardView(const std::array<std::array<bool, NB_LIGNE>, NB_COL> &unblocked, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &mapconcrete, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &operators, const std::array<std::array<std::string, NB_LIGNE>, NB_COL> &soluce);
   void drawWintext();
-  void drawHelpIndicator(const Coordonnee &c);
+  void drawHelpIndicator(const Coordinate &c);
   void clearView();
   void display();
   bool isWindowOpen();
-  const std::pair<Coordonnee, ACTIONS> getUserAction();
+  const std::pair<Coordinate, ACTIONS> getUserAction();
   void cleanScene();
   void cleanSceneGeneral();
 };

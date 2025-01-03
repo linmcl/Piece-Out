@@ -6,8 +6,8 @@
 #include "testOperateurRotation.cpp"
 #include "testOperateurSymetrie.cpp"
 #include "testBuilderPiece.cpp"
-#include "testPlateau.cpp"
-#include "testPlateauBuilder.cpp"
+#include "testBoard.cpp"
+#include "testBoardBuilder.cpp"
 
 using namespace std;
 int main(){
@@ -16,7 +16,7 @@ int main(){
   int a = 0;
   
   //Pour chaque fichier test on lance les test et print les result
-  cout << "Test for Coordonnee.cpp "<< endl;
+  cout << "Test for Coordinate.cpp "<< endl;
   a = testCoord::testAllCoord();
   cout << "\n" << TEST_COORD << " test runned : " << a << " passed, " << TEST_COORD  -a << " failed"<<endl;
   testTot +=TEST_COORD;
@@ -58,15 +58,15 @@ int main(){
   testReussi +=a;
   cout<<"\n\n";
 
-  cout << "Test for Plateau.cpp"<< endl; 
-  a = testPlateau::testAllPlateau(); 
+  cout << "Test for Board.cpp"<< endl; 
+  a = testBoard::testAllBoard(); 
   cout << "\n" << TEST_PLATEAU<< " test runned : " << a << " passed, " << TEST_PLATEAU - a << " failed"<<endl;
   testTot +=TEST_PLATEAU;
   testReussi +=a;
   cout<<"\n\n";
 
-  cout << "Test for PlateauBuilder.cpp"<< endl; 
-  a = testPlateauBuilder::testAllPlateauBuilder(); 
+  cout << "Test for BoardBuilder.cpp"<< endl; 
+  a = testBoardBuilder::testAllBoardBuilder(); 
   cout << "\n" << TEST_PLATEAUBUILDER<< " test runned : " << a << " passed, " << TEST_PLATEAUBUILDER - a << " failed"<<endl;
   testTot +=TEST_PLATEAUBUILDER;
   testReussi +=a;

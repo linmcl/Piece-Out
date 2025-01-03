@@ -11,7 +11,7 @@ Piece::~Piece() {
 
 /* fonctions */
 
-bool Piece::trigger(const Coordonnee & coord ) { 
+bool Piece::trigger(const Coordinate & coord ) { 
     return trigger(coord, *this);
 }
 
@@ -20,14 +20,14 @@ std::ostream& operator<<(std::ostream& out , const Piece& p){
 	return out ;
 } 
 bool operator==(const Piece&p1 ,const Piece&p2){
-    const std::vector<Coordonnee> coords1 = p1.getCoordinates();
-    const std::vector<Coordonnee> coords2 = p2.getCoordinates();
+    const std::vector<Coordinate> coords1 = p1.getCoordinates();
+    const std::vector<Coordinate> coords2 = p2.getCoordinates();
     
     // Vérifier que chaque élément de "coords2" est dans "coords1set"
     bool find; 
-    for (const Coordonnee& elem2 : coords2) {
+    for (const Coordinate& elem2 : coords2) {
         find = false;
-        for(const Coordonnee& elem1 : coords1){
+        for(const Coordinate& elem1 : coords1){
             if(elem2 == elem1) find = find || true ;
         }
         if (!find)return false; 

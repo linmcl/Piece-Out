@@ -1,29 +1,29 @@
-#include "PlateauNode.hpp"
+#include "BoardNode.hpp"
 #include <iostream>
 #include <tuple>
 #include <vector>
 
-PlateauNode::PlateauNode(const Plateau &value, Node<Plateau> *parentNode) : Node<Plateau>(value, parentNode) {};
+BoardNode::BoardNode(const Board &value, Node<Board> *parentNode) : Node<Board>(value, parentNode) {};
 
-std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plateau &rootValue, const int maxDepth, const bool withUndo)
+std::pair<bool, std::vector<Coordinate>> BoardNode::DijkstraSoluce(const Board &rootValue, const int maxDepth, const bool withUndo)
 {
     if (rootValue.is_win())
     {
-        return std::make_pair(true, std::vector<Coordonnee>{});
+        return std::make_pair(true, std::vector<Coordinate>{});
     }
 
-    PlateauNode *root = new PlateauNode{rootValue}; // Crée la racine
-    std::queue<std::tuple<PlateauNode *, int, std::vector<Coordonnee>>> queue{};
-    std::set<Plateau> visited{};
+    BoardNode *root = new BoardNode{rootValue}; // Crée la racine
+    std::queue<std::tuple<BoardNode *, int, std::vector<Coordinate>>> queue{};
+    std::set<Board> visited{};
     queue.push({root, 0, {}});
 
     while (!queue.empty())
     {
-        std::tuple<PlateauNode *, int, std::vector<Coordonnee>> currentNode = queue.front();
+        std::tuple<BoardNode *, int, std::vector<Coordinate>> currentNode = queue.front();
         if (std::get<1>(currentNode) >= maxDepth && maxDepth != -1)
         {
             delete root;
-            return std::make_pair(false, std::vector<Coordonnee>{});
+            return std::make_pair(false, std::vector<Coordinate>{});
         }
         queue.pop();
         if (visited.find(std::get<0>(currentNode)->data) == visited.end() )
@@ -36,17 +36,17 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
         }
         // Obtenir les enfants pour la donnée actuelle
 
-        std::vector<std::pair<Plateau, Coordonnee>> children{}; //
+        std::vector<std::pair<Board, Coordinate>> children{}; //
         for (const Piece *p : std::get<0>(currentNode)->data.pieces)
         {
-            std::vector<std::pair<Coordonnee, std::string>> vect_ope{};
+            std::vector<std::pair<Coordinate, std::string>> vect_ope{};
             const PieceOperateur *ptr = dynamic_cast<const PieceOperateur *>(p);
             if (ptr != nullptr)
             {
                 ptr->get_all_operator(vect_ope);
-                for (std::pair<Coordonnee, std::string> &p : vect_ope)
+                for (std::pair<Coordinate, std::string> &p : vect_ope)
                 {
-                    Plateau tmp{std::get<0>(currentNode)->data};
+                    Board tmp{std::get<0>(currentNode)->data};
                     if (tmp.trigger(p.first))
                     {
                         if (tmp.is_win())
@@ -64,17 +64,17 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
         // ajout du undo si il existe
         if (withUndo && !std::get<0>(currentNode)->data.history.empty())
         {
-            Plateau tmp(std::get<0>(currentNode)->data);
+            Board tmp(std::get<0>(currentNode)->data);
             tmp.undo();
             children.push_back({tmp, {-1, -1}});
         }
         // Créer et attacher les enfants
-        for (std::pair<Plateau, Coordonnee> &childValue : children)
+        for (std::pair<Board, Coordinate> &childValue : children)
         {
-            PlateauNode *childNode = new PlateauNode{childValue.first, std::get<0>(currentNode)};
+            BoardNode *childNode = new BoardNode{childValue.first, std::get<0>(currentNode)};
             if (std::get<0>(currentNode)->addChild(childNode))
             {
-                std::vector<Coordonnee> cp{std::get<2>(currentNode)};
+                std::vector<Coordinate> cp{std::get<2>(currentNode)};
                 cp.push_back(childValue.second);
                 queue.push({childNode, std::get<1>(currentNode) + 1, cp});
             }
@@ -85,18 +85,18 @@ std::pair<bool, std::vector<Coordonnee>> PlateauNode::DijkstraSoluce(const Plate
         }
     }
     delete root;
-    return std::make_pair(false, std::vector<Coordonnee>{});
+    return std::make_pair(false, std::vector<Coordinate>{});
 }
 
-bool PlateauNode::has_min_depth(const Plateau &rootValue, const int minDepth, bool withUndo)
+bool BoardNode::has_min_depth(const Board &rootValue, const int minDepth, bool withUndo)
 {
-    PlateauNode *root = new PlateauNode{rootValue}; // Crée la racine
-    std::queue<std::tuple<PlateauNode *, int, std::vector<Coordonnee>>> queue;
+    BoardNode *root = new BoardNode{rootValue}; // Crée la racine
+    std::queue<std::tuple<BoardNode *, int, std::vector<Coordinate>>> queue;
     queue.push({root, 0, {}});
 
     while (!queue.empty())
     {
-        std::tuple<PlateauNode *, int, std::vector<Coordonnee>> currentNode = queue.front();
+        std::tuple<BoardNode *, int, std::vector<Coordinate>> currentNode = queue.front();
         if (std::get<1>(currentNode) >= minDepth)
         {
             delete root;
@@ -104,17 +104,17 @@ bool PlateauNode::has_min_depth(const Plateau &rootValue, const int minDepth, bo
         }
         queue.pop();
         // Obtenir les enfants pour la donnée actuelle
-        std::vector<std::pair<Plateau, Coordonnee>> children{}; //
+        std::vector<std::pair<Board, Coordinate>> children{}; //
         for (const Piece *p : std::get<0>(currentNode)->data.pieces)
         {
-            std::vector<std::pair<Coordonnee, std::string>> vect_ope{};
+            std::vector<std::pair<Coordinate, std::string>> vect_ope{};
             const PieceOperateur *ptr = dynamic_cast<const PieceOperateur *>(p);
             if (ptr != nullptr)
             {
                 ptr->get_all_operator(vect_ope);
-                for (std::pair<Coordonnee, std::string> &p : vect_ope)
+                for (std::pair<Coordinate, std::string> &p : vect_ope)
                 {
-                    Plateau tmp{std::get<0>(currentNode)->data};
+                    Board tmp{std::get<0>(currentNode)->data};
                     if (tmp.trigger(p.first))
                     {
                         children.push_back({tmp, p.first});
@@ -125,18 +125,18 @@ bool PlateauNode::has_min_depth(const Plateau &rootValue, const int minDepth, bo
         // ajout du undo si il existe
         if (withUndo && !std::get<0>(currentNode)->data.history.empty())
         {
-            Plateau tmp(std::get<0>(currentNode)->data);
+            Board tmp(std::get<0>(currentNode)->data);
             tmp.undo();
             children.push_back({tmp, {-1, -1}});
         }
 
         // Créer et attacher les enfants
-        for (std::pair<Plateau, Coordonnee> &childValue : children)
+        for (std::pair<Board, Coordinate> &childValue : children)
         {
-            PlateauNode *childNode = new PlateauNode{childValue.first, std::get<0>(currentNode)};
+            BoardNode *childNode = new BoardNode{childValue.first, std::get<0>(currentNode)};
             if (std::get<0>(currentNode)->addChildIfNoAncestorEqual(childNode))
             {
-                std::vector<Coordonnee> cp{std::get<2>(currentNode)};
+                std::vector<Coordinate> cp{std::get<2>(currentNode)};
                 cp.push_back(childValue.second);
                 queue.push({childNode, std::get<1>(currentNode) + 1, cp});
             }

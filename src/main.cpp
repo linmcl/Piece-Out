@@ -5,13 +5,13 @@
 
 #include "mod/PieceConcrete.hpp"
 #include "mod/OperateurDeplacement.hpp"
-#include "mod/Coordonnee.hpp"
+#include "mod/Coordinate.hpp"
 #include "mod/OperateurRotation.hpp"
-#include "mod/Plateau.hpp"
+#include "mod/Board.hpp"
 #include "mod/OperateurSymetrie.hpp"
 #include "mod/PieceBuilder.hpp"
-#include "mod/PlateauBuilder.hpp"
-#include "mod/PlateauFactory.hpp"
+#include "mod/BoardBuilder.hpp"
+#include "mod/BoardFactory.hpp"
 #include "cont/Controller.hpp"
 #include <cstdlib>
 #include <iostream>

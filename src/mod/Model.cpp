@@ -1,30 +1,30 @@
 #include "Model.hpp"
-#include "Plateau.hpp"
-#include "PlateauFactory.hpp"
+#include "Board.hpp"
+#include "BoardFactory.hpp"
 #include "IA.hpp"
 
 using namespace std;
 
-Model::Model(int i) : plateau(PlateauFactory::createPlateau(i)), ia{IA::getInstance()},tmp_soluce{}, helpOn{false} {}
+Model::Model(int i) : board(BoardFactory::createBoard(i)), ia{IA::getInstance()},tmp_soluce{}, helpOn{false} {}
 
 Model::~Model()
 {
-  delete plateau;
+  delete board;
 }
 
 
-void Model::useFactory(int i) { plateau = PlateauFactory::createPlateau(i); }
+void Model::useFactory(int i) { board = BoardFactory::createBoard(i); }
 
-bool Model::triggerBoard(const Coordonnee &c)
+bool Model::triggerBoard(const Coordinate &c)
 {
 
-  bool b{plateau->trigger(c)};
+  bool b{board->trigger(c)};
   if (!tmp_soluce.empty() && b)
   {
     if (c == tmp_soluce[0])
     {
       tmp_soluce.erase(tmp_soluce.begin());
-      ia.load_solution(*plateau, tmp_soluce);
+      ia.load_solution(*board, tmp_soluce);
     }
     else
     {
@@ -37,14 +37,14 @@ bool Model::triggerBoard(const Coordonnee &c)
 
 bool Model::undoBoard()
 {
-  bool b{plateau->undo()};
+  bool b{board->undo()};
   tmp_soluce.clear();
   return b;
 }
 
 bool Model::isWin() const
 {
-  return plateau->is_win();
+  return board->is_win();
 }
 bool Model::isHelpOn() const
 {
@@ -57,31 +57,31 @@ bool Model::switchHelp()
   return helpOn;
 }
 
-array<array<string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Model::get_map_concrete()
+array<array<string, Board::ROW_SIZE>, Board::COL_SIZE> Model::get_map_concrete()
 {
-  return plateau->get_map_concrete();
+  return board->get_map_concrete();
 }
 
-array<array<string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Model::get_map_operateur()
+array<array<string, Board::ROW_SIZE>, Board::COL_SIZE> Model::get_map_operateur()
 {
-  return plateau->get_map_operateur();
+  return board->get_map_operateur();
 }
 
-array<array<string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Model::get_map_soluce()
+array<array<string, Board::ROW_SIZE>, Board::COL_SIZE> Model::get_map_soluce()
 {
-  return plateau->get_map_soluce();
+  return board->get_map_soluce();
 }
 
-array<array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Model::get_unblocked()
+array<array<bool, Board::ROW_SIZE>, Board::COL_SIZE> Model::get_unblocked()
 {
-  return plateau->get_unblocked();
+  return board->get_unblocked();
 }
 
-Coordonnee Model::query_solution()
+Coordinate Model::query_solution()
 {
-  if (tmp_soluce.empty() && plateau!= nullptr)
+  if (tmp_soluce.empty() && board!= nullptr)
   {
-    tmp_soluce = ia.query_solution(*plateau);
+    tmp_soluce = ia.query_solution(*board);
   }
   if (tmp_soluce.empty())
   {

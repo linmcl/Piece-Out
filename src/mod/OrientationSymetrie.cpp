@@ -5,7 +5,7 @@
 std::string to_string_orientationSymetrie(OrientationSymetrie e ){
     switch (e)
     {
-    case VERTICALE:
+    case VERTICAL:
         return "verticale";
         break;
     default:

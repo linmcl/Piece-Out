@@ -1,4 +1,4 @@
-#include "Plateau.hpp"
+#include "Board.hpp"
 #include <iostream>
 #include <utility>
 #include <vector>
@@ -6,7 +6,7 @@
 
 /* fonction d'initialisation */
 
-Plateau::Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : map{}, mapconcrete{}, mapoperateur{}, unblocked{unblocked}, soluce{}, history{}
+Board::Board(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : map{}, mapconcrete{}, mapoperateur{}, unblocked{unblocked}, soluce{}, history{}
 {
     for (int i = 0; i < ROW_SIZE; i++)
     {
@@ -19,7 +19,7 @@ Plateau::Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> unblocked) : m
     }
 };
 
-Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapconcrete{other.mapconcrete}, mapoperateur{other.mapoperateur}, unblocked{other.unblocked}, soluce{}
+Board::Board(const Board &other) : pieces{}, map{}, mapconcrete{other.mapconcrete}, mapoperateur{other.mapoperateur}, unblocked{other.unblocked}, soluce{}
 {
     pieces.reserve(other.pieces.size());
     // copie profonde de pieces
@@ -45,7 +45,7 @@ Plateau::Plateau(const Plateau &other) : pieces{}, map{}, mapconcrete{other.mapc
     }
 }
 
-Plateau::~Plateau()
+Board::~Board()
 {
     delete_pieces(pieces);
     delete_pieces(soluce);
@@ -61,28 +61,28 @@ Plateau::~Plateau()
 
 /*getter*/
 
-std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::get_map_concrete() const
+std::array<std::array<std::string, Board::ROW_SIZE>, Board::COL_SIZE> Board::get_map_concrete() const
 {
     return mapconcrete;
 }
 
-std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::get_map_soluce() const
+std::array<std::array<std::string, Board::ROW_SIZE>, Board::COL_SIZE> Board::get_map_soluce() const
 {
     return mapsoluce;
 }
 
-std::array<std::array<std::string, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::get_map_operateur() const
+std::array<std::array<std::string, Board::ROW_SIZE>, Board::COL_SIZE> Board::get_map_operateur() const
 {
     return mapoperateur;
 }
-std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> Plateau::get_unblocked() const
+std::array<std::array<bool, Board::ROW_SIZE>, Board::COL_SIZE> Board::get_unblocked() const
 {
     return unblocked;
 }
 
 /* fonctions */
 
-bool Plateau::addPiece(Piece *p)
+bool Board::addPiece(Piece *p)
 {
     if (p == nullptr)
     {
@@ -92,7 +92,7 @@ bool Plateau::addPiece(Piece *p)
     {
         return false;
     }
-    const std::vector<Coordonnee> coords = p->getCoordinates();
+    const std::vector<Coordinate> coords = p->getCoordinates();
     if (!addPiecesfeatInBoard(coords))
     {
         return false;
@@ -105,13 +105,13 @@ bool Plateau::addPiece(Piece *p)
     return true;
 }
 
-bool Plateau::addSoluce(Piece *p)
+bool Board::addSoluce(Piece *p)
 {
     if (p == nullptr)
     {
         return false;
     }
-    const std::vector<Coordonnee> coords = p->getCoordinates();
+    const std::vector<Coordinate> coords = p->getCoordinates();
     if (!addSoluceFeatInBoard(coords))
     {
         return false;
@@ -121,7 +121,7 @@ bool Plateau::addSoluce(Piece *p)
     return true;
 }
 
-bool Plateau::setSoluce(std::vector<Piece *> s)
+bool Board::setSoluce(std::vector<Piece *> s)
 {
     for (unsigned i = 0; i < s.size(); i++)
     {
@@ -131,10 +131,10 @@ bool Plateau::setSoluce(std::vector<Piece *> s)
     return true;
 }
 
-bool Plateau::setSoluce(const std::vector<Coordonnee> skey)
+bool Board::setSoluce(const std::vector<Coordinate> skey)
 {
-    Plateau p_tmp{*this};
-    for (const Coordonnee &c : skey)
+    Board p_tmp{*this};
+    for (const Coordinate &c : skey)
     {
         p_tmp.trigger(c);
     }
@@ -144,10 +144,10 @@ bool Plateau::setSoluce(const std::vector<Coordonnee> skey)
     return true;
 }
 
-bool Plateau::addSoluceFeatInBoard(const std::vector<Coordonnee> coords) const
+bool Board::addSoluceFeatInBoard(const std::vector<Coordinate> coords) const
 {
 
-    for (const Coordonnee &c : coords)
+    for (const Coordinate &c : coords)
     {
         if (c.getX() < 0 || c.getX() >= ROW_SIZE || c.getY() < 0 || c.getY() >= COL_SIZE)
         {
@@ -165,9 +165,9 @@ bool Plateau::addSoluceFeatInBoard(const std::vector<Coordonnee> coords) const
     return true;
 };
 
-bool Plateau::addPiecesfeatInBoard(const std::vector<Coordonnee> coords) const
+bool Board::addPiecesfeatInBoard(const std::vector<Coordinate> coords) const
 {
-    for (const Coordonnee &c : coords)
+    for (const Coordinate &c : coords)
     {
         if (c.getX() < 0 || c.getX() >= ROW_SIZE || c.getY() < 0 || c.getY() >= COL_SIZE)
         {
@@ -185,7 +185,7 @@ bool Plateau::addPiecesfeatInBoard(const std::vector<Coordonnee> coords) const
     return true;
 }
 
-bool Plateau::containPiece(const Piece *const p) const
+bool Board::containPiece(const Piece *const p) const
 {
     for (const Piece *const pcs : pieces)
     {
@@ -198,15 +198,15 @@ bool Plateau::containPiece(const Piece *const p) const
     return false;
 }
 
-bool Plateau::is_valid_set_of_pieces(const std::vector<Piece *> &pieces) const
+bool Board::is_valid_set_of_pieces(const std::vector<Piece *> &pieces) const
 {
     std::array<std::array<bool, ROW_SIZE>, COL_SIZE> newmap{};
     for (unsigned i = 0; i < pieces.size(); i++)
     {
         if (pieces[i] == nullptr)
             return false;
-        std::vector<Coordonnee> coords{pieces[i]->getCoordinates()};
-        for (const Coordonnee &c : coords)
+        std::vector<Coordinate> coords{pieces[i]->getCoordinates()};
+        for (const Coordinate &c : coords)
         {
             if (c.getX() < 0 || c.getX() >= ROW_SIZE || c.getY() < 0 || c.getY() >= COL_SIZE)
             {
@@ -222,9 +222,9 @@ bool Plateau::is_valid_set_of_pieces(const std::vector<Piece *> &pieces) const
     return true;
 }
 
-bool Plateau::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c, bool value)
+bool Board::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordinate &c, bool value)
 {
-    Coordonnee newc{c.getX() / 3 * 3 + 1, c.getY() / 3 * 3 + 1};
+    Coordinate newc{c.getX() / 3 * 3 + 1, c.getY() / 3 * 3 + 1};
     for (int i = -1; i < 2; i++)
     {
         for (int j = -1; j < 2; j++)
@@ -249,7 +249,7 @@ bool Plateau::setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unb
     return true;
 }
 
-bool Plateau::trigger(const Coordonnee &c)
+bool Board::trigger(const Coordinate &c)
 {
     Piece *p_ptr = map[c.getX()][c.getY()];
     if (p_ptr == nullptr)
@@ -258,7 +258,7 @@ bool Plateau::trigger(const Coordonnee &c)
     // copie profonde de pieces a mettre dans history
     std::vector<Piece *> ptmp{clone_pieces(pieces)};
 
-    std::vector<Coordonnee> previous_coords{p_ptr->getCoordinates()};
+    std::vector<Coordinate> previous_coords{p_ptr->getCoordinates()};
     // trigger de la piece à la position c
     if (p_ptr->trigger(c))
     {
@@ -287,7 +287,7 @@ bool Plateau::trigger(const Coordonnee &c)
     return false;
 }
 
-bool Plateau::undo()
+bool Board::undo()
 {
     if (history.empty())
     {
@@ -306,15 +306,15 @@ bool Plateau::undo()
 
     return true;
 }
-bool Plateau::historyIsEmpty() const{
+bool Board::historyIsEmpty() const{
     return history.empty();
 }
-bool Plateau::is_win() const
+bool Board::is_win() const
 {
     return is_equivalently_include(soluce, pieces);
 }
 
-bool Plateau::majAllMap()
+bool Board::majAllMap()
 {
     clearMap();
     for (Piece *p : pieces)
@@ -323,20 +323,20 @@ bool Plateau::majAllMap()
     }
     return true;
 }
-bool Plateau::majMapFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoords)
+bool Board::majMapFromPiece(Piece &p, const std::vector<Coordinate> &deleteCoords)
 {
-    for (const Coordonnee &c : deleteCoords)
+    for (const Coordinate &c : deleteCoords)
     {
         map[c.getX()][c.getY()] = nullptr;
     }
-    for (const Coordonnee &c : p.getCoordinates())
+    for (const Coordinate &c : p.getCoordinates())
     {
         map[c.getX()][c.getY()] = &p;
     }
     return true;
 }
 
-bool Plateau::majAllMapConcrete()
+bool Board::majAllMapConcrete()
 {
     clearMapConcrete();
     for (Piece *p : pieces)
@@ -345,39 +345,39 @@ bool Plateau::majAllMapConcrete()
     }
     return true;
 }
-bool Plateau::majMapConcreteFromPiece(const Piece &p, const std::vector<Coordonnee> &deleteCoords)
+bool Board::majMapConcreteFromPiece(const Piece &p, const std::vector<Coordinate> &deleteCoords)
 {
-    for (const Coordonnee &c : deleteCoords)
+    for (const Coordinate &c : deleteCoords)
     {
         mapconcrete[c.getX()][c.getY()] = "\0";
     }
-    std::string nval{std::to_string((int)p.getCouleur())};
-    for (const Coordonnee &c : p.getCoordinates())
+    std::string nval{std::to_string((int)p.getColor())};
+    for (const Coordinate &c : p.getCoordinates())
     {
         mapconcrete[c.getX()][c.getY()] = nval;
     }
     return true;
 }
 
-bool Plateau::majMapOperatorFromPiece(Piece &p, const std::vector<Coordonnee> &deleteCoords)
+bool Board::majMapOperatorFromPiece(Piece &p, const std::vector<Coordinate> &deleteCoords)
 {
-    for (const Coordonnee &c : deleteCoords)
+    for (const Coordinate &c : deleteCoords)
     {
         mapoperateur[c.getX()][c.getY()] = "\0";
     }
     PieceOperateur *ptr = dynamic_cast<PieceOperateur *>(&p);
-    std::vector<std::pair<Coordonnee, std::string>> vect_ope{};
+    std::vector<std::pair<Coordinate, std::string>> vect_ope{};
     if (ptr != nullptr)
     {
         ptr->get_all_operator(vect_ope);
-        for (std::pair<Coordonnee, std::string> &p : vect_ope)
+        for (std::pair<Coordinate, std::string> &p : vect_ope)
         {
             mapoperateur[p.first.getX()][p.first.getY()] = to_char_mapOperator_value(p.second);
         }
     }
     return true;
 }
-bool Plateau::majAllMapOperator()
+bool Board::majAllMapOperator()
 {
     clearMapOperator();
     for (Piece *p : pieces)
@@ -387,21 +387,21 @@ bool Plateau::majAllMapOperator()
     return true;
 }
 
-bool Plateau::majMapSoluceFromPiece(const Piece &p, const std::vector<Coordonnee> &deleteCoords)
+bool Board::majMapSoluceFromPiece(const Piece &p, const std::vector<Coordinate> &deleteCoords)
 {
-    for (const Coordonnee &c : deleteCoords)
+    for (const Coordinate &c : deleteCoords)
     {
         mapsoluce[c.getX()][c.getY()] = "\0";
     }
-    std::string nval{to_char_mapSoluce_value(std::to_string((int)p.getCouleur()))};
-    for (const Coordonnee &c : p.getCoordinates())
+    std::string nval{to_char_mapSoluce_value(std::to_string((int)p.getColor()))};
+    for (const Coordinate &c : p.getCoordinates())
     {
         mapsoluce[c.getX()][c.getY()] = nval;
     }
     return true;
 }
 
-bool Plateau::clearMap()
+bool Board::clearMap()
 {
     for (std::array<Piece *, COL_SIZE> &row : map)
     {
@@ -409,7 +409,7 @@ bool Plateau::clearMap()
     }
     return true;
 }
-bool Plateau::clearMapConcrete()
+bool Board::clearMapConcrete()
 {
     for (std::array<std::string, COL_SIZE> &row : mapconcrete)
     {
@@ -417,7 +417,7 @@ bool Plateau::clearMapConcrete()
     }
     return true;
 }
-bool Plateau::clearMapOperator()
+bool Board::clearMapOperator()
 {
     for (std::array<std::string, COL_SIZE> &row : mapoperateur)
     {
@@ -426,7 +426,7 @@ bool Plateau::clearMapOperator()
     return true;
 }
 
-std::string Plateau::get_mapOperator_from_pieces(const std::vector<Piece *>& pieces)
+std::string Board::get_mapOperator_from_pieces(const std::vector<Piece *>& pieces)
 {
     // copie profonde de pieces
     std::vector<Piece *> pieces_copy{clone_pieces(pieces)};
@@ -436,7 +436,7 @@ std::string Plateau::get_mapOperator_from_pieces(const std::vector<Piece *>& pie
     {
         row.fill(true);
     }
-    Plateau tmp_p{unblocked};
+    Board tmp_p{unblocked};
     for (Piece *piece : pieces_copy)
     {
         tmp_p.addPiece(piece);
@@ -444,7 +444,7 @@ std::string Plateau::get_mapOperator_from_pieces(const std::vector<Piece *>& pie
     std::string map{tmp_p.to_string_mapOperator()};
     return map;
 }
-std::string Plateau::get_map_from_pieces(const std::vector<Piece *>& pieces)
+std::string Board::get_map_from_pieces(const std::vector<Piece *>& pieces)
 {
     // copie profonde de pieces
     std::vector<Piece *> pieces_copy{clone_pieces(pieces)};
@@ -454,7 +454,7 @@ std::string Plateau::get_map_from_pieces(const std::vector<Piece *>& pieces)
     {
         row.fill(true);
     }
-    Plateau tmp_p{unblocked};
+    Board tmp_p{unblocked};
     for (Piece *piece : pieces_copy)
     {
         if (!tmp_p.addPiece(piece))
@@ -463,7 +463,7 @@ std::string Plateau::get_map_from_pieces(const std::vector<Piece *>& pieces)
     std::string map{tmp_p.to_string_map()};
     return map;
 }
-std::pair<std::string, std::string> Plateau::get_maps_from_pieces(std::vector<Piece *> pieces)
+std::pair<std::string, std::string> Board::get_maps_from_pieces(std::vector<Piece *> pieces)
 {
     // copie profonde de pieces
     std::vector<Piece *> pieces_copy{clone_pieces(pieces)};
@@ -473,7 +473,7 @@ std::pair<std::string, std::string> Plateau::get_maps_from_pieces(std::vector<Pi
     {
         row.fill(true);
     }
-    Plateau tmp_p{unblocked};
+    Board tmp_p{unblocked};
     for (Piece *piece : pieces_copy)
     {
         tmp_p.addPiece(piece);
@@ -484,7 +484,7 @@ std::pair<std::string, std::string> Plateau::get_maps_from_pieces(std::vector<Pi
     return std::make_pair(map, mapOperateur);
 }
 
-std::string Plateau::to_string_map() const
+std::string Board::to_string_map() const
 {
     std::string res{};
     for (int j = 0; j < COL_SIZE; j++)
@@ -493,7 +493,7 @@ std::string Plateau::to_string_map() const
         {
             if (map[i][j])
             {
-                res += std::to_string(int(map[i][j]->getCouleur()));
+                res += std::to_string(int(map[i][j]->getColor()));
             }
             else
             {
@@ -504,7 +504,7 @@ std::string Plateau::to_string_map() const
     }
     return res;
 };
-std::string Plateau::to_string_mapOperator() const
+std::string Board::to_string_mapOperator() const
 {
     std::string res{};
     for (int j = 0; j < COL_SIZE; j++)
@@ -524,7 +524,7 @@ std::string Plateau::to_string_mapOperator() const
     }
     return res;
 };
-std::string Plateau::to_char_mapOperator_value(std::string m)
+std::string Board::to_char_mapOperator_value(std::string m)
 {
     if (m == "verticale")
     {
@@ -542,11 +542,11 @@ std::string Plateau::to_char_mapOperator_value(std::string m)
     {
         return "a";
     }
-    if (m == "nord")
+    if (m == "NORTH")
     {
         return "n";
     }
-    if (m == "sud")
+    if (m == "SOUTH")
     {
         return "s";
     }
@@ -564,7 +564,7 @@ std::string Plateau::to_char_mapOperator_value(std::string m)
     }
 }
 
-std::string Plateau::to_char_mapSoluce_value(std::string c)
+std::string Board::to_char_mapSoluce_value(std::string c)
 {
     if (c == "0")
         return "r";
@@ -604,14 +604,14 @@ void delete_pieces(std::vector<Piece *> &pieces)
     pieces.clear();
 }
 
-bool Plateau::are_pieces_equals(const std::vector<Piece *>& pieces1,const  std::vector<Piece *>& pieces2)
+bool Board::are_pieces_equals(const std::vector<Piece *>& pieces1,const  std::vector<Piece *>& pieces2)
 {
     std::pair<std::string, std::string> p1{get_maps_from_pieces(pieces1)};
     std::pair<std::string, std::string> p2{get_maps_from_pieces(pieces2)};
     return (p1.first == p2.first) && (p1.second == p2.second);
 }
 
-bool Plateau::are_pieces_equivalent(const std::vector<Piece *>& pieces1,const std::vector<Piece *>& pieces2)
+bool Board::are_pieces_equivalent(const std::vector<Piece *>& pieces1,const std::vector<Piece *>& pieces2)
 {
     const std::string p1{get_map_from_pieces(pieces1)};
     const std::string p2{get_map_from_pieces(pieces2)};
@@ -622,7 +622,7 @@ bool has_an_equivalent_in(const Piece &psol, const std::vector<Piece *> &pieces)
 {
     for (const Piece *p : pieces)
     {
-        if (p->getCouleur() == psol.getCouleur())
+        if (p->getColor() == psol.getColor())
         {
             if (p->is_equivalent(psol))
                 return true;
@@ -642,7 +642,7 @@ bool is_equivalently_include(const std::vector<Piece *> pieces1, const std::vect
     return true;
 }
 
-std::ostream &operator<<(std::ostream &out, const Plateau &b)
+std::ostream &operator<<(std::ostream &out, const Board &b)
 {
     std::string res{};
     for (int j = 0; j < b.COL_SIZE; j++)
@@ -676,12 +676,12 @@ std::ostream &operator<<(std::ostream &out, const Plateau &b)
     out << res;
     return out;
 }
-bool Plateau::operator==(const Plateau &p) const
+bool Board::operator==(const Board &p) const
 {
     return are_pieces_equals(this->pieces, p.pieces) && p.unblocked == unblocked;
 };
 
-bool Plateau::operator<(const Plateau &p) const
+bool Board::operator<(const Board &p) const
 {
     std::pair<std::string, std::string> maps1{get_maps_from_pieces(pieces)};
     std::pair<std::string, std::string> maps2{get_maps_from_pieces(p.pieces)};

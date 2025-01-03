@@ -1,21 +1,21 @@
 #include <iostream>
-#include "../src/mod/Plateau.hpp"
+#include "../src/mod/Board.hpp"
 #include "../src/mod/PieceBuilder.hpp"
 
 #define TEST_PLATEAU 8
 
-class testPlateau
+class testBoard
 {
 public:
     static int testAddUnblock()
     {
 
         std::array<std::array<bool, 24>, 24> arr{};
-        Plateau::setUnblocked(arr, {2, 3}, true);
-        Plateau::setUnblocked(arr, {4, 0}, true);
+        Board::setUnblocked(arr, {2, 3}, true);
+        Board::setUnblocked(arr, {4, 0}, true);
 
         bool b{true};
-        std::vector<Coordonnee> block{{-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {0, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1}};
+        std::vector<Coordinate> block{{-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {0, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1}};
         for (unsigned i = 0; i < block.size(); i++)
         {
             b = b && arr[4 + block[i].getX()][1 + block[i].getY()];
@@ -29,26 +29,26 @@ public:
 
         PieceBuilder pb{};
         pb.addBlock({1, 1}).addBlock({4, 1});
-        pb.setCouleur(VERT);
-        pb.addOperateurDeplacement(EST, {2, 1});
-        pb.addOperateurDeplacement(NORD, {1, 0});
+        pb.setColor(GREEN);
+        pb.addOperateurDeplacement(EAST, {2, 1});
+        pb.addOperateurDeplacement(NORTH, {1, 0});
         pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
         Piece *tetris_2{pb.build()};
 
         std::array<std::array<bool, 24>, 24> arr{};
 
-        Plateau::setUnblocked(arr, {2, 3}, true);
-        Plateau::setUnblocked(arr, {4, 0}, true);
-        Plateau::setUnblocked(arr, {0, 0}, true);
-        Plateau::setUnblocked(arr, {6, 1}, true);
-        Plateau::setUnblocked(arr, {6, 4}, true);
-        Plateau::setUnblocked(arr, {11, 11}, true);
-        Plateau::setUnblocked(arr, {14, 11}, true);
-        Plateau::setUnblocked(arr, {8, 11}, true);
-        Plateau::setUnblocked(arr, {9, 3}, true);
-        Plateau::setUnblocked(arr, {9, 6}, true);
+        Board::setUnblocked(arr, {2, 3}, true);
+        Board::setUnblocked(arr, {4, 0}, true);
+        Board::setUnblocked(arr, {0, 0}, true);
+        Board::setUnblocked(arr, {6, 1}, true);
+        Board::setUnblocked(arr, {6, 4}, true);
+        Board::setUnblocked(arr, {11, 11}, true);
+        Board::setUnblocked(arr, {14, 11}, true);
+        Board::setUnblocked(arr, {8, 11}, true);
+        Board::setUnblocked(arr, {9, 3}, true);
+        Board::setUnblocked(arr, {9, 6}, true);
 
-        Plateau *board = new Plateau{arr};
+        Board *board = new Board{arr};
 
         board->addPiece(tetris_2);
         bool b{board->addPiece(tetris_2)};
@@ -62,13 +62,13 @@ public:
 
         PieceBuilder pb{};
         pb.addBlock({1, 1}).addBlock({4, 1});
-        pb.setCouleur(VERT);
-        pb.addOperateurDeplacement(EST, {2, 1});
-        pb.addOperateurDeplacement(NORD, {1, 0});
+        pb.setColor(GREEN);
+        pb.addOperateurDeplacement(EAST, {2, 1});
+        pb.addOperateurDeplacement(NORTH, {1, 0});
         pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
         Piece *tetris_2{pb.build()};
         std::vector<Piece *> vect{tetris_2};
-        std::pair<std::string, std::string> m{Plateau::get_maps_from_pieces(vect)};
+        std::pair<std::string, std::string> m{Board::get_maps_from_pieces(vect)};
         bool b{true};
     
         b = b && (m.first[0] == '2');
@@ -77,39 +77,39 @@ public:
         return b;
     }
 
-    static int testPlateauTrigger()
+    static int testBoardTrigger()
     {
 
         PieceConcrete *tetris_square = new PieceConcrete({{9, 9}, {10, 9}, {11, 9}, {9, 10}, {10, 10}, {11, 10}, {9, 11}, {10, 11}, {11, 11}});
-        tetris_square->setCouleur(ROSE);
-        Piece *psquare = new OperateurDeplacement(tetris_square, {10, 9}, NORD);
-        Piece *psquare1 = new OperateurDeplacement(psquare, {9, 10}, OUEST);
-        Piece *psquare2 = new OperateurDeplacement(psquare1, {11, 10}, EST);
-        // Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SUD);
-        Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTALE);
+        tetris_square->setColor(PINK);
+        Piece *psquare = new OperateurDeplacement(tetris_square, {10, 9}, NORTH);
+        Piece *psquare1 = new OperateurDeplacement(psquare, {9, 10}, WEST);
+        Piece *psquare2 = new OperateurDeplacement(psquare1, {11, 10}, EAST);
+        // Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SOUTH);
+        Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTAL);
 
         PieceBuilder pb{};
         pb.addBlock({1, 1}).addBlock({4, 1});
-        pb.setCouleur(VERT);
-        pb.addOperateurDeplacement(EST, {2, 1});
-        pb.addOperateurDeplacement(NORD, {1, 0});
+        pb.setColor(GREEN);
+        pb.addOperateurDeplacement(EAST, {2, 1});
+        pb.addOperateurDeplacement(NORTH, {1, 0});
         pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
         Piece *tetris_2{pb.build()};
 
         std::array<std::array<bool, 24>, 24> arr{};
 
-        Plateau::setUnblocked(arr, {2, 3}, true);
-        Plateau::setUnblocked(arr, {4, 0}, true);
-        Plateau::setUnblocked(arr, {0, 0}, true);
-        Plateau::setUnblocked(arr, {6, 1}, true);
-        Plateau::setUnblocked(arr, {6, 4}, true);
-        Plateau::setUnblocked(arr, {11, 11}, true);
-        Plateau::setUnblocked(arr, {14, 11}, true);
-        Plateau::setUnblocked(arr, {8, 11}, true);
-        Plateau::setUnblocked(arr, {9, 3}, true);
-        Plateau::setUnblocked(arr, {9, 6}, true);
-        Plateau *board = new Plateau{arr};
-        Plateau *board2 = new Plateau{*board};
+        Board::setUnblocked(arr, {2, 3}, true);
+        Board::setUnblocked(arr, {4, 0}, true);
+        Board::setUnblocked(arr, {0, 0}, true);
+        Board::setUnblocked(arr, {6, 1}, true);
+        Board::setUnblocked(arr, {6, 4}, true);
+        Board::setUnblocked(arr, {11, 11}, true);
+        Board::setUnblocked(arr, {14, 11}, true);
+        Board::setUnblocked(arr, {8, 11}, true);
+        Board::setUnblocked(arr, {9, 3}, true);
+        Board::setUnblocked(arr, {9, 6}, true);
+        Board *board = new Board{arr};
+        Board *board2 = new Board{*board};
         board2->addPiece(psquare4);
         board2->addPiece(tetris_2);
 
@@ -132,42 +132,42 @@ public:
     {
 
         PieceConcrete *tetris_square = new PieceConcrete({{9, 9}, {10, 9}, {11, 9}, {9, 10}, {10, 10}, {11, 10}, {9, 11}, {10, 11}, {11, 11}});
-        tetris_square->setCouleur(ROSE);
-        Piece *psquare = new OperateurDeplacement(tetris_square, {10, 9}, NORD);
-        Piece *psquare1 = new OperateurDeplacement(psquare, {9, 10}, OUEST);
-        Piece *psquare2 = new OperateurDeplacement(psquare1, {11, 10}, EST);
-        // Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SUD);
-        Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTALE);
+        tetris_square->setColor(PINK);
+        Piece *psquare = new OperateurDeplacement(tetris_square, {10, 9}, NORTH);
+        Piece *psquare1 = new OperateurDeplacement(psquare, {9, 10}, WEST);
+        Piece *psquare2 = new OperateurDeplacement(psquare1, {11, 10}, EAST);
+        // Piece *psquare3 = new OperateurDeplacement(psquare2,{10,11},SOUTH);
+        Piece *psquare4 = new OperateurSymetrie(psquare2, {10, 10}, HORIZONTAL);
 
         PieceBuilder pb{};
         pb.addBlock({1, 1}).addBlock({4, 1});
-        pb.setCouleur(VERT);
-        pb.addOperateurDeplacement(EST, {2, 1});
-        pb.addOperateurDeplacement(NORD, {1, 0});
+        pb.setColor(GREEN);
+        pb.addOperateurDeplacement(EAST, {2, 1});
+        pb.addOperateurDeplacement(NORTH, {1, 0});
         pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
         Piece *tetris_2{pb.build()};
 
         std::array<std::array<bool, 24>, 24> arr{};
 
-        Plateau::setUnblocked(arr, {2, 3}, true);
-        Plateau::setUnblocked(arr, {4, 0}, true);
-        Plateau::setUnblocked(arr, {0, 0}, true);
-        Plateau::setUnblocked(arr, {6, 1}, true);
-        Plateau::setUnblocked(arr, {6, 4}, true);
-        Plateau::setUnblocked(arr, {11, 11}, true);
-        Plateau::setUnblocked(arr, {14, 11}, true);
-        Plateau::setUnblocked(arr, {8, 11}, true);
-        Plateau::setUnblocked(arr, {9, 3}, true);
-        Plateau::setUnblocked(arr, {9, 6}, true);
+        Board::setUnblocked(arr, {2, 3}, true);
+        Board::setUnblocked(arr, {4, 0}, true);
+        Board::setUnblocked(arr, {0, 0}, true);
+        Board::setUnblocked(arr, {6, 1}, true);
+        Board::setUnblocked(arr, {6, 4}, true);
+        Board::setUnblocked(arr, {11, 11}, true);
+        Board::setUnblocked(arr, {14, 11}, true);
+        Board::setUnblocked(arr, {8, 11}, true);
+        Board::setUnblocked(arr, {9, 3}, true);
+        Board::setUnblocked(arr, {9, 6}, true);
 
-        Plateau *board = new Plateau{arr};
+        Board *board = new Board{arr};
 
         Piece *psol{tetris_2->clone()};
         psol->trigger({2, 1});
         psol->trigger({7, 1});
         std::vector<Piece *> sol{psol};
 
-        Plateau *board2 = new Plateau{*board};
+        Board *board2 = new Board{*board};
         board2->addPiece(psquare4);
         board2->addPiece(tetris_2);
 
@@ -193,25 +193,25 @@ public:
     static int testisWin2()
     {
 
-        std::array<std::array<bool, Plateau::ROW_SIZE>, Plateau::COL_SIZE> unblocked{};
-        for (std::array<bool, Plateau::ROW_SIZE> &row : unblocked)
+        std::array<std::array<bool, Board::ROW_SIZE>, Board::COL_SIZE> unblocked{};
+        for (std::array<bool, Board::ROW_SIZE> &row : unblocked)
         {
             row.fill(true);
         }
-        Plateau p{unblocked};
+        Board p{unblocked};
 
         PieceBuilder pb{};
         pb.addBlock({1, 1}).addBlock({4, 1}).addBlock({7, 1}).addBlock({4, 4});
-        pb.setCouleur(VERT);
-        pb.addOperateurDeplacement(OUEST, {0, 1});
-        pb.addOperateurDeplacement(SUD, {4, 5});
-        pb.addOperateurSymetrie(HORIZONTALE, {4, 1});
-        pb.addOperateurDeplacement(EST, {8, 1});
+        pb.setColor(GREEN);
+        pb.addOperateurDeplacement(WEST, {0, 1});
+        pb.addOperateurDeplacement(SOUTH, {4, 5});
+        pb.addOperateurSymetrie(HORIZONTAL, {4, 1});
+        pb.addOperateurDeplacement(EAST, {8, 1});
         Piece *t1{pb.build()};
         PieceBuilder pb2{};
         pb2.addBlock({10, 10});
-        pb2.setCouleur(ROUGE);
-        pb2.addOperateurDeplacement(EST, {11, 10});
+        pb2.setColor(RED);
+        pb2.addOperateurDeplacement(EAST, {11, 10});
         Piece *t2{pb2.build()};
         p.addPiece(t1);
         p.addPiece(t2);
@@ -240,28 +240,28 @@ public:
 
         PieceBuilder pb{};
         pb.addBlock({1, 1}).addBlock({4, 1});
-        pb.setCouleur(VERT);
-        pb.addOperateurDeplacement(EST, {2, 1});
-        pb.addOperateurDeplacement(NORD, {1, 0});
+        pb.setColor(GREEN);
+        pb.addOperateurDeplacement(EAST, {2, 1});
+        pb.addOperateurDeplacement(NORTH, {1, 0});
         pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
         Piece *tetris_2{pb.build()};
 
         std::array<std::array<bool, 24>, 24> arr{};
 
-        Plateau::setUnblocked(arr, {2, 3}, true);
-        Plateau::setUnblocked(arr, {4, 0}, true);
-        Plateau::setUnblocked(arr, {0, 0}, true);
-        Plateau::setUnblocked(arr, {6, 1}, true);
-        Plateau::setUnblocked(arr, {6, 4}, true);
-        Plateau::setUnblocked(arr, {11, 11}, true);
-        Plateau::setUnblocked(arr, {14, 11}, true);
-        Plateau::setUnblocked(arr, {8, 11}, true);
-        Plateau::setUnblocked(arr, {9, 3}, true);
-        Plateau::setUnblocked(arr, {9, 6}, true);
+        Board::setUnblocked(arr, {2, 3}, true);
+        Board::setUnblocked(arr, {4, 0}, true);
+        Board::setUnblocked(arr, {0, 0}, true);
+        Board::setUnblocked(arr, {6, 1}, true);
+        Board::setUnblocked(arr, {6, 4}, true);
+        Board::setUnblocked(arr, {11, 11}, true);
+        Board::setUnblocked(arr, {14, 11}, true);
+        Board::setUnblocked(arr, {8, 11}, true);
+        Board::setUnblocked(arr, {9, 3}, true);
+        Board::setUnblocked(arr, {9, 6}, true);
 
-        Plateau *board = new Plateau{arr};
+        Board *board = new Board{arr};
 
-        // Plateau *board2 = new Plateau{*board};
+        // Board *board2 = new Board{*board};
         board->addPiece(tetris_2);
 
         std::string str_init_board{board->to_string_map()};
@@ -277,33 +277,33 @@ public:
         return b;
     }
 
-    static int testCopiePlateau()
+    static int testCopieBoard()
     {
 
         PieceBuilder pb{};
         pb.addBlock({1, 1}).addBlock({4, 1});
-        pb.setCouleur(VERT);
-        pb.addOperateurDeplacement(EST, {2, 1});
-        pb.addOperateurDeplacement(NORD, {1, 0});
+        pb.setColor(GREEN);
+        pb.addOperateurDeplacement(EAST, {2, 1});
+        pb.addOperateurDeplacement(NORTH, {1, 0});
         pb.addOperateurRotation(ANTIHORAIRE, {4, 1});
         Piece *tetris_2{pb.build()};
 
         std::array<std::array<bool, 24>, 24> arr{};
 
-        Plateau::setUnblocked(arr, {2, 3}, true);
-        Plateau::setUnblocked(arr, {4, 0}, true);
-        Plateau::setUnblocked(arr, {0, 0}, true);
-        Plateau::setUnblocked(arr, {6, 1}, true);
-        Plateau::setUnblocked(arr, {6, 4}, true);
-        Plateau::setUnblocked(arr, {11, 11}, true);
-        Plateau::setUnblocked(arr, {14, 11}, true);
-        Plateau::setUnblocked(arr, {8, 11}, true);
-        Plateau::setUnblocked(arr, {9, 3}, true);
-        Plateau::setUnblocked(arr, {9, 6}, true);
+        Board::setUnblocked(arr, {2, 3}, true);
+        Board::setUnblocked(arr, {4, 0}, true);
+        Board::setUnblocked(arr, {0, 0}, true);
+        Board::setUnblocked(arr, {6, 1}, true);
+        Board::setUnblocked(arr, {6, 4}, true);
+        Board::setUnblocked(arr, {11, 11}, true);
+        Board::setUnblocked(arr, {14, 11}, true);
+        Board::setUnblocked(arr, {8, 11}, true);
+        Board::setUnblocked(arr, {9, 3}, true);
+        Board::setUnblocked(arr, {9, 6}, true);
 
-        Plateau *board = new Plateau{arr};
+        Board *board = new Board{arr};
 
-        Plateau *board2 = new Plateau{*board};
+        Board *board2 = new Board{*board};
         board2->addPiece(tetris_2);
 
         bool b{true};
@@ -311,7 +311,7 @@ public:
         b = b && (board2->to_string_map() != board->to_string_map());
         board2->trigger({2, 1});
 
-        Plateau *board3 = new Plateau(*board2);
+        Board *board3 = new Board(*board2);
         b = b && board3->undo();
 
         delete board3;
@@ -320,7 +320,7 @@ public:
         return b;
     }
 
-    static int testAllPlateau()
+    static int testAllBoard()
     {
         int res = 0;
         std::cout << "testing : testAddUnblock";
@@ -354,7 +354,7 @@ public:
             std::cout << " Failed" << std::endl;
         }
         std::cout << "testing : testtrigger";
-        if (testPlateauTrigger())
+        if (testBoardTrigger())
         {
             std::cout << " Passed" << std::endl;
             res += 1;
@@ -393,8 +393,8 @@ public:
         {
             std::cout << " Failed" << std::endl;
         }
-        std::cout << "testing : testCopiePlateau";
-        if (testCopiePlateau())
+        std::cout << "testing : testCopieBoard";
+        if (testCopieBoard())
         {
             std::cout << " Passed" << std::endl;
             res += 1;

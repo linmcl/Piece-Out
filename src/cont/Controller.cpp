@@ -1,5 +1,5 @@
 #include "Controller.hpp"
-#include "../mod/Coordonnee.hpp"
+#include "../mod/Coordinate.hpp"
 #include <SFML/System/Sleep.hpp>
 #include <SFML/System/Time.hpp>
 #include <cstdlib>
@@ -10,12 +10,12 @@
 using namespace std;
 
 Controller::Controller(int i)
-  : model(i), wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
-		MARGIN_TOP + MARGIN_LEFT + NB_COL * TILE_SIZE, "Piece OUT") {}
+    : model(i), wm(MARGIN_LEFT + MARGIN_RIGHT + NB_COL * TILE_SIZE,
+                   MARGIN_TOP + MARGIN_LEFT + NB_COL * TILE_SIZE, "Piece OUT") {}
 
-bool Controller::trigger(const Coordonnee &c)
+bool Controller::trigger(const Coordinate &c)
 {
-  cout << "TRIGGER at "<< c << endl;
+  cout << "TRIGGER at " << c << endl;
   return model.triggerBoard(c);
 }
 
@@ -25,11 +25,11 @@ void Controller::runJeu()
   wm.display();
   while (wm.isWindowOpen())
   {
-    pair<Coordonnee, ACTIONS> lastAction = wm.getUserAction();
+    pair<Coordinate, ACTIONS> lastAction = wm.getUserAction();
     switch (lastAction.second)
     {
     case TRIGGER:
-      if (!(lastAction.first == Coordonnee{-1, -1}))
+      if (!(lastAction.first == Coordinate{-1, -1}))
       {
         if (trigger(lastAction.first))
         {
@@ -42,7 +42,7 @@ void Controller::runJeu()
           if (model.isWin())
           {
             wm.drawWintext();
-	  }
+          }
           wm.display();
         }
       }
@@ -62,9 +62,10 @@ void Controller::runJeu()
     case HELP:
       wm.clearView();
       wm.drawBoardView(model.get_unblocked(), model.get_map_concrete(), model.get_map_operateur(), model.get_map_soluce());
-      if (model.isWin()){
+      if (model.isWin())
+      {
         wm.drawWintext();
-	return;
+        return;
       }
       if (model.switchHelp())
       {

@@ -8,7 +8,7 @@
 
 /* fonctions d'initialisation , destructeur */
 
-OperateurSymetrie::OperateurSymetrie(Piece *source, Coordonnee position, OrientationSymetrie sens)
+OperateurSymetrie::OperateurSymetrie(Piece *source, Coordinate position, OrientationSymetrie sens)
     : PieceOperateur(source, position), sens{sens} {};
 
 OperateurSymetrie::OperateurSymetrie(const OperateurSymetrie &x)
@@ -22,12 +22,12 @@ void OperateurSymetrie::accept(const PieceOperateur &v) {
 }
 
 void OperateurSymetrie::mapOperateur(OperateurDeplacement& o) const{
-	if(sens==VERTICALE){
-        if(o.sens == EST || o.sens == OUEST){
+	if(sens==VERTICAL){
+        if(o.sens ==EAST|| o.sens == WEST){
             o.sens = (OrientationDeplacement) ((o.sens+2)%4);
         }
     }else {
-        if(o.sens == NORD || o.sens == SUD ){
+        if(o.sens == NORTH || o.sens == SOUTH ){
             o.sens = (OrientationDeplacement) ((o.sens+2)%4);
         } 
     }
@@ -39,16 +39,16 @@ void OperateurSymetrie::mapOperateur(OperateurSymetrie& o)const{
     //do nothing 
 }
 
-void OperateurSymetrie::mapPosition(Coordonnee & pos) const {
-    Coordonnee centre{position}; 
-    Coordonnee pivot{position};
+void OperateurSymetrie::mapPosition(Coordinate & pos) const {
+    Coordinate centre{position}; 
+    Coordinate pivot{position};
     int distX = pos.getX() - pivot.getX();
     int distY = pos.getY() - pivot.getY();
     switch (sens) {
-    case VERTICALE :
+    case VERTICAL :
       pos.setX(pivot.getX()- distX);
       break;
-    case HORIZONTALE :
+    case HORIZONTAL :
       pos.setY(pivot.getY()- distY);
       break;
     }

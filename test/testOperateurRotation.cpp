@@ -4,7 +4,7 @@
 #include "../src/mod/OperateurDeplacement.hpp"
 #include "../src/mod/OperateurRotation.hpp"
 #include "../src/mod/PieceConcrete.hpp"
-#include "../src/mod/Coordonnee.hpp"
+#include "../src/mod/Coordinate.hpp"
 #include "../src/mod/PieceBuilder.hpp"
 
 #define TEST_OPERATEURROTATION 3
@@ -22,19 +22,19 @@ static int testtriggerRotation1(){
     . build();
   
   //When
-  p->trigger(Coordonnee{-1,0});
+  p->trigger(Coordinate{-1,0});
 
   //assert
-  vector<Coordonnee> positions = p->getCoordinates();
-  bool a0 = positions[0] == Coordonnee { 0, 0 };
-  bool a1 = positions[1] == Coordonnee { 0, 1 };
-  bool a2 = positions[2] == Coordonnee { 0, 2 };
-  bool a3 = positions[3] == Coordonnee { 1, 0 };
-  bool a4 = positions[4] == Coordonnee { 1, 1 } && ((PieceOperateur * )p) ->getPosition() == Coordonnee{1,1};
-  bool a5 = positions[5] == Coordonnee { 1, 2 };
-  bool a6 = positions[6] == Coordonnee { 2, 0 };
-  bool a7 = positions[7] == Coordonnee { 2, 1 };
-  bool a8 = positions[8] == Coordonnee { 2, 2 };
+  vector<Coordinate> positions = p->getCoordinates();
+  bool a0 = positions[0] == Coordinate { 0, 0 };
+  bool a1 = positions[1] == Coordinate { 0, 1 };
+  bool a2 = positions[2] == Coordinate { 0, 2 };
+  bool a3 = positions[3] == Coordinate { 1, 0 };
+  bool a4 = positions[4] == Coordinate { 1, 1 } && ((PieceOperateur * )p) ->getPosition() == Coordinate{1,1};
+  bool a5 = positions[5] == Coordinate { 1, 2 };
+  bool a6 = positions[6] == Coordinate { 2, 0 };
+  bool a7 = positions[7] == Coordinate { 2, 1 };
+  bool a8 = positions[8] == Coordinate { 2, 2 };
 
   delete p; 
 
@@ -45,35 +45,35 @@ static int testtriggerRotation1(){
 static int testtriggerRotation2(){
   //With  
   PieceBuilder pb {};
-  Piece *p = pb.addOperateurRotation(HORAIRE, Coordonnee{4,1})
-    . addBlock(Coordonnee{4,4})
+  Piece *p = pb.addOperateurRotation(HORAIRE, Coordinate{4,1})
+    . addBlock(Coordinate{4,4})
     . build();
 
   //When
-  p->trigger(Coordonnee{4,1});
+  p->trigger(Coordinate{4,1});
 
   //assert
-  vector<Coordonnee> positions = p->getCoordinates();
-  bool a0 = positions[0] == Coordonnee { 5, 0 };
-  bool a1 = positions[1] == Coordonnee { 4, 0 };
-  bool a2 = positions[2] == Coordonnee { 3, 0 };
-  bool a3 = positions[3] == Coordonnee { 5, 1 };
-  bool a4 = positions[4] == Coordonnee { 4, 1 }&& ((PieceOperateur * )p) ->getPosition() == positions[4];
-  bool a5 = positions[5] == Coordonnee { 3, 1 };
-  bool a6 = positions[6] == Coordonnee { 5, 2 };
-  bool a7 = positions[7] == Coordonnee { 4, 2 };
-  bool a8 = positions[8] == Coordonnee { 3, 2 };
+  vector<Coordinate> positions = p->getCoordinates();
+  bool a0 = positions[0] == Coordinate { 5, 0 };
+  bool a1 = positions[1] == Coordinate { 4, 0 };
+  bool a2 = positions[2] == Coordinate { 3, 0 };
+  bool a3 = positions[3] == Coordinate { 5, 1 };
+  bool a4 = positions[4] == Coordinate { 4, 1 }&& ((PieceOperateur * )p) ->getPosition() == positions[4];
+  bool a5 = positions[5] == Coordinate { 3, 1 };
+  bool a6 = positions[6] == Coordinate { 5, 2 };
+  bool a7 = positions[7] == Coordinate { 4, 2 };
+  bool a8 = positions[8] == Coordinate { 3, 2 };
 
   
-  bool a10 = positions[9] == Coordonnee { 2, 0 };
-  bool a11 = positions[10] == Coordonnee { 1, 0 };
-  bool a12 = positions[11] == Coordonnee { 0, 0 };
-  bool a13 = positions[12] == Coordonnee { 2, 1 };
-  bool a14 = positions[13] == Coordonnee { 1, 1 };
-  bool a15 = positions[14] == Coordonnee { 0, 1 };
-  bool a16 = positions[15] == Coordonnee { 2, 2 };
-  bool a17 = positions[16] == Coordonnee { 1, 2 };
-  bool a18 = positions[17] == Coordonnee { 0, 2 };
+  bool a10 = positions[9] == Coordinate { 2, 0 };
+  bool a11 = positions[10] == Coordinate { 1, 0 };
+  bool a12 = positions[11] == Coordinate { 0, 0 };
+  bool a13 = positions[12] == Coordinate { 2, 1 };
+  bool a14 = positions[13] == Coordinate { 1, 1 };
+  bool a15 = positions[14] == Coordinate { 0, 1 };
+  bool a16 = positions[15] == Coordinate { 2, 2 };
+  bool a17 = positions[16] == Coordinate { 1, 2 };
+  bool a18 = positions[17] == Coordinate { 0, 2 };
   
 
   
@@ -88,34 +88,34 @@ static int testtriggerRotation2(){
 static int testtriggerRotation3(){
   //With  
   PieceBuilder pb {};
-  Piece *p = pb.addOperateurRotation(ANTIHORAIRE, Coordonnee{4,1})
-    . addBlock(Coordonnee{4,4})
+  Piece *p = pb.addOperateurRotation(ANTIHORAIRE, Coordinate{4,1})
+    . addBlock(Coordinate{4,4})
     . build();
 
   //When
-  p->trigger(Coordonnee{4,1});
+  p->trigger(Coordinate{4,1});
 
   //assert
-  vector<Coordonnee> positions = p->getCoordinates();  
-  bool a0 = positions[8] == Coordonnee { 5, 0 };
-  bool a1 = positions[7] == Coordonnee { 4, 0 };
-  bool a2 = positions[6] == Coordonnee { 3, 0 };
-  bool a3 = positions[5] == Coordonnee { 5, 1 };
-  bool a4 = positions[4] == Coordonnee { 4, 1 }&& ((PieceOperateur * )p) ->getPosition() == positions[4];
-  bool a5 = positions[3] == Coordonnee { 3, 1 };
-  bool a6 = positions[2] == Coordonnee { 5, 2 };
-  bool a7 = positions[1] == Coordonnee { 4, 2 };
-  bool a8 = positions[0] == Coordonnee { 3, 2 };
+  vector<Coordinate> positions = p->getCoordinates();  
+  bool a0 = positions[8] == Coordinate { 5, 0 };
+  bool a1 = positions[7] == Coordinate { 4, 0 };
+  bool a2 = positions[6] == Coordinate { 3, 0 };
+  bool a3 = positions[5] == Coordinate { 5, 1 };
+  bool a4 = positions[4] == Coordinate { 4, 1 }&& ((PieceOperateur * )p) ->getPosition() == positions[4];
+  bool a5 = positions[3] == Coordinate { 3, 1 };
+  bool a6 = positions[2] == Coordinate { 5, 2 };
+  bool a7 = positions[1] == Coordinate { 4, 2 };
+  bool a8 = positions[0] == Coordinate { 3, 2 };
 
-  bool a10 = positions[9] == Coordonnee { 6, 2 };
-  bool a11 = positions[10] == Coordonnee { 7, 2 };
-  bool a12 = positions[11] == Coordonnee { 8, 2 };
-  bool a13 = positions[12] == Coordonnee { 6, 1 };
-  bool a14 = positions[13] == Coordonnee { 7, 1 };
-  bool a15 = positions[14] == Coordonnee { 8, 1 };
-  bool a16 = positions[15] == Coordonnee { 6, 0 };
-  bool a17 = positions[16] == Coordonnee { 7, 0 };
-  bool a18 = positions[17] == Coordonnee { 8, 0 };
+  bool a10 = positions[9] == Coordinate { 6, 2 };
+  bool a11 = positions[10] == Coordinate { 7, 2 };
+  bool a12 = positions[11] == Coordinate { 8, 2 };
+  bool a13 = positions[12] == Coordinate { 6, 1 };
+  bool a14 = positions[13] == Coordinate { 7, 1 };
+  bool a15 = positions[14] == Coordinate { 8, 1 };
+  bool a16 = positions[15] == Coordinate { 6, 0 };
+  bool a17 = positions[16] == Coordinate { 7, 0 };
+  bool a18 = positions[17] == Coordinate { 8, 0 };
   
   delete p;
   

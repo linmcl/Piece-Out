@@ -13,14 +13,12 @@ private:
 
 public:
   Controller(int i);
-  // Fonctions pour le builder de plateau pas encore implementer (pour la creation de niveau)
-  bool PlateauBuildercreatePlateau();
-  bool PlateauBuilderInit();
+  // Fonctions pour le builder de board pas encore implementer (pour la creation de niveau)
 
   void runJeu();
   
 private : 
-  bool trigger(const Coordonnee &c);
+  bool trigger(const Coordinate &c);
 
 
 };

@@ -4,23 +4,23 @@
 #include <initializer_list>
 #include <iostream>
 #include <vector>
-#include "Coordonnee.hpp"
+#include "Coordinate.hpp"
 #include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
-#include "Couleurs.hpp"
+#include "Color.hpp"
 
 class PieceConcrete : public Piece
 {
 private:
-	std::vector<Coordonnee> coordinates;
-	Couleur col;
+	std::vector<Coordinate> coordinates;
+	Color col;
 
 public:
 	const static int BLOCK_SIZE = 3;
 
 	~PieceConcrete();
 
-	const std::vector<Coordonnee> &getCoordinates() const;
+	const std::vector<Coordinate> &getCoordinates() const;
 
 	virtual bool is_equivalent(const Piece &p) const;
 	std::string to_string_concrete() const;
@@ -28,16 +28,16 @@ public:
 	virtual Piece *clone() const;
 
 private:
-	PieceConcrete(std::initializer_list<Coordonnee> liste);
+	PieceConcrete(std::initializer_list<Coordinate> liste);
 	PieceConcrete();
 	PieceConcrete(const PieceConcrete &);
 
-	void addCoord(const Coordonnee& coord);
-	void addCoords(std::initializer_list<Coordonnee> liste);
-	void setCouleur(const Couleur& c);
-	virtual Couleur getCouleur() const;
+	void addCoord(const Coordinate& coord);
+	void addCoords(std::initializer_list<Coordinate> liste);
+	void setColor(const Color& c);
+	virtual Color getColor() const;
 
-	bool trigger(const Coordonnee &coord, Piece &origin);
+	bool trigger(const Coordinate &coord, Piece &origin);
 	void accept(const PieceOperateur &v);
 
 	PieceConcrete &operator=(const PieceConcrete &) = delete;
@@ -48,7 +48,7 @@ private:
 
 	friend class testPieceOperateur;
 	friend class testPieceConcrete;
-	friend class testPlateau;
+	friend class testBoard;
 };
 
 #endif

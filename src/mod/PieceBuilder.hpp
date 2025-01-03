@@ -2,8 +2,8 @@
 #ifndef _PIECEBUILDER
 #define _PIECEBUILDER
 
-#include "Coordonnee.hpp"
-#include "Couleurs.hpp"
+#include "Coordinate.hpp"
+#include "Color.hpp"
 #include "OperateurDeplacement.hpp"
 #include "OperateurRotation.hpp"
 #include "OperateurSymetrie.hpp"
@@ -16,12 +16,12 @@
 
 class PieceBuilder{
 private:
-  std::vector<Coordonnee> listeCoord;
-  std::vector<Coordonnee> listeCoordOp;
-  std::vector<Coordonnee> listeCentre;
+  std::vector<Coordinate> listeCoord;
+  std::vector<Coordinate> listeCoordOp;
+  std::vector<Coordinate> listeCentre;
   Piece* lastSource;
   PieceConcrete* pieceConcrete;
-  bool _addBlock(Coordonnee pos);
+  bool _addBlock(Coordinate pos);
   
 public:
 
@@ -31,18 +31,18 @@ public:
   PieceBuilder(const PieceBuilder& ) = delete ; 
 
   //Getteurs
-  const std::vector<Coordonnee> getListeCoord();
-  const std::vector<Coordonnee> getListeCoordOp();
-  const std::vector<Coordonnee> getListeCentre();
+  const std::vector<Coordinate> getListeCoord();
+  const std::vector<Coordinate> getListeCoordOp();
+  const std::vector<Coordinate> getListeCentre();
   const Piece* getLastSource();
   const PieceConcrete* getPieceConcrete();
 
   //Function to add "Blocks" to the shape
-  PieceBuilder& addOperateurDeplacement(const OrientationDeplacement&,const Coordonnee& pos);
-  PieceBuilder& addOperateurSymetrie(const OrientationSymetrie&,const Coordonnee& pos);
-  PieceBuilder& addOperateurRotation(const OrientationRotation&,const Coordonnee& pos);
-  PieceBuilder& addBlock(const Coordonnee& pos);
-  PieceBuilder& setCouleur(const Couleur col);
+  PieceBuilder& addOperateurDeplacement(const OrientationDeplacement&,const Coordinate& pos);
+  PieceBuilder& addOperateurSymetrie(const OrientationSymetrie&,const Coordinate& pos);
+  PieceBuilder& addOperateurRotation(const OrientationRotation&,const Coordinate& pos);
+  PieceBuilder& addBlock(const Coordinate& pos);
+  PieceBuilder& setColor(const Color col);
   
   //Function To build the shape
   Piece* build();

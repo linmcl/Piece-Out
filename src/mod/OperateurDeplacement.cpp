@@ -9,7 +9,7 @@
 
 /* fonctions Initialisation Destructeur */
 
-OperateurDeplacement::OperateurDeplacement(Piece* source, Coordonnee position, OrientationDeplacement sens) : PieceOperateur(source,position) , sens{sens} {};
+OperateurDeplacement::OperateurDeplacement(Piece* source, Coordinate position, OrientationDeplacement sens) : PieceOperateur(source,position) , sens{sens} {};
 OperateurDeplacement::OperateurDeplacement(const OperateurDeplacement& x):PieceOperateur{x},sens{x.sens} {};
 
 /* fonctions */
@@ -18,13 +18,13 @@ void OperateurDeplacement::accept(const PieceOperateur &v) {
 	v.visit(*this); 
 }
 
-void OperateurDeplacement::mapPosition(Coordonnee & pos) const {
+void OperateurDeplacement::mapPosition(Coordinate & pos) const {
   int s = PieceConcrete::BLOCK_SIZE;
   switch (sens) {
-  case NORD : pos.plus(0,-s); break;
-  case SUD : pos.plus(0,s); break;
-  case EST : pos.plus(s,0); break;
-  case OUEST : pos.plus(-s,0); break;
+  case NORTH : pos.plus(0,-s); break;
+  case SOUTH : pos.plus(0,s); break;
+  case EAST: pos.plus(s,0); break;
+  case WEST : pos.plus(-s,0); break;
   }
   
 }

@@ -144,7 +144,7 @@ void WindowManager::drawBoardView(const array<array<bool, NB_LIGNE>, NB_COL> &un
     window.draw(x);
 }
 
-void WindowManager::drawHelpIndicator(const Coordonnee &c)
+void WindowManager::drawHelpIndicator(const Coordinate &c)
 {
   if (c.getX() == -2 && c.getY() == -2)
     return;
@@ -192,7 +192,7 @@ void WindowManager::cleanSceneGeneral()
   general_scene.clear();
 }
 
-const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
+const pair<Coordinate, ACTIONS> WindowManager::getUserAction()
 {
   ACTIONS action = NONE;
 
@@ -241,7 +241,7 @@ const pair<Coordonnee, ACTIONS> WindowManager::getUserAction()
 	  }
       }
   }
-  return std::make_pair(Coordonnee{trig_x, trig_y}, action);
+  return std::make_pair(Coordinate{trig_x, trig_y}, action);
 }
 
 sf::Color WindowManager::charToColor(const std::string c)

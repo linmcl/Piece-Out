@@ -1,7 +1,7 @@
 #ifndef _PLATEAU
 #define _PLATEAU
 
-#include "Plateau.hpp"
+#include "Board.hpp"
 #include "PieceOperateur.hpp"
 #include "Piece.hpp"
 #include <iostream>
@@ -9,7 +9,7 @@
 #include <set>
 #include <array>
 
-class Plateau
+class Board
 {
 public:
     const static int ROW_SIZE = 24;
@@ -27,14 +27,14 @@ private:
     std::vector<std::vector<Piece *>> history;
 
 public:
-    ~Plateau();
-    Plateau(const Plateau &);
+    ~Board();
+    Board(const Board &);
 
     /* renvoie true si toute les Piece* de soluce possède un equivalent dans pieces*/
     bool is_win() const;
-    /*applique l'action au plateau selon la coordonée et met a jours history si il y a eu un changement d'etat*/
-    bool trigger(const Coordonnee &);
-    /* renvoi true et remet le plateau precedent si celui existe dans history sinon fait rien et renvoi false*/
+    /*applique l'action au board selon la coordonée et met a jours history si il y a eu un changement d'etat*/
+    bool trigger(const Coordinate &);
+    /* renvoi true et remet le board precedent si celui existe dans history sinon fait rien et renvoi false*/
     bool undo();
     bool historyIsEmpty()const; 
     std::array<std::array<std::string, ROW_SIZE>, COL_SIZE> get_map_concrete() const;
@@ -46,54 +46,54 @@ public:
     /* renvoie un string de mapOperator */
     std::string to_string_mapOperator() const;
 
-    bool operator==(const Plateau &) const;
-    bool operator<(const Plateau &) const;
+    bool operator==(const Board &) const;
+    bool operator<(const Board &) const;
 
 private:
-    Plateau(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> blocked);
+    Board(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> blocked);
 
     /*modifie unblocked en mettant à jours les coordonée ou c appartient , ne fait rien si impossible */
-    static bool setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordonnee &c,const bool value);
+    static bool setUnblocked(std::array<std::array<bool, ROW_SIZE>, COL_SIZE> &unblocked, const Coordinate &c,const bool value);
 
     /*ajoute la piece a soluce et vefifie que celle ci est correcte */
     bool addSoluce(Piece *);
 
-    /*remplace la solution du plateau avec [s] si elle est une solution correcte */
+    /*remplace la solution du board avec [s] si elle est une solution correcte */
     bool setSoluce(const std::vector<Piece *> s);
 
-    /* remplace la solution du plateau avec une solution crée a partir des pieces du plateau et [skey] */
-    bool setSoluce(const std::vector<Coordonnee> skey);
+    /* remplace la solution du board avec une solution crée a partir des pieces du board et [skey] */
+    bool setSoluce(const std::vector<Coordinate> skey);
 
-    /* renvoie true si le plateau contient deja une piece de meme reference que p */
+    /* renvoie true si le board contient deja une piece de meme reference que p */
     bool containPiece(const Piece *const p) const;
 
     /*ajoute la piece a pieces et modifie map en conséquence si elle est ajouté*/
     bool addPiece(Piece *);
 
     /* renvoie true si l'ensemble de coordonée de vector verifie les dimension COL_SIZE , ROW_SIZE et peut rentrer dans map et unblocked */
-    bool addPiecesfeatInBoard(const std::vector<Coordonnee>) const;
+    bool addPiecesfeatInBoard(const std::vector<Coordinate>) const;
 
     /*renvoie true si les coords de piece rentre bien dans unblocked et verifie les dimension COL_SIZE et ROW_SIZE*/
-    bool addSoluceFeatInBoard(const std::vector<Coordonnee>) const;
+    bool addSoluceFeatInBoard(const std::vector<Coordinate>) const;
 
     /* renvoie true si pieces ne contient que des pointeurs valide ,qui ne se superpoe pas et qui rentre dans unblocked */
     bool is_valid_set_of_pieces(const std::vector<Piece *> &pieces) const;
 
     /*met a jour la map qui correspond a Piece& (supposé juste) */
-    bool majMapFromPiece(Piece &, const std::vector<Coordonnee> &);
+    bool majMapFromPiece(Piece &, const std::vector<Coordinate> &);
     /*met a jour la map en fonctions de pieces (supposé juste) */
     bool majAllMap();
 
     /*met a jour la mapconcrete qui correspond a Piece& (supposé juste) */
-    bool majMapConcreteFromPiece(const Piece &, const std::vector<Coordonnee> &);
+    bool majMapConcreteFromPiece(const Piece &, const std::vector<Coordinate> &);
     /* met a jour la map en fonctions de pieces (supposé juste) */
     bool majAllMapConcrete();
     /*met a jour la mapOperator qui correspond a Piece& (supposé juste)*/
-    bool majMapOperatorFromPiece( Piece &, const std::vector<Coordonnee> &);
+    bool majMapOperatorFromPiece( Piece &, const std::vector<Coordinate> &);
     /*met a jour la mapOperateur en fonctions de pieces (supposé juste) */
     bool majAllMapOperator();
 
-    bool majMapSoluceFromPiece(const Piece &, const std::vector<Coordonnee> &);
+    bool majMapSoluceFromPiece(const Piece &, const std::vector<Coordinate> &);
 
     /* efface complement les données de map a nullptr */
     bool clearMap();
@@ -119,13 +119,13 @@ private:
     /* return une pair de string contenant le string map et mapOperateur de pieces */
     static std::pair<std::string, std::string> get_maps_from_pieces(std::vector<Piece *> pieces);
 
-    friend std::ostream &operator<<(std::ostream &out, const Plateau &b);
-    Plateau &operator=(const Plateau &) = delete;
+    friend std::ostream &operator<<(std::ostream &out, const Board &b);
+    Board &operator=(const Board &) = delete;
 
-    friend class PlateauNode;
-    friend class PlateauBuilder;
+    friend class BoardNode;
+    friend class BoardBuilder;
 
-    friend class testPlateau;
+    friend class testBoard;
 };
 /*return true if pieces1 is equivalently include in pieces2 */
 bool is_equivalently_include(std::vector<Piece *> pieces1, std::vector<Piece *> pieces2);

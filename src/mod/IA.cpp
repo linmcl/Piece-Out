@@ -1,5 +1,5 @@
 #include "IA.hpp"
-#include "PlateauNode.hpp"
+#include "BoardNode.hpp"
 
 IA::IA() : database{} {};
 
@@ -9,20 +9,20 @@ IA &IA::getInstance()
     return instance;
 }
 
-std::vector<Coordonnee> IA::query_solution(const Plateau &board)
+std::vector<Coordinate> IA::query_solution(const Board &board)
 {
     if (database.find(board) == database.end())
     {
-        database[board] = PlateauNode::DijkstraSoluce(board, -1, true).second;
+        database[board] = BoardNode::DijkstraSoluce(board, -1, true).second;
     }
     return database[board];
 }
 
-void IA::load_solution(const Plateau &board, const std::vector<Coordonnee> &soluce)
+void IA::load_solution(const Board &board, const std::vector<Coordinate> &soluce)
 {
     if (database.find(board) == database.end())
     {
-        database[board] = std::vector<Coordonnee>{soluce};
+        database[board] = std::vector<Coordinate>{soluce};
     }
 }
 

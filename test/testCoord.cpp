@@ -1,5 +1,5 @@
 #include <iostream>
-#include "../src/mod/Coordonnee.hpp"
+#include "../src/mod/Coordinate.hpp"
 
 #define TEST_COORD 9
 
@@ -12,7 +12,7 @@ public:
 
 static int testGetX() {
   //With
-  Coordonnee a{42, 0};
+  Coordinate a{42, 0};
   
   //When
   int b = a.getX();
@@ -23,7 +23,7 @@ static int testGetX() {
 
 static int testGetY() {
   //With
-  Coordonnee a{0, 42};
+  Coordinate a{0, 42};
 
   //When
   int b = a.getY();
@@ -34,11 +34,11 @@ static int testGetY() {
 
 static int testOpPlus() {
   //With
-  Coordonnee a{2, 3};
-  Coordonnee b{3, 2};
+  Coordinate a{2, 3};
+  Coordinate b{3, 2};
 
   //When
-  Coordonnee c = a + b;
+  Coordinate c = a + b;
   
   //Assert
   return c.getX() == 5 && c.getY() == 5;
@@ -46,9 +46,9 @@ static int testOpPlus() {
 
 static int testOpEq() {
   //With
-  Coordonnee a{2, 3};
-  Coordonnee b{3, 2};
-  Coordonnee c{3, 2};
+  Coordinate a{2, 3};
+  Coordinate b{3, 2};
+  Coordinate c{3, 2};
 
   //When
   bool d = a == b;
@@ -60,11 +60,11 @@ static int testOpEq() {
 
 static int testOpMoins() {
   //With
-  Coordonnee a{2, 3};
-  Coordonnee b{3, 2};
+  Coordinate a{2, 3};
+  Coordinate b{3, 2};
 
   //When
-  Coordonnee c = a - b;
+  Coordinate c = a - b;
   
   //Assert
   return c.getX() == -1 && c.getY() == 1;
@@ -72,8 +72,8 @@ static int testOpMoins() {
 
 static int testOpPlusEq() {
   //With
-  Coordonnee a{2, 3};
-  Coordonnee b{3, 2};
+  Coordinate a{2, 3};
+  Coordinate b{3, 2};
   
   //When
   a+=b;
@@ -84,8 +84,8 @@ static int testOpPlusEq() {
 
 static int testOPMoinsEq() {
   //With
-  Coordonnee a{2, 3};
-  Coordonnee b{3, 2};
+  Coordinate a{2, 3};
+  Coordinate b{3, 2};
   
   //When
   a-=b;
@@ -96,7 +96,7 @@ static int testOPMoinsEq() {
 
 static int testFoncPlus() {
   //With
-  Coordonnee a{2, 3};
+  Coordinate a{2, 3};
   
   //When
   a.plus(3, 2);
@@ -107,7 +107,7 @@ static int testFoncPlus() {
 
 static int testFoncMoins() {
   //With
-  Coordonnee a{2, 3};
+  Coordinate a{2, 3};
   
   //When
   a.moins(3, 2);

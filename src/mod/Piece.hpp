@@ -3,11 +3,11 @@
 
 #include <utility>
 #include <vector>
-#include "Coordonnee.hpp"
+#include "Coordinate.hpp"
 #include "OrientationDeplacement.hpp"
 #include "OrientationRotation.hpp"
 #include "OrientationSymetrie.hpp"
-#include "Couleurs.hpp"
+#include "Color.hpp"
 
 class PieceOperateur;
 
@@ -18,10 +18,10 @@ public:
 	virtual ~Piece();
 	Piece(const Piece &) = delete;
 
-	bool trigger(const Coordonnee &coord);
+	bool trigger(const Coordinate &coord);
 
-	virtual const std::vector<Coordonnee> &getCoordinates() const = 0;
-	virtual Couleur getCouleur() const = 0;
+	virtual const std::vector<Coordinate> &getCoordinates() const = 0;
+	virtual Color getColor() const = 0;
 
 	virtual bool is_equivalent(const Piece &p) const = 0;
 	virtual std::string to_string_concrete() const = 0;
@@ -30,7 +30,7 @@ public:
 	friend std::ostream &operator<<(std::ostream &out, const Piece &);
 
 private:
-	virtual bool trigger(const Coordonnee &coord, Piece &origin) = 0;
+	virtual bool trigger(const Coordinate &coord, Piece &origin) = 0;
 	virtual void accept(const PieceOperateur &v) = 0;
 
 	/* two Piece are equals if theire concrete coordinate are the same*/

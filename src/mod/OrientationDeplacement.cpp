@@ -5,13 +5,13 @@
 std::string to_string_orientationDeplacement(OrientationDeplacement o ){
     switch (o)
     {
-    case NORD:
-        return "nord";
+    case NORTH:
+        return "NORTH";
         break;
-    case SUD:
-        return "sud";
+    case SOUTH:
+        return "SOUTH";
         break;
-    case EST:
+    case EAST:
         return "est";
         break;
     default:

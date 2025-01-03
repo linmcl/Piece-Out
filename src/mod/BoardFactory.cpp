@@ -1,50 +1,50 @@
 
-#include "PlateauFactory.hpp"
-#include "Couleurs.hpp"
+#include "BoardFactory.hpp"
+#include "Color.hpp"
 #include "OrientationDeplacement.hpp"
 #include "OrientationRotation.hpp"
 #include "OrientationSymetrie.hpp"
 #include "Piece.hpp"
-#include "PlateauBuilder.hpp"
+#include "BoardBuilder.hpp"
 #include "PieceBuilder.hpp"
 #include <iostream>
 
-Plateau *PlateauFactory::createPlateau(int id)
+Board *BoardFactory::createBoard(int id)
 {
     switch (id)
     {
     case 1:
-        return createPlateau1();
+        return createBoard1();
         break;
     case 2:
-        return createPlateau2();
+        return createBoard2();
     case 3:
-        return createPlateau3();
+        return createBoard3();
     case 4:
-        return createPlateau4();
+        return createBoard4();
     case 5 :
-      return createPlateau5();
+      return createBoard5();
     case 6 :
-      return createPlateau6();
+      return createBoard6();
     default:
       throw std::invalid_argument("Invalid ID of board");
       break;
     }
 };
 
-Plateau *PlateauFactory::createPlateau1()
+Board *BoardFactory::createBoard1()
 {
 
-    PlateauBuilder bb{};
+    BoardBuilder bb{};
     bb.setUnblockAllFalse()
         .setRowUnblocked({0, 11}, true)
         .setUnblocked({19, 11}, false)
         .setUnblocked({22, 11}, false);
 
     PieceBuilder pb{};
-    pb.addOperateurDeplacement(EST, {2, 10})
-        .addOperateurDeplacement(OUEST, {0, 10})
-        .setCouleur(ROUGE);
+    pb.addOperateurDeplacement(EAST, {2, 10})
+        .addOperateurDeplacement(WEST, {0, 10})
+        .setColor(RED);
 
     Piece *p1{pb.build()};
 
@@ -57,14 +57,14 @@ Plateau *PlateauFactory::createPlateau1()
 
     bb.addPiece(p1);
     bb.addSoluce(p1sol);
-    Plateau *res{bb.build()};
+    Board *res{bb.build()};
 
     return res;
 }
 
-Plateau *PlateauFactory::createPlateau2()
+Board *BoardFactory::createBoard2()
 {
-    PlateauBuilder bb{};
+    BoardBuilder bb{};
     bb.setUnblockAllFalse()
         .setUnblocked({1, 13}, true)
         .setUnblocked({4, 13}, true)
@@ -81,11 +81,11 @@ Plateau *PlateauFactory::createPlateau2()
         .setUnblocked({10, 1}, true);
 
     PieceBuilder pb{};
-    pb.addOperateurDeplacement(EST, {2, 13})
-        .addOperateurDeplacement(OUEST, {0, 13})
-        .addOperateurDeplacement(NORD, {1, 12})
-        .addOperateurDeplacement(SUD, {1, 14})
-        .setCouleur(ROUGE);
+    pb.addOperateurDeplacement(EAST, {2, 13})
+        .addOperateurDeplacement(WEST, {0, 13})
+        .addOperateurDeplacement(NORTH, {1, 12})
+        .addOperateurDeplacement(SOUTH, {1, 14})
+        .setColor(RED);
     Piece *p1{pb.build()};
 
     PieceBuilder pb2{};
@@ -94,7 +94,7 @@ Plateau *PlateauFactory::createPlateau2()
         .addBlock({13, 10})
         .addBlock({13, 7})
         .addOperateurRotation(ANTIHORAIRE, {10, 10})
-        .setCouleur(ROSE);
+        .setColor(PINK);
     Piece *p2{pb2.build()};
 
     Piece *p1sol(p1->clone());
@@ -109,14 +109,14 @@ Plateau *PlateauFactory::createPlateau2()
     bb.addPiece(p1);
     bb.addPiece(p2);
     bb.addSoluce(p1sol);
-    Plateau *res{bb.build()};
+    Board *res{bb.build()};
 
     return res;
 }
 
-Plateau *PlateauFactory::createPlateau3()
+Board *BoardFactory::createBoard3()
 {
-    PlateauBuilder bb{};
+    BoardBuilder bb{};
     bb.setUnblockAllFalse()
         .setColUnblocked({10, 0}, true)
         .setUnblocked({7, 7}, true)
@@ -126,19 +126,19 @@ Plateau *PlateauFactory::createPlateau3()
         .setUnblocked({13, 13}, true);
 
     PieceBuilder pb1{};
-    pb1.addOperateurDeplacement(OUEST, {9, 19})
-        .addOperateurDeplacement(EST, {11, 19})
-        .addOperateurDeplacement(SUD, {10, 20})
-        .addOperateurDeplacement(NORD, {10, 18})
-        .setCouleur(ROSE);
+    pb1.addOperateurDeplacement(WEST, {9, 19})
+        .addOperateurDeplacement(EAST, {11, 19})
+        .addOperateurDeplacement(SOUTH, {10, 20})
+        .addOperateurDeplacement(NORTH, {10, 18})
+        .setColor(PINK);
     Piece *p1{pb1.build()};
 
     PieceBuilder pb2{};
     pb2.addOperateurRotation(ANTIHORAIRE, {10, 10})
-        .addOperateurDeplacement(OUEST, {7, 10})
-        .addOperateurDeplacement(EST, {13, 10})
+        .addOperateurDeplacement(WEST, {7, 10})
+        .addOperateurDeplacement(EAST, {13, 10})
         .addBlock({13, 7})
-        .setCouleur(VERT);
+        .setColor(GREEN);
     Piece *p2{pb2.build()};
 
     Piece *p1sol{p1->clone()};
@@ -152,14 +152,14 @@ Plateau *PlateauFactory::createPlateau3()
     bb.addPiece(p1)
         .addPiece(p2)
         .addSoluce(p1sol);
-    Plateau *res{bb.build()};
+    Board *res{bb.build()};
     return res;
 }
 
-Plateau *PlateauFactory::createPlateau4()
+Board *BoardFactory::createBoard4()
 {
 
-    PlateauBuilder bb{};
+    BoardBuilder bb{};
     bb.setUnblockAllFalse()
         .setUnblocked({{4, 1}, {10, 1}, {13, 1}}, true)
         .setUnblocked({{1, 4}, {4, 4}, {7, 4}, {10, 4}, {13, 4}, {16, 4}}, true)
@@ -170,28 +170,28 @@ Plateau *PlateauFactory::createPlateau4()
         .setUnblocked({{1, 19}, {4, 19}, {7, 19}, {10, 19}}, true);
 
     PieceBuilder pb1{};
-    pb1.addOperateurDeplacement(NORD, {13, 4})
-        .addOperateurDeplacement(SUD, {13, 10})
+    pb1.addOperateurDeplacement(NORTH, {13, 4})
+        .addOperateurDeplacement(SOUTH, {13, 10})
         .addOperateurRotation(ANTIHORAIRE, {13, 7})
         .addBlock({4, 4})
-        .setCouleur(ROUGE);
+        .setColor(RED);
     Piece *p1{pb1.build()};
 
     PieceBuilder pb2{};
     pb2.addBlock({4, 13})
 
-        .addOperateurDeplacement(NORD, {7, 10})
-        .addOperateurDeplacement(SUD, {7, 16})
+        .addOperateurDeplacement(NORTH, {7, 10})
+        .addOperateurDeplacement(SOUTH, {7, 16})
         .addOperateurRotation(HORAIRE, {7, 13})
-        .setCouleur(VERT);
+        .setColor(GREEN);
     Piece *p2{pb2.build()};
 
     PieceBuilder pb3{};
     pb3.addBlock({13, 16})
         .addBlock({16, 16})
-        .addOperateurSymetrie(HORIZONTALE, {16, 13})
+        .addOperateurSymetrie(HORIZONTAL, {16, 13})
         .addBlock({16, 10})
-        .setCouleur(BLEU);
+        .setColor(BLUE);
     Piece *p3{pb3.build()};
 
     Piece *p1sol{p1->clone()};
@@ -205,15 +205,15 @@ Plateau *PlateauFactory::createPlateau4()
     bb.addPiece(p2);
     bb.addPiece(p3);
     bb.addSoluce(p1sol);
-    Plateau *res{bb.build()};
+    Board *res{bb.build()};
     return res;
 }
 
 
-Plateau *PlateauFactory::createPlateau5()
+Board *BoardFactory::createBoard5()
 {
   
-   PlateauBuilder bb{};
+   BoardBuilder bb{};
    bb.setUnblockAllFalse()
        .setColUnblocked({9, 5}, true)
        .setColUnblocked({12, 5}, true)
@@ -236,19 +236,19 @@ Plateau *PlateauFactory::createPlateau5()
      .setUnblocked({16, 14}, false);
    
     PieceBuilder pb{};
-    pb.addOperateurDeplacement(SUD, {13, 14})
-      .addOperateurDeplacement(NORD, {13, 12})
-        .setCouleur(ROUGE);
+    pb.addOperateurDeplacement(SOUTH, {13, 14})
+      .addOperateurDeplacement(NORTH, {13, 12})
+        .setColor(RED);
 
     PieceBuilder pb2{};
-    pb2.addOperateurDeplacement(OUEST, {9, 10})
-      .addOperateurDeplacement(EST, {14, 10})
+    pb2.addOperateurDeplacement(WEST, {9, 10})
+      .addOperateurDeplacement(EAST, {14, 10})
       .addBlock({13, 7}).addBlock({10,13})
-        .setCouleur(BLEU);
+        .setColor(BLUE);
 
     PieceBuilder pb3{};
     pb3.addBlock({10,7}).addBlock({13,4}).addBlock({10,1})
-      .addOperateurRotation(ANTIHORAIRE, {10,4}).setCouleur(VERT);
+      .addOperateurRotation(ANTIHORAIRE, {10,4}).setColor(GREEN);
 
     Piece *p1{pb.build()};
     Piece *p2{pb2.build()};
@@ -264,15 +264,15 @@ Plateau *PlateauFactory::createPlateau5()
     bb.addPiece(p2);
     bb.addPiece(p3);
     bb.addSoluce(p1sol);
-    Plateau *res{bb.build()};
+    Board *res{bb.build()};
 
     return res;
 }
 
-Plateau *PlateauFactory::createPlateau6()
+Board *BoardFactory::createBoard6()
 {
   
-   PlateauBuilder bb{};
+   BoardBuilder bb{};
    bb.setUnblockAllFalse()
        .setUnblocked({22, 10}, true)
        .setUnblocked({19, 10}, true)
@@ -292,10 +292,10 @@ Plateau *PlateauFactory::createPlateau6()
      ;
    
     PieceBuilder pb{};
-    pb.addOperateurSymetrie(HORIZONTALE,{22,10}).
+    pb.addOperateurSymetrie(HORIZONTAL,{22,10}).
       addOperateurRotation(ANTIHORAIRE, {19, 10})
-      .addOperateurSymetrie(VERTICALE, {16,10})
-      .setCouleur(VERT);
+      .addOperateurSymetrie(VERTICAL, {16,10})
+      .setColor(GREEN);
 
     Piece *p1{pb.build()};
     
@@ -308,7 +308,7 @@ Plateau *PlateauFactory::createPlateau6()
     
     bb.addPiece(p1);
     bb.addSoluce(p1sol);
-    Plateau *res{bb.build()};
+    Board *res{bb.build()};
 
     return res;
 }

@@ -16,8 +16,8 @@ public:
 static int testConstructorPieceOperateur(){
     //With
     PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-    Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},EST};
-    Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[2]},SUD);
+    Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},EAST};
+    Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[2]},SOUTH);
     bool b =  &tetris_L->getCoordinates()[0] != &((PieceOperateur*)p)->getPosition() && &tetris_L->getCoordinates()[2] != &((PieceOperateur*)p1)->getPosition();
     b = b && tetris_L->getCoordinates()[0] == ((PieceOperateur*)p)->getPosition() && tetris_L->getCoordinates()[2] == ((PieceOperateur*)p1)->getPosition();
 
@@ -28,24 +28,24 @@ static int testConstructorPieceOperateur(){
 static int testTrigger(){
     bool b =1;
     PieceConcrete * tetris_L = new PieceConcrete({{0, 0}, {0, 1}, {0, 2}, {1, 2}}) ;
-    Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},EST};
-    Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[1]},SUD);
+    Piece *p = new OperateurDeplacement{tetris_L,{tetris_L->getCoordinates()[0]},EAST};
+    Piece *p1 = new OperateurDeplacement(p,{tetris_L->getCoordinates()[1]},SOUTH);
     Piece *p2 = new OperateurRotation(p1,{tetris_L->getCoordinates()[3]},ANTIHORAIRE);
   
     p2->trigger({0,1});
     std::cout << *p2 << std::endl;
-    const vector<Coordonnee>& c1 = p2->getCoordinates();
-    b = b && c1[0]==Coordonnee{0,3};
-    b = b && c1[1]==Coordonnee{0,4};
-    b = b && c1[2]==Coordonnee{0,5};
-    b = b && c1[3]==Coordonnee{1,5};
+    const vector<Coordinate>& c1 = p2->getCoordinates();
+    b = b && c1[0]==Coordinate{0,3};
+    b = b && c1[1]==Coordinate{0,4};
+    b = b && c1[2]==Coordinate{0,5};
+    b = b && c1[3]==Coordinate{1,5};
 
     p2->trigger({0,3});
     std::cout<<*p2 << std::endl;
-    b = b && c1[0]==Coordonnee{3,3};
-    b = b && c1[1]==Coordonnee{3,4};
-    b = b && c1[2]==Coordonnee{3,5};
-    b = b && c1[3]==Coordonnee{4,5};
+    b = b && c1[0]==Coordinate{3,3};
+    b = b && c1[1]==Coordinate{3,4};
+    b = b && c1[2]==Coordinate{3,5};
+    b = b && c1[3]==Coordinate{4,5};
    
 
     delete p2; 

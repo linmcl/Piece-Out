@@ -8,7 +8,7 @@
 
 /* fonctions d'initialisation , destructeur */
 
-OperateurRotation::OperateurRotation(Piece * source, Coordonnee  position, OrientationRotation sens) : PieceOperateur(source,position) , sens{sens} {};
+OperateurRotation::OperateurRotation(Piece * source, Coordinate  position, OrientationRotation sens) : PieceOperateur(source,position) , sens{sens} {};
 OperateurRotation::OperateurRotation(const OperateurRotation& x):PieceOperateur{x},sens{x.sens} {};
 /* fonctions */
 
@@ -16,9 +16,9 @@ void OperateurRotation::accept(const PieceOperateur &v) {
 	v.visit(*this); 
 }
 
-void OperateurRotation::mapPosition(Coordonnee & pos) const {
-    Coordonnee centre{position}; 
-    Coordonnee tmppos(pos);
+void OperateurRotation::mapPosition(Coordinate & pos) const {
+    Coordinate centre{position}; 
+    Coordinate tmppos(pos);
 	switch (sens) {
 		case ANTIHORAIRE :  
             pos.setX((tmppos.getY()-centre.getY())+centre.getX());

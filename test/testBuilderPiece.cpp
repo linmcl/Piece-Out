@@ -14,7 +14,7 @@ static int testAddOpSymRotWithoutBlock (){
   PieceBuilder pBuilder{};
   
   //When
-  pBuilder.addOperateurSymetrie(HORIZONTALE, Coordonnee{1,1});
+  pBuilder.addOperateurSymetrie(HORIZONTAL, Coordinate{1,1});
 
   //assert
   bool a =  pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
@@ -31,8 +31,8 @@ static int testAddOpSymRotOnExistentBlock(){
   PieceBuilder pBuilder{};
   
   //When
-  pBuilder.addBlock(Coordonnee{1,1});
-  pBuilder.addOperateurSymetrie(HORIZONTALE, Coordonnee{1,1});
+  pBuilder.addBlock(Coordinate{1,1});
+  pBuilder.addOperateurSymetrie(HORIZONTAL, Coordinate{1,1});
 
   //assert
   bool a = pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
@@ -50,11 +50,11 @@ static int testAddOpSymRotBesideExistentBlock(){
   PieceBuilder pBuilder{};
   
   //When
-  pBuilder.addBlock(Coordonnee{4,4})
-    .addOperateurRotation(ANTIHORAIRE, Coordonnee{4,1})
-    .addOperateurSymetrie(HORIZONTALE, Coordonnee{1,4})
-    .addOperateurRotation(ANTIHORAIRE, Coordonnee{4,7})
-    .addOperateurRotation(ANTIHORAIRE, Coordonnee{7,4});
+  pBuilder.addBlock(Coordinate{4,4})
+    .addOperateurRotation(ANTIHORAIRE, Coordinate{4,1})
+    .addOperateurSymetrie(HORIZONTAL, Coordinate{1,4})
+    .addOperateurRotation(ANTIHORAIRE, Coordinate{4,7})
+    .addOperateurRotation(ANTIHORAIRE, Coordinate{7,4});
 
   
   
@@ -74,7 +74,7 @@ static int testAddDeplacementWithoutBlock(){
   PieceBuilder pBuilder{};
   
   //When
-  pBuilder.addOperateurDeplacement(NORD, Coordonnee{0,1});
+  pBuilder.addOperateurDeplacement(NORTH, Coordinate{0,1});
   
   //assert
   bool a =  pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
@@ -93,8 +93,8 @@ static int testAddDeplacementOnExistentBlock(){
   PieceBuilder pBuilder{};
   
   //When
-  pBuilder.addBlock(Coordonnee{1,1})
-    .addOperateurDeplacement(NORD, Coordonnee{0,1});
+  pBuilder.addBlock(Coordinate{1,1})
+    .addOperateurDeplacement(NORTH, Coordinate{0,1});
   
   //assert
   bool a = pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
@@ -113,11 +113,11 @@ static int testAddMutipleDeplacementOnExistentBlock(){
   PieceBuilder pBuilder{};
   
   //When
-  pBuilder.addBlock(Coordonnee{1,1})
-    . addOperateurDeplacement(NORD, Coordonnee{0,1})
-    . addOperateurDeplacement(OUEST, Coordonnee{0,0})
-    . addOperateurDeplacement(SUD, Coordonnee{2,0})
-    . addOperateurDeplacement(EST, Coordonnee{0,2});
+  pBuilder.addBlock(Coordinate{1,1})
+    . addOperateurDeplacement(NORTH, Coordinate{0,1})
+    . addOperateurDeplacement(WEST, Coordinate{0,0})
+    . addOperateurDeplacement(SOUTH, Coordinate{2,0})
+    . addOperateurDeplacement(EAST, Coordinate{0,2});
 
   //assert
   bool a = pBuilder.getLastSource() != nullptr && pBuilder.getPieceConcrete() != nullptr
@@ -135,11 +135,11 @@ static int testAddOpDeplacementBesideExistentBlock(){
   PieceBuilder pBuilder{};
   
   //When
-  pBuilder.addBlock(Coordonnee{4,4})
-    . addOperateurDeplacement(NORD, Coordonnee{4,1})
-    . addOperateurDeplacement(EST, Coordonnee{1,4})
-    . addOperateurDeplacement(OUEST, Coordonnee{4,7})
-    . addOperateurDeplacement(SUD, Coordonnee{7,4});
+  pBuilder.addBlock(Coordinate{4,4})
+    . addOperateurDeplacement(NORTH, Coordinate{4,1})
+    . addOperateurDeplacement(EAST, Coordinate{1,4})
+    . addOperateurDeplacement(WEST, Coordinate{4,7})
+    . addOperateurDeplacement(SOUTH, Coordinate{7,4});
 
   
   Piece* a  = pBuilder.build();

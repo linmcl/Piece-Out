@@ -3,11 +3,11 @@
 #include "PieceConcrete.hpp"
 #include <iostream>
 #include <utility>
-#include "Coordonnee.hpp"
+#include "Coordinate.hpp"
 
 /* fonctions Initialisation Destructeur*/
 
-PieceOperateur::PieceOperateur(Piece* source,Coordonnee position): source{source},position{position} {
+PieceOperateur::PieceOperateur(Piece* source,Coordinate position): source{source},position{position} {
 }
 PieceOperateur::~PieceOperateur() {
 	delete source ; 
@@ -18,14 +18,14 @@ PieceOperateur::PieceOperateur(const PieceOperateur& x):source{x.source->clone()
 
 /* fonctions Setter Getter*/
 
-const Coordonnee& PieceOperateur::getPosition() const {
+const Coordinate& PieceOperateur::getPosition() const {
 	return this->position ;
 }
 
  /* fonctions */
 
-const std::vector<Coordonnee>& PieceOperateur::getCoordinates() const {return source->getCoordinates();}
-bool PieceOperateur::trigger(const Coordonnee & relativePos, Piece &origin) {
+const std::vector<Coordinate>& PieceOperateur::getCoordinates() const {return source->getCoordinates();}
+bool PieceOperateur::trigger(const Coordinate & relativePos, Piece &origin) {
 	if (relativePos==position) {
 		origin.accept(*this); 
 		return true ;
@@ -36,23 +36,23 @@ bool PieceOperateur::trigger(const Coordonnee & relativePos, Piece &origin) {
 }
 
 void PieceOperateur::visit(PieceConcrete &p) const { 
-	for(Coordonnee& x : p.coordinates) mapPosition(x);
+	for(Coordinate& x : p.coordinates) mapPosition(x);
 }
 
 std::string PieceOperateur::to_string_concrete()const{
 	return source->to_string_concrete();
 } 
 
-void PieceOperateur::get_all_operator(std::vector<std::pair<Coordonnee,std::string>>& vect)const {
-	vect.push_back(std::make_pair(Coordonnee{position},to_string_operator()));
+void PieceOperateur::get_all_operator(std::vector<std::pair<Coordinate,std::string>>& vect)const {
+	vect.push_back(std::make_pair(Coordinate{position},to_string_operator()));
 	PieceOperateur* ptr = dynamic_cast<PieceOperateur*>(source);
 	if(ptr!= nullptr){
 		ptr->get_all_operator(vect);
 	}
 }; 
 
-Couleur PieceOperateur::getCouleur()const{
-	return source->getCouleur();
+Color PieceOperateur::getColor()const{
+	return source->getColor();
 }
 
 

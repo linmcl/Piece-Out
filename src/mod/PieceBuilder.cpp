@@ -1,5 +1,5 @@
 #include "PieceBuilder.hpp"
-#include "Coordonnee.hpp"
+#include "Coordinate.hpp"
 #include "OperateurDeplacement.hpp"
 #include "OperateurRotation.hpp"
 #include "Piece.hpp"
@@ -10,7 +10,7 @@
 
 PieceBuilder::PieceBuilder(): listeCoord{}, listeCoordOp{}, lastSource(nullptr), pieceConcrete(nullptr) {}
 
-PieceBuilder& PieceBuilder::addOperateurDeplacement(const OrientationDeplacement& orDep,const  Coordonnee& pos){
+PieceBuilder& PieceBuilder::addOperateurDeplacement(const OrientationDeplacement& orDep,const  Coordinate& pos){
   //On a pas encore ajouter "Block" dans la Piece
   if(pieceConcrete == nullptr){
     pieceConcrete = new PieceConcrete();
@@ -31,7 +31,7 @@ PieceBuilder& PieceBuilder::addOperateurDeplacement(const OrientationDeplacement
       //On ajoute un "block"
       int xPos = pos.getX() % 3 == 1 ? pos.getX() : pos.getX()/3 * 3 +1 ;
       int yPos = pos.getY() % 3 == 1 ? pos.getY() : pos.getY()/3 * 3 +1;
-      Coordonnee tmpPos {xPos, yPos};
+      Coordinate tmpPos {xPos, yPos};
       if(!(tmpPos.getX()%3 == 1 && tmpPos.getY()%3 == 1) || !this->_addBlock(tmpPos)){
 	std::cerr<<"Erreur le block n'a pas été ajouter"<<std::endl;
 	return *this;
@@ -49,7 +49,7 @@ PieceBuilder& PieceBuilder::addOperateurDeplacement(const OrientationDeplacement
 
 
 
-PieceBuilder& PieceBuilder::addOperateurSymetrie(const OrientationSymetrie& opSym,const  Coordonnee& pos){
+PieceBuilder& PieceBuilder::addOperateurSymetrie(const OrientationSymetrie& opSym,const  Coordinate& pos){
   if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
     //On a pas encore ajouter "Block" dans la Piece
     if(pieceConcrete == nullptr){
@@ -88,7 +88,7 @@ PieceBuilder& PieceBuilder::addOperateurSymetrie(const OrientationSymetrie& opSy
 }
 
 
-PieceBuilder& PieceBuilder::addOperateurRotation(const OrientationRotation& opRot ,const Coordonnee& pos){
+PieceBuilder& PieceBuilder::addOperateurRotation(const OrientationRotation& opRot ,const Coordinate& pos){
   
   if(pos.getX()%3 == 1 && pos.getY()%3 == 1){
     //On a pas encore ajouter "Block" dans la Piece
@@ -128,9 +128,9 @@ PieceBuilder& PieceBuilder::addOperateurRotation(const OrientationRotation& opRo
   return *this;
 }
 
-bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
+bool isAGoodNewBlock(std::vector<Coordinate> listeCentre, Coordinate pos){
   //Verifie si c'est pas un block qui existe pas deja et verifiais si c'est le voisin dun block qui existe
-  for(Coordonnee c : listeCentre){
+  for(Coordinate c : listeCentre){
     if (c == pos) {
       return false;
     }
@@ -139,7 +139,7 @@ bool isAGoodNewBlock(std::vector<Coordonnee> listeCentre, Coordonnee pos){
   return true;
 }
 
-PieceBuilder& PieceBuilder::addBlock(const Coordonnee& pos){
+PieceBuilder& PieceBuilder::addBlock(const Coordinate& pos){
   //on verifie que pos soit le centre d'un "block"
   if( (pos.getX()%3 == 1 && pos.getY()%3 == 1)  && isAGoodNewBlock(listeCentre, pos)){
     //On verifie qu'il y a un "Block" sur l'un des coter de cette pos
@@ -147,17 +147,17 @@ PieceBuilder& PieceBuilder::addBlock(const Coordonnee& pos){
       pieceConcrete = new PieceConcrete();
       lastSource = pieceConcrete;
     }
-    Coordonnee p0 = pos; p0.moins(1, 1);
-    Coordonnee p1 = pos; p1.moins(1, 0);
-    Coordonnee p2 = pos; p2.moins(1, -1);
-    Coordonnee p3 = pos; p3.moins(0, 1);
-    Coordonnee p5 = pos; p5.plus(0, 1);
-    Coordonnee p6 = pos; p6.plus(1, -1);
-    Coordonnee p7 = pos; p7.plus(1, 0);
-    Coordonnee p8 = pos; p8.plus(1, 1);
-    std::initializer_list<Coordonnee> l {p0, p1, p2, p3, pos, p5, p6, p7, p8}; 
+    Coordinate p0 = pos; p0.moins(1, 1);
+    Coordinate p1 = pos; p1.moins(1, 0);
+    Coordinate p2 = pos; p2.moins(1, -1);
+    Coordinate p3 = pos; p3.moins(0, 1);
+    Coordinate p5 = pos; p5.plus(0, 1);
+    Coordinate p6 = pos; p6.plus(1, -1);
+    Coordinate p7 = pos; p7.plus(1, 0);
+    Coordinate p8 = pos; p8.plus(1, 1);
+    std::initializer_list<Coordinate> l {p0, p1, p2, p3, pos, p5, p6, p7, p8}; 
     pieceConcrete->addCoords(l);
-    for (Coordonnee c : l){
+    for (Coordinate c : l){
       listeCoord.push_back(c);
     }
     listeCentre.push_back(pos);
@@ -167,7 +167,7 @@ PieceBuilder& PieceBuilder::addBlock(const Coordonnee& pos){
   return *this;
 }
 
-bool PieceBuilder::_addBlock(Coordonnee pos){
+bool PieceBuilder::_addBlock(Coordinate pos){
    //on verifie que pos soit le centre d'un "block"
   if((pos.getX()%3 == 1 && pos.getY()%3 == 1) && isAGoodNewBlock(listeCentre, pos)){
     //On verifie qu'il y a un "Block" sur l'un des coter de cette pos
@@ -175,17 +175,17 @@ bool PieceBuilder::_addBlock(Coordonnee pos){
       pieceConcrete = new PieceConcrete();
       lastSource = pieceConcrete;
     }
-    Coordonnee p0 = pos; p0.moins(1, 1);
-    Coordonnee p1 = pos; p1.moins(1, 0);
-    Coordonnee p2 = pos; p2.moins(1, -1);
-    Coordonnee p3 = pos; p3.moins(0, 1);
-    Coordonnee p5 = pos; p5.plus(0, 1);
-    Coordonnee p6 = pos; p6.plus(1, -1);
-    Coordonnee p7 = pos; p7.plus(1, 0);
-    Coordonnee p8 = pos; p8.plus(1, 1);
-    std::initializer_list<Coordonnee> l {p0, p1, p2, p3, pos, p5, p6, p7, p8}; 
+    Coordinate p0 = pos; p0.moins(1, 1);
+    Coordinate p1 = pos; p1.moins(1, 0);
+    Coordinate p2 = pos; p2.moins(1, -1);
+    Coordinate p3 = pos; p3.moins(0, 1);
+    Coordinate p5 = pos; p5.plus(0, 1);
+    Coordinate p6 = pos; p6.plus(1, -1);
+    Coordinate p7 = pos; p7.plus(1, 0);
+    Coordinate p8 = pos; p8.plus(1, 1);
+    std::initializer_list<Coordinate> l {p0, p1, p2, p3, pos, p5, p6, p7, p8}; 
     pieceConcrete->addCoords(l);
-    for (Coordonnee c : l){
+    for (Coordinate c : l){
       listeCoord.push_back(c);
     }
     listeCentre.push_back(pos);
@@ -196,12 +196,12 @@ bool PieceBuilder::_addBlock(Coordonnee pos){
   return true;
 }
 
-PieceBuilder& PieceBuilder::setCouleur(const Couleur col){
+PieceBuilder& PieceBuilder::setColor(const Color col){
   if(pieceConcrete == nullptr){
     pieceConcrete = new PieceConcrete();
     lastSource = pieceConcrete;
   }
-  pieceConcrete -> setCouleur(col);
+  pieceConcrete -> setColor(col);
 
   return *this;
 }
@@ -216,15 +216,15 @@ PieceBuilder::~PieceBuilder(){
 
 //getteurs
 
-const std::vector<Coordonnee> PieceBuilder::getListeCentre(){
+const std::vector<Coordinate> PieceBuilder::getListeCentre(){
   return listeCentre;
 }
 
-const std::vector<Coordonnee> PieceBuilder::getListeCoord(){
+const std::vector<Coordinate> PieceBuilder::getListeCoord(){
   return listeCoord;
 }
 
-const std::vector<Coordonnee> PieceBuilder::getListeCoordOp(){
+const std::vector<Coordinate> PieceBuilder::getListeCoordOp(){
    return listeCoordOp;
 }
 
